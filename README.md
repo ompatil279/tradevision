@@ -2,9 +2,11 @@
 
 TradeVision AI is a locally runnable financial research platform in development for Indian stocks, NIFTY, BANK NIFTY, gold, silver, other commodities and global markets. The goal is to test whether historical prices, company fundamentals, news, geopolitical events and macroeconomic data improve forecasts over simple benchmarks.
 
-**Stage 2** adds a responsive dashboard and 17 related pages. All prices, candles, forecasts, performance figures, events and holdings are synthetic examples. The assistant uses sample lookups, paper orders are session-only and the backtest illustrates buy and hold. There is no live market feed, trained forecasting model or broker connection.
+**Stage 2** adds a responsive dashboard and 17 related pages. On the Stage 2 demo pages, prices, candles, forecasts, performance figures, events and holdings are synthetic examples. The assistant uses sample lookups, paper orders are session-only and the backtest illustrates buy and hold. There is no live market feed, trained forecasting model or broker connection.
 
 **Step 3** adds a private workspace in Settings. Register there to manage saved lists, portfolios, paper trades and alert rules. Demo pages stay separate. See the [API guide](docs/API.md).
+
+**Step 6** adds [Global Markets](http://127.0.0.1:3000/global) with a dated India pre-market report, an interactive map, five rolling horizons, lead-lag analysis, regimes and a release calendar. Stored mode needs imports. Select Demo to explore synthetic data. See [sources, commands and methodology](docs/GLOBAL.md).
 
 ## Explore the dashboard
 

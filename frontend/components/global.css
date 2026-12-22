@@ -1,0 +1,211 @@
+.globalSplit,
+.regimes {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  gap: var(--gap);
+}
+.regimes {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.regimes .panel {
+  padding: 14px;
+}
+.regimes strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+  margin: 7px 0;
+}
+.globalWorkspace .tabs {
+  background: var(--card);
+  border-radius: 7px;
+  padding: 3px;
+}
+.globalWorkspace select {
+  max-width: 195px;
+}
+.geo-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--stroke) transparent;
+}
+.atlas {
+  min-width: 585px;
+  aspect-ratio: 2.5;
+  position: relative;
+  background-image:
+    linear-gradient(var(--stroke) 1px, transparent 1px),
+    linear-gradient(90deg, var(--stroke) 1px, transparent 1px);
+  background-size: 10% 25%;
+  margin: 14px 0 25px;
+}
+.atlas:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  mask: url(/continents.svg) center/100% 100% no-repeat;
+  background: color-mix(in srgb, var(--blue) 24%, var(--stroke));
+}
+.place {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #91bfff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #5498ee30;
+}
+.place button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: var(--sidebar);
+  border: 1px solid var(--stroke);
+  font-size: 10px;
+  padding: 3px 5px;
+  gap: 4px;
+  font-weight: 600;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.place button[aria-pressed="true"],
+.place button:hover {
+  outline: 1px solid var(--blue);
+  z-index: 3;
+}
+.geo-detail {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--stroke);
+  padding: 14px 0 6px;
+}
+.geo-detail strong {
+  font-size: 17px;
+}
+.globalWorkspace .briefRow {
+  display: flex;
+  gap: 9px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+.briefRow svg.lucide {
+  width: 13px;
+  color: var(--blue);
+}
+.spectrum {
+  display: inline-block;
+  width: 55px;
+  height: 7px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--red), var(--stroke), var(--green));
+}
+.matrix {
+  margin-top: 12px;
+  max-height: 410px;
+}
+.matrixRow {
+  display: grid;
+  grid-template-columns: 100px repeat(5, minmax(52px, 1fr));
+  gap: 4px;
+  align-items: center;
+  font-size: 12px;
+  margin: 4px 0;
+  min-width: 380px;
+}
+.matrixRow:first-child {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  padding: 6px 0;
+  z-index: 1;
+}
+.matrixRow b {
+  text-align: center;
+}
+.matrixRow button {
+  font-size: 12px;
+  min-height: 28px;
+  border-radius: 4px;
+}
+.matrixRow button:hover,
+.matrixRow button[aria-pressed="true"] {
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+  color: var(--text);
+}
+.globalTrend {
+  width: 100%;
+  margin-top: 14px;
+}
+.lagRows {
+  margin: 15px 0;
+}
+.lag {
+  display: grid;
+  grid-template-columns: 66px 1fr 45px 44px;
+  gap: 9px;
+  align-items: center;
+  min-height: 28px;
+  font-size: 12px;
+}
+.lag > div {
+  position: relative;
+  background: var(--bg);
+  height: 10px;
+  border-radius: 3px;
+}
+.lag > div:before {
+  content: "";
+  background: var(--sub);
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  width: 1px;
+}
+.lag i {
+  position: absolute;
+  height: 100%;
+}
+.lag b {
+  text-align: right;
+}
+.globalWorkspace button.globalQuote {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  width: 100%;
+  text-align: left;
+}
+.globalQuote small {
+  grid-column: 1/-1;
+  overflow-wrap: anywhere;
+}
+.globalWorkspace .notice {
+  white-space: normal;
+}
+@media (max-width: 1320px) {
+  .globalSplit {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .regimes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 660px) {
+  .regimes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .regimes .panel:last-child {
+    grid-column: span 2;
+  }
+  .atlas {
+    min-width: 680px;
+  }
+  .matrixRow {
+    min-width: 355px;
+    grid-template-columns: 75px repeat(5, minmax(49px, 1fr));
+  }
+  .place button {
+    min-height: 24px;
+  }
+}

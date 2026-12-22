@@ -22,7 +22,9 @@ def verify():
         assert len(links) == 18
         for route, title in links:
             tab.goto(BASE + route)
-            tab.locator(".ticker").wait_for()
+            tab.locator(
+                ".globalWorkspace .atlas" if route == "/global" else ".ticker"
+            ).wait_for()
             assert tab.locator("h1").inner_text() == title
             tab.locator("main .panel:not(.skeleton)").first.wait_for()
             for width in [320, 390, 768, 1080, 1440]:
@@ -104,8 +106,21 @@ def verify():
         tab.get_by_label("Group").select_option("Bearish")
         assert tab.locator("tbody tr").count() == 5
         tab.goto(BASE + "/global")
-        tab.get_by_label("Chart instrument").select_option("DAX")
-        assert tab.get_by_label("Chart instrument").input_value() == "DAX"
+        tab.get_by_text("Stored observations", exact=True).wait_for()
+        tab.get_by_text("Demo", exact=True).click()
+        tab.get_by_text("Simulated data", exact=True).wait_for()
+        tab.get_by_role("button", name="Inspect Nikkei 225").click()
+        tab.get_by_text("NIKKEI · lead and lag").wait_for()
+        tab.get_by_role("button", name="DAX 30D", exact=True).click()
+        tab.get_by_text("DAX · lead and lag").wait_for()
+        tab.get_by_label("Report date").fill("2025-01-03")
+        tab.get_by_text("India pre-market | 03 Jan 2025", exact=False).wait_for()
+        with tab.expect_download() as saved:
+            tab.get_by_text("Save report").click()
+        assert "Illustrative scenario" in saved.value.path().read_text(encoding="utf-8")
+        tab.get_by_text("Stored", exact=True).click()
+        tab.get_by_text("Stored observations", exact=True).wait_for()
+        assert "Illustrative scenario" not in tab.locator("main").inner_text()
         tab.goto(BASE + "/metals")
         tab.get_by_label("Chart instrument").select_option("SILVER")
         assert tab.get_by_label("Chart instrument").input_value() == "SILVER"

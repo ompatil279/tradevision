@@ -42,4 +42,12 @@ See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders ar
 - [x] Add interactive study selection, a separate oscillator pane, annotations and timeframe comparisons under /data.
 - [x] Check independent calculations, prefix stability, revision cutoffs, browser chart interaction and responsive layouts.
 
-Next planned work is Stage 6, global intelligence. Entitlement-dependent data coverage remains open in Stage 4.
+## Stage 6 · Global and macro intelligence
+
+- [x] Add 54 series definitions, seven public imports, a FRED vintage adapter and timestamped CSV ingestion with revision and schedule support.
+- [x] Align releases to Indian sessions and verify five windows, signed lags, sparse samples, DST, regime thresholds and delayed target protection.
+- [x] Build the interactive world map, heatmap, sentiment, release calendar, market groups, flows and downloadable India brief.
+- [x] Exercise import, migration, API, report export and responsive browser checks.
+- [ ] Validate authenticated FRED downloads and entitled datasets against vendor timestamps and full exchange calendars. Confirm historical coverage before production use.
+
+Next planned work is Stage 7, news intelligence.

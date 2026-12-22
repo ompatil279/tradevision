@@ -1,6 +1,6 @@
 # TradeVision AI roadmap
 
-Each stage has an exit check. Stages 1–3 and the technical engine are implemented. Stage 4 has working imports with outstanding provider entitlements. Dashboard forecasts remain illustrative.
+Each stage has an exit check. Stages 1–3, technical analysis and the global intelligence engine are implemented. Stage 6 requires authorised imports for full coverage. Stage 4 has working imports with outstanding provider entitlements. Dashboard forecasts remain illustrative.
 
 | Stage | Deliverable and acceptance check |
 |---|---|

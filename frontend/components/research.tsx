@@ -140,10 +140,8 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
       </div>
     );
   }
-  if (page === "global" || page === "metals") {
-    const items = all.filter(
-      (a) => a.group === (page === "global" ? "Global" : "Metals"),
-    );
+  if (page === "metals") {
+    const items = all.filter((a) => a.group === "Metals");
     const shown = items.find((a) => a.symbol === desk.symbol) ?? items[0];
     return (
       <div className="stack">

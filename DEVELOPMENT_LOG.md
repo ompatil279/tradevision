@@ -29,3 +29,11 @@ Tested 2–3 January 2025 reference imports on disposable storage. Two USD/INR a
 ## 2026-12-22 · Stage 5
 
 Added on-demand technical analysis with NumPy and TA-Lib. Independent checks covered SMA, EMA, RSI, Bollinger, ATR, ROC, VWAP and historical volatility. Tested warm-up, missing volume, causal prefixes, action-free historical revisions and breakout flags. Chromium selected indicators on an isolated 280-bar simulated series, drew and cleared levels and lines, switched timeframes, changed the as-of cutoff and checked desktop and mobile widths. No production predictions or orders were generated.
+
+## 2026-12-23 · Step 6
+
+Implemented global and macro imports, revision history, an India pre-market API, five correlation horizons and seven signed lags, regime screens, a map and downloadable reports. Added [run instructions and interpretation limits](docs/GLOBAL.md).
+
+- Imported 91 records across 16 series for 1–10 January 2025 from seven public connectors in a disposable database. No vendor data was committed. FRED pagination and vintage timing used fixtures. Licensed coverage remains open.
+- Verified upgrade, downgrade, re-upgrade and schema comparison on PostgreSQL with pgvector and Redis. All 27 tests passed. The suite caught a NumPy boolean serialization issue during development. Explicit conversion fixed it.
+- Checked the production frontend with Chromium across 18 routes and five widths. Verified mode isolation, map focus, heatmap selection, report date and text download. Reviewed the rendered global page on desktop and mobile.

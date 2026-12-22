@@ -39,6 +39,7 @@ import {
 import { routes, pages, url, type Page } from "@/lib/routes";
 import { loadSnapshot } from "@/lib/mock-data";
 import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
+import Global from "./global";
 import { Dashboard } from "./dashboard";
 import { Research } from "./research";
 import { Settings, Tools } from "./tools";
@@ -161,11 +162,9 @@ function Workspace({ page }: { page: Page }) {
       );
       window.scrollTo(0, 0);
     } else if (
-      !["metals", "global"].includes(page) ||
+      page !== "metals" ||
       !result.data?.instruments.some(
-        (a) =>
-          a.symbol === s &&
-          a.group === (page === "metals" ? "Metals" : "Global"),
+        (a) => a.symbol === s && a.group === "Metals",
       )
     )
       router.push("/technical?symbol=" + encodeURIComponent(s));
@@ -289,10 +288,12 @@ function Workspace({ page }: { page: Page }) {
             onClick={() => dialog.current?.showModal()}
           >
             <Search />
-            <span>Search markets…</span>
+            <span>
+              {page === "global" ? "Search demo…" : "Search markets…"}
+            </span>
             <kbd>Ctrl K</kbd>
           </button>
-          <span className="badge">Demo data</span>
+          {page !== "global" && <span className="badge">Demo data</span>}
           <button title="Toggle theme" onClick={toggleTheme}>
             {light ? <Moon /> : <Sun />}
           </button>
@@ -342,71 +343,77 @@ function Workspace({ page }: { page: Page }) {
           )}
         </dialog>
         <main>
-          {(mode || stale) && (
-            <div className="notice">
-              <AlertTriangle />
-              {mode === "Stale" || !mode
-                ? "Stale data · Showing the last available snapshot"
-                : mode + " preview"}
-              <button
-                className="end"
-                onClick={mode ? reset : () => result.refetch()}
-              >
-                {mode ? "Exit preview" : "Refresh"}
-              </button>
-            </div>
-          )}
-          {(result.isError && !d) || mode === "Error" ? (
-            <div role="alert" className="empty">
-              Market snapshot unavailable.
-              <button className="chip" onClick={reset}>
-                Retry
-              </button>
-            </div>
-          ) : mode === "Empty" || d?.instruments.length === 0 ? (
-            <Empty>No market data available.</Empty>
-          ) : !desk || !d || !ready || mode === "Loading" ? (
-            <div role="status" className="skeleton panel">
-              <LoaderCircle className="animate-spin" /> Loading workspace…
-            </div>
+          {page === "global" ? (
+            <Global />
           ) : (
             <>
-              <div className="ticker" aria-label="Market ticker">
-                {d.instruments.slice(0, 6).map((a) => (
+              {(mode || stale) && (
+                <div className="notice">
+                  <AlertTriangle />
+                  {mode === "Stale" || !mode
+                    ? "Stale data · Showing the last available snapshot"
+                    : mode + " preview"}
                   <button
-                    key={a.symbol}
-                    onClick={() => open(a.symbol)}
-                    aria-label={"Chart " + a.symbol}
+                    className="end"
+                    onClick={mode ? reset : () => result.refetch()}
                   >
-                    <span>{a.symbol}</span>
-                    <strong>{num(a.price)}</strong>
-                    <Delta n={a.change} />
-                    <Spark item={a} />
+                    {mode ? "Exit preview" : "Refresh"}
                   </button>
-                ))}
-              </div>
-              <div className="snapshot">
-                <span>
-                  {page === "dashboard" || mode === "Stale"
-                    ? "Market overview"
-                    : routes[page]}
-                </span>
-                <small>Sample · {d.asOf}</small>
-              </div>
-              {page === "dashboard" || mode === "Stale" ? (
-                <Dashboard desk={desk} />
-              ) : page === "settings" ? (
-                <Settings desk={desk} />
-              ) : [
-                  "portfolio",
-                  "paper",
-                  "alerts",
-                  "assistant",
-                  "backtesting",
-                ].includes(page) ? (
-                <Tools desk={desk} page={page} />
+                </div>
+              )}
+              {(result.isError && !d) || mode === "Error" ? (
+                <div role="alert" className="empty">
+                  Market snapshot unavailable.
+                  <button className="chip" onClick={reset}>
+                    Retry
+                  </button>
+                </div>
+              ) : mode === "Empty" || d?.instruments.length === 0 ? (
+                <Empty>No market data available.</Empty>
+              ) : !desk || !d || !ready || mode === "Loading" ? (
+                <div role="status" className="skeleton panel">
+                  <LoaderCircle className="animate-spin" /> Loading workspace…
+                </div>
               ) : (
-                <Research page={page} desk={desk} />
+                <>
+                  <div className="ticker" aria-label="Market ticker">
+                    {d.instruments.slice(0, 6).map((a) => (
+                      <button
+                        key={a.symbol}
+                        onClick={() => open(a.symbol)}
+                        aria-label={"Chart " + a.symbol}
+                      >
+                        <span>{a.symbol}</span>
+                        <strong>{num(a.price)}</strong>
+                        <Delta n={a.change} />
+                        <Spark item={a} />
+                      </button>
+                    ))}
+                  </div>
+                  <div className="snapshot">
+                    <span>
+                      {page === "dashboard" || mode === "Stale"
+                        ? "Market overview"
+                        : routes[page]}
+                    </span>
+                    <small>Sample · {d.asOf}</small>
+                  </div>
+                  {page === "dashboard" || mode === "Stale" ? (
+                    <Dashboard desk={desk} />
+                  ) : page === "settings" ? (
+                    <Settings desk={desk} />
+                  ) : [
+                      "portfolio",
+                      "paper",
+                      "alerts",
+                      "assistant",
+                      "backtesting",
+                    ].includes(page) ? (
+                    <Tools desk={desk} page={page} />
+                  ) : (
+                    <Research page={page} desk={desk} />
+                  )}
+                </>
               )}
             </>
           )}
