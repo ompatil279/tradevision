@@ -111,7 +111,7 @@ def page(conn, model, f, owner=None):
     if f.as_of:
         query = query.where(
             model.available_at <= f.as_of,
-            model.published_at <= f.as_of,
+            (model.published_at <= f.as_of) | model.published_at.is_(None),
             model.observed_at <= f.as_of,
         )
     query = (

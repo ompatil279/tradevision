@@ -39,6 +39,19 @@ services:
       interval: 5s
       timeout: 10s
       retries: 15
+  news:
+    profiles: ["news"]
+    build: ./backend
+    command: ["python", "-m", "backend.news", "--loop"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://tradevision:${POSTGRES_PASSWORD}@postgres:5432/tradevision
+      REDIS_URL: redis://redis:6379/0
+      NEWS_FEEDS: ${NEWS_FEEDS:-rbi fed ecb}
+      NEWS_INTERVAL: ${NEWS_INTERVAL:-1800}
+      FINNHUB_API_KEY: ${FINNHUB_API_KEY:-}
+    depends_on:
+      backend: {condition: service_healthy}
   frontend:
     build: ./frontend
     ports: ["127.0.0.1:3000:3000"]

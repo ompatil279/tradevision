@@ -158,9 +158,15 @@ class EconomicIndicator(Record):
 
 class Article(Record):
     __tablename__ = "news_articles"
+    # Indexing time can be known even when the publisher time is unavailable.
+    published_at = col(sa.DateTime(timezone=True), nullable=True)
     title = string(512)
     url = string(2048)
     summary = col(sa.Text)
+    fingerprint = col(sa.String(64), unique=True)
+    intelligence = col(JSONB)
+    cluster_id = col(sa.Integer, index=True)
+    excerpt = col(sa.Text)
     asset_id = col(sa.ForeignKey("assets.id"), index=True)
 
 

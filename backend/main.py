@@ -11,6 +11,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from .api import install_errors, router
 from .global_api import router as global_router
 from .market import market
+from .news import router as news_router
 from .storage import cache, db
 from .technical import technical
 
@@ -32,6 +33,7 @@ app.include_router(router, prefix="/api/v1")
 app.include_router(market, prefix="/api/v1")
 app.include_router(technical, prefix="/api/v1")
 app.include_router(global_router, prefix="/api/v1")
+app.include_router(news_router, prefix="/api/v1")
 
 
 class Health(BaseModel):
