@@ -11,6 +11,8 @@ docker compose --profile geo up -d --build --wait
 docker compose logs --tail=30 geo news
 ```
 
+For standalone PostgreSQL, install the pgvector package on the server. The migration role must be allowed to create the vector extension unless an administrator has already enabled it. Downgrade retains the shared extension.
+
 Open [Geopolitical Intelligence](http://127.0.0.1:3000/geopolitics). The geo profile starts the news and geopolitical workers. The first run needs internet access to download about 23 MB of MiniLM files and about 112 MB for FinBERT. Checksums and revisions are pinned. The web health check can finish before the first collection. Inspect the logs for inserted counts. The dashboard polls local storage once a minute. The geo worker checks every 15 minutes after each pass. News has its own schedule. To stop without dropping data, run `docker compose --profile geo down`.
 
 For a single pass on the ordinary stack, use `docker compose exec backend python -m backend.geo_ingest --usgs --register`. Omitting both flags scans only existing dated news. The dashboard has no fallback events. The separate example assistant remains synthetic.
