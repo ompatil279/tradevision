@@ -1,4 +1,6 @@
 "use client";
+import dynamic from "next/dynamic";
+import type { Metrics, Comparison } from "@/components/studies";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -10,6 +12,7 @@ import { api, type Collection } from "@/lib/api";
 import { Panel, Empty, Select, num } from "@/components/common";
 import { ArrowLeft } from "lucide-react";
 
+const Studies = dynamic(() => import("@/components/studies"), { ssr: false });
 type Coverage = {
   asset_id: number;
   symbol: string;
@@ -48,6 +51,8 @@ export type Bar = {
   volume: number | null;
 };
 type Series = {
+  analysis: Metrics | null;
+  comparison: Comparison;
   bars: Bar[];
   latest: Bar | null;
   currency: string;
@@ -98,7 +103,7 @@ function Workspace() {
   });
   if (cutoff)
     params.set("as_of", new Date(cutoff + "T23:59:59+05:30").toISOString());
-  const path = "market/series?" + params;
+  const path = "market/technical?" + params;
   const series = useQuery({
     queryKey: [path],
     queryFn: () => api<Series>(path),
@@ -248,6 +253,15 @@ function Workspace() {
                   {ist(data.latest.available_at)} · Imported{" "}
                   {ist(data.latest.ingested_at)}
                 </p>
+                {data.analysis && (
+                  <Studies
+                    key={path}
+                    bars={data.bars}
+                    frame={period}
+                    metrics={data.analysis}
+                    comparison={data.comparison}
+                  />
+                )}
                 <div className="scroll">
                   <table>
                     <thead>

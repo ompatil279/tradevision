@@ -25,3 +25,7 @@ Added PostgreSQL records for all requested domains and revocable sessions. Teste
 ## 2026-12-22 · Stage 4
 
 Tested 2–3 January 2025 reference imports on disposable storage. Two USD/INR and eight Treasury records matched the source observations. Repeating both imported zero rows. A separate 280-bar explicitly simulated CSV loaded in Chromium, with daily and monthly reads. Nine tests passed. The Kite adapter has no configured entitlement in this environment. No market data, passwords or provider tokens are checked in.
+
+## 2026-12-22 · Stage 5
+
+Added on-demand technical analysis with NumPy and TA-Lib. Independent checks covered SMA, EMA, RSI, Bollinger, ATR, ROC, VWAP and historical volatility. Tested warm-up, missing volume, causal prefixes, action-free historical revisions and breakout flags. Chromium selected indicators on an isolated 280-bar simulated series, drew and cleared levels and lines, switched timeframes, changed the as-of cutoff and checked desktop and mobile widths. No production predictions or orders were generated.

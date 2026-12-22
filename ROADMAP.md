@@ -1,6 +1,6 @@
 # TradeVision AI roadmap
 
-Each stage has an exit check. Stages 1 and 2 are implemented. Market and model outputs remain illustrative.
+Each stage has an exit check. Stages 1–3 and the technical engine are implemented. Stage 4 has working imports with outstanding provider entitlements. Dashboard forecasts remain illustrative.
 
 | Stage | Deliverable and acceptance check |
 |---|---|

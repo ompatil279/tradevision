@@ -64,3 +64,40 @@ def test_ingestion(tmp_path, monkeypatch):
         assert adjusted["bars"][0]["close"] == 52
         assert client.get(path + "&timeframe=1mo").json()["latest"]["volume"] == 2500
         assert client.get(path + "&as_of=2099-01-01T00:00:00Z").status_code == 422
+        study = client.get(
+            path.replace("/series?", "/technical?") + "&as_of=2025-01-04T00:00:00Z"
+        ).json()
+        assert study["analysis"]["bars_used"] == 1
+        assert study["latest"]["close"] == 100 and study["analysis"]["score"] is None
+        assert study["comparison"]["1mo"]["count"] == 0
+
+
+def test_kite_contract(monkeypatch):
+    from backend import feeds
+
+    class Recorded:
+        def json(self):
+            return {
+                "data": {
+                    "candles": [["2025-01-02T09:15:00+0530", 100, 110, 95, 101, 10]]
+                }
+            }
+
+    def offline(url, params, headers):
+        assert url.endswith("/123/5minute")
+        return Recorded()
+
+    monkeypatch.setattr(feeds, "request", offline)
+    monkeypatch.setenv("KITE_API_KEY", os.urandom(8).hex())
+    monkeypatch.setenv("KITE_ACCESS_TOKEN", os.urandom(8).hex())
+    product = Product(
+        exchange="NSE",
+        symbol="TEST",
+        currency="INR",
+        kind="index",
+        timezone="Asia/Kolkata",
+        timeframe="5m",
+    )
+    bar = feeds.Kite(123).history(product, date(2025, 1, 2), date(2025, 1, 2))[0]
+    assert bar.observed_at.isoformat() == "2025-01-02T09:20:00+05:30"
+    assert bar.available_at >= bar.observed_at

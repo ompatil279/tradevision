@@ -17,3 +17,9 @@ Training runs separately from request handling. Version datasets, feature defini
 The Next.js App Router serves the dashboard at / and statically generates 17 named sections from frontend/lib/routes.ts. The shared workspace owns navigation, keyboard search, theme and instrument selection. TanStack Query loads the snapshot through frontend/lib/mock-data.ts. Replace loadSnapshot and the candle generator with validated, versioned responses when the data API is ready. Demo intervals are illustrative and do not enforce exchange hours.
 
 Price charts and institutional comparisons load on demand. Watchlists and alert thresholds use browser storage. Paper fills are transient. The assistant matches a small set of keywords. These interactions are independent of the real readiness probe in Settings. The five-minute query freshness window refers to snapshot retrieval, not the sample market date.
+
+## Stages 3–5
+
+The versioned FastAPI service provides read-only research collections and a separate owner-scoped workspace. Authentication uses revocable sessions. Alembic owns the database schema. Redis caches only shared lists, throttles authentication and carries post-commit notifications. The [API guide](docs/API.md) describes the trust boundaries.
+
+Explicit importer commands load licensed bars or public dated references. PostgreSQL stores time-aware revisions and original raw prices. Technical analysis consumes cutoff-filtered bars from exactly one source. The [stored-data workspace](http://127.0.0.1:3000/data) uses these APIs and has no synthetic fallback. Simulated imports must be marked simulated. The dashboard and original research examples remain independent.

@@ -66,3 +66,7 @@ Read the [architecture](ARCHITECTURE.md), [16-stage roadmap](ROADMAP.md), [task 
 ## Stored market data
 
 Open [Stored data](http://127.0.0.1:3000/data) or follow the link from Markets. The [market data runbook](docs/MARKET_DATA.md) covers reference downloads, authorized OHLCV files, optional Kite access and source limitations. The database starts empty.
+
+## Technical studies
+
+Open Technical Analysis → Open stored market data, choose an imported candle series and select an indicator. Daily data supports completed weeks and months. Use Level or Trend line to annotate the chart. The [methods and API guide](docs/API.md#stored-technical-analysis) explains evidence scoring, time cutoffs and limits. Public reference rates alone cannot populate a candle chart.

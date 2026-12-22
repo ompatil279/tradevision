@@ -34,3 +34,12 @@ See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders ar
 - [x] Add the stored data page, provenance, availability cutoffs, gap checks, raw and adjusted views.
 - [x] Verify deduplication against Treasury and USD/INR source records, plus simulated CSV imports and browser display.
 - [ ] Connect entitled production market feeds, historical constituent files and complete exchange calendars. Verify symbol mappings, coverage and adjustment rights per provider before enabling live use.
+
+## Stage 5 · Technical analysis
+
+- [x] Implement the requested indicator families, pivot trendlines, levels, pattern flags and directional evidence summary.
+- [x] Support stored daily, completed weekly/monthly and explicitly imported intraday series. Show gaps, stale values, source, as-of controls, warm-up and missing volume.
+- [x] Add interactive study selection, a separate oscillator pane, annotations and timeframe comparisons under /data.
+- [x] Check independent calculations, prefix stability, revision cutoffs, browser chart interaction and responsive layouts.
+
+Next planned work is Stage 6, global intelligence. Entitlement-dependent data coverage remains open in Stage 4.
