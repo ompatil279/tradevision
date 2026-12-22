@@ -20,7 +20,6 @@ import {
   ranked,
   Result,
   Risks,
-  Stories,
   Watch,
 } from "./dashboard";
 import { routes, type Page } from "@/lib/routes";
@@ -85,9 +84,8 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
       </Panel>
     );
   }
-  if (["news", "calendar", "geopolitics"].includes(page)) {
-    const rows =
-      page === "news" ? d.news : page === "calendar" ? d.calendar : d.risks;
+  if (["calendar", "geopolitics"].includes(page)) {
+    const rows = page === "calendar" ? d.calendar : d.risks;
     const col = page === "calendar" ? 2 : 1;
     const selected = rows.filter(
       (r) => (filter === "All" || r[col] === filter) && match(r.join(" ")),
@@ -103,9 +101,7 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
             onChange={setFilter}
           />
         </div>
-        {page === "news" ? (
-          <Stories rows={selected} />
-        ) : page === "calendar" ? (
+        {page === "calendar" ? (
           <Events rows={selected} />
         ) : (
           <Risks rows={selected} />

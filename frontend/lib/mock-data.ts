@@ -1,4 +1,4 @@
-// Fixed, synthetic snapshot. No prices, news or signals originate from a feed.
+// Fixed, synthetic snapshot. No prices or signals originate from a feed.
 export type Instrument = {
   symbol: string;
   name: string;
@@ -65,38 +65,7 @@ const instruments = [
     asset(s, n, p, c, "Stocks", sector, pe, roe, score, "₹"),
   ),
 ];
-const news = [
-  [
-    "09:45",
-    "India",
-    "Private banks lead the opening rally",
-    "ICICI Bank and SBI lead the sample banking basket as credit growth expectations improve.",
-  ],
-  [
-    "09:28",
-    "Commodities",
-    "Gold advances as bond yields ease",
-    "Lower yields support the simulated bullion move while industrial demand weighs on silver.",
-  ],
-  [
-    "09:10",
-    "Global",
-    "Asian shares rise ahead of US inflation data",
-    "The Nikkei leads regional gains. The next US reading could change interest rate expectations.",
-  ],
-  [
-    "08:50",
-    "India",
-    "IT exporters face pressure from a firmer rupee",
-    "A lower dollar conversion rate reduces the rupee value of export revenue in this scenario.",
-  ],
-  [
-    "08:15",
-    "Global",
-    "Shipping delays raise energy supply concerns",
-    "Higher freight costs could pressure margins for companies dependent on imported fuel.",
-  ],
-];
+
 const risks = [
   [
     "Red Sea shipping",
@@ -143,7 +112,6 @@ const outlook = {
 const snapshot = {
   asOf: "18 Jun 2026 · 10:00 IST",
   instruments,
-  news,
   risks,
   calendar,
   flows,

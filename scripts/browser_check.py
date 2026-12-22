@@ -23,8 +23,11 @@ def verify():
         for route, title in links:
             tab.goto(BASE + route)
             tab.locator(
-                ".globalWorkspace .atlas" if route == "/global" else ".ticker"
-            ).wait_for()
+                {
+                    "/global": ".globalWorkspace .atlas",
+                    "/news": ".newsRoom .panel:first-of-type",
+                }.get(route, ".ticker")
+            ).first.wait_for()
             assert tab.locator("h1").inner_text() == title
             tab.locator("main .panel:not(.skeleton)").first.wait_for()
             for width in [320, 390, 768, 1080, 1440]:
@@ -95,10 +98,22 @@ def verify():
             "Red Sea shipping", exact=False
         ).wait_for()
         tab.goto(BASE + "/news")
-        tab.get_by_label("Category").select_option("Commodities")
-        assert tab.locator("details").count() == 1
-        tab.locator("summary").click()
-        tab.locator("details p").wait_for()
+        tab.get_by_label("Refresh news").wait_for()
+        if tab.locator(".newsArticle").count():
+            tab.locator(".newsArticle summary").first.click()
+            tab.locator(".newsArticle details[open]").wait_for()
+            assert (
+                tab.locator(".newsArticle a")
+                .first.get_attribute("href")
+                .startswith(("http://", "https://"))
+            )
+            tab.get_by_label("Search news").fill("no_such_issuer_391")
+            tab.get_by_text("No matching reports.").wait_for()
+            click("Reset")
+            tab.get_by_label("Category").select_option(index=1)
+            tab.locator(".newsArticle").first.wait_for()
+        else:
+            tab.get_by_text("No recent news").wait_for()
         tab.goto(BASE + "/calendar")
         tab.get_by_label("Category").select_option("US")
         assert tab.locator(".entry").count() == 1

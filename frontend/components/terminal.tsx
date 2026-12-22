@@ -40,6 +40,7 @@ import { routes, pages, url, type Page } from "@/lib/routes";
 import { loadSnapshot } from "@/lib/mock-data";
 import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
+import News from "./news";
 import { Dashboard } from "./dashboard";
 import { Research } from "./research";
 import { Settings, Tools } from "./tools";
@@ -289,11 +290,15 @@ function Workspace({ page }: { page: Page }) {
           >
             <Search />
             <span>
-              {page === "global" ? "Search demo…" : "Search markets…"}
+              {page === "global" || page === "news"
+                ? "Search demo…"
+                : "Search markets…"}
             </span>
             <kbd>Ctrl K</kbd>
           </button>
-          {page !== "global" && <span className="badge">Demo data</span>}
+          {page !== "global" && page !== "news" && (
+            <span className="badge">Demo data</span>
+          )}
           <button title="Toggle theme" onClick={toggleTheme}>
             {light ? <Moon /> : <Sun />}
           </button>
@@ -345,6 +350,8 @@ function Workspace({ page }: { page: Page }) {
         <main>
           {page === "global" ? (
             <Global />
+          ) : page === "news" ? (
+            <News />
           ) : (
             <>
               {(mode || stale) && (

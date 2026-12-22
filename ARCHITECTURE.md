@@ -29,3 +29,9 @@ Explicit importer commands load licensed bars or public dated references. Postgr
 Explicit CLI imports in backend/global_data.py validate native units and write immutable observation versions under a transaction lock. Alembic revision e46f86dc82e6 adds global_observations. FastAPI reads eligible vintages and existing Stage 4 records in backend/global_api.py. The report path performs no upstream HTTP requests. backend/global_engine.py replays information at Indian cutoffs and computes descriptive statistics and a rules-based brief. backend/global_demo.py is isolated from ingestion.
 
 The Global Markets client separates query caches by mode, report date, series and window. Stored mode has no simulated fallback. This local version loads eligible histories into memory per request. Before scaling, partition by series and time, precompute cutoff snapshots and invalidate them on new vintages. See [timing and calculation rules](docs/GLOBAL.md).
+
+## Stage 7 · Financial news
+
+An optional Compose worker runs backend.news independently of web traffic. backend.news_sources fetches a closed endpoint list, bounds responses and parses feed metadata. backend.news_nlp verifies pinned CPU model files and computes classification, extractive summaries and entity tags. No feed data is interpreted as an instruction. Each feed commits article and sentiment records together under an advisory lock. Failures are isolated per source.
+
+Migration 94202a883dab adds a unique article fingerprint, retained excerpt, cluster ID and JSONB evidence. Index-only records may lack a publication timestamp. The API checks availability and ingestion cutoffs before computing trends or exposing conflicts. The dashboard and News page share a local query cache. They never substitute simulated stories for unavailable data. See [news methodology](docs/NEWS.md) for window limits and trust assumptions.

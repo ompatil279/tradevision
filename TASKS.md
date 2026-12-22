@@ -50,4 +50,12 @@ See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders ar
 - [x] Exercise import, migration, API, report export and responsive browser checks.
 - [ ] Validate authenticated FRED downloads and entitled datasets against vendor timestamps and full exchange calendars. Confirm historical coverage before production use.
 
-Next planned work is Stage 7, news intelligence.
+## Stage 7 · Financial news intelligence
+
+- [x] Add an opt-in scheduled worker, seven RSS feeds, Finnhub and GDELT adapters, first-seen timestamps, article deduplication and isolated source failures.
+- [x] Integrate pinned local FinBERT, six sentiment labels, source-grounded extracts, named entities, asset scores, source weights, impact, breaking reports, event clustering and possible conflict flags.
+- [x] Replace sample headlines on the dashboard and News page with stored articles. Provide source links, evidence, topic filters, trend history and company, fund, commodity and sector sentiment.
+- [x] Verify migrations, repeat collection, model inference, API cutoffs and browser interactions. Document limits in [NEWS.md](docs/NEWS.md).
+- [ ] Confirm live GDELT service access and entitled Finnhub responses. Measure precision, recall and sentiment calibration on a representative, licensed and independently labelled Indian dataset.
+
+Next planned work is Stage 8, geopolitical intelligence.

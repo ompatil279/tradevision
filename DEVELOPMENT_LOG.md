@@ -37,3 +37,10 @@ Implemented global and macro imports, revision history, an India pre-market API,
 - Imported 91 records across 16 series for 1–10 January 2025 from seven public connectors in a disposable database. No vendor data was committed. FRED pagination and vintage timing used fixtures. Licensed coverage remains open.
 - Verified upgrade, downgrade, re-upgrade and schema comparison on PostgreSQL with pgvector and Redis. All 27 tests passed. The suite caught a NumPy boolean serialization issue during development. Explicit conversion fixed it.
 - Checked the production frontend with Chromium across 18 routes and five widths. Verified mode isolation, map focus, heatmap selection, report date and text download. Reviewed the rendered global page on desktop and mobile.
+
+## 2026-12-23 · Step 7
+
+- Added local ONNX FinBERT inference, an optional scheduled worker, nine source adapters, article evidence, event analysis, first-seen replay, source links and a responsive News page. Removed synthetic headlines from the homepage and news route.
+- Retrieved 113 RSS items from the RBI, Federal Reserve, ECB, SEC, BSE, Microsoft and NVIDIA into disposable storage. Replaying the same inputs added zero duplicates. GDELT returned HTTP 503 on repeated attempts. Finnhub had no supplied credential. Exercised both response formats with fixtures.
+- Reviewed rendered articles, corrected misclassification of ETF names and excluded numeric table fragments from sentence selection. Checked extract containment against retained source text. No publisher content or downloaded weights were committed.
+- Verified Alembic upgrade, downgrade, re-upgrade and schema consistency. All 37 tests passed with PostgreSQL, Redis and real CPU model checks enabled. Frontend lint, types, production build and Chromium checks across 18 routes and five widths passed.

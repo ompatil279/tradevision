@@ -8,6 +8,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 6** adds [Global Markets](http://127.0.0.1:3000/global) with a dated India pre-market report, an interactive map, five rolling horizons, lead-lag analysis, regimes and a release calendar. Stored mode needs imports. Select Demo to explore synthetic data. See [sources, commands and methodology](docs/GLOBAL.md).
 
+**Step 7** adds [News](http://127.0.0.1:3000/news) and a stored-news panel on the homepage. Run `docker compose --profile news up -d --build --wait` after initializing .env to start automatic RSS collection and local FinBERT. The first run downloads around 112 MB of model files. Other pages retain their labelled demonstrations. Read the [source list, access requirements and score definitions](docs/NEWS.md).
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.

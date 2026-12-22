@@ -1,3 +1,4 @@
+import { NewsPreview } from "./news";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
@@ -141,24 +142,6 @@ export function Events({ rows }: { rows: string[][] }) {
     </>
   );
 }
-export function Stories({ rows }: { rows: string[][] }) {
-  return (
-    <>
-      {rows.map(([t, tag, title, body]) => (
-        <details key={title}>
-          <summary>
-            <small>
-              {t} IST · {tag}
-            </small>
-            {title}
-          </summary>
-          <p>{body}</p>
-        </details>
-      ))}
-      {!rows.length && <Empty />}
-    </>
-  );
-}
 export function Risks({ rows }: { rows: string[][] }) {
   return (
     <>
@@ -289,8 +272,8 @@ export function Dashboard({ desk }: { desk: Desk }) {
               ))}
           </Panel>
         ))}
-        <Panel title="Breaking news" icon={<Newspaper />} link="news">
-          <Stories rows={d.news.slice(0, 3)} />
+        <Panel title="Latest news · Stored" icon={<Newspaper />} link="news">
+          <NewsPreview />
         </Panel>
         <Panel
           title="Geopolitical risk"
