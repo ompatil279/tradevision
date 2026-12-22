@@ -9,7 +9,7 @@ from sqlalchemy.exc import SQLAlchemyError
 os.environ.setdefault("DATABASE_URL", "postgresql+psycopg://localhost/test")
 os.environ.setdefault("REDIS_URL", "redis://localhost")
 
-from backend import main  # noqa: E402
+from backend import main
 
 
 @pytest.mark.parametrize(
