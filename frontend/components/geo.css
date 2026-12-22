@@ -1,0 +1,168 @@
+.geoDesk {
+  overflow-wrap: anywhere;
+}
+.geoPair,
+.geoBody {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+}
+.geoBody {
+  grid-template-columns: minmax(260px, 1fr) minmax(0, 2.2fr);
+  align-items: start;
+}
+.geoDesk h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 13px 0 6px;
+}
+.geoDesk blockquote {
+  border-left: 2px solid var(--blue);
+  color: var(--sub);
+  padding-left: 14px;
+  margin: 12px 0;
+}
+.geoDesk summary {
+  color: var(--blue);
+  padding-top: 6px;
+}
+.riskTotal {
+  font-size: 21px;
+}
+.riskBars {
+  display: flex;
+  gap: 3px;
+  height: 142px;
+  margin: 24px 0 12px;
+  border-bottom: 1px solid var(--stroke);
+}
+.riskBars button {
+  flex: 1;
+  align-items: end;
+  background: color-mix(in srgb, var(--hover) 42%, transparent);
+}
+.riskBars i {
+  width: 100%;
+  background: var(--blue);
+  border-radius: 3px 3px 0 0;
+}
+.riskBars [aria-pressed="true"] i {
+  background: var(--amber);
+}
+.geoDesk .riskAtlas {
+  min-width: 375px;
+  margin: 0 0 10px;
+}
+.riskAtlas button {
+  min-height: 0;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  height: 13px;
+  width: 13px;
+  border-radius: 50%;
+  border: 2px solid var(--card);
+  box-shadow: 0 0 0 3px #449aff40;
+}
+.riskAtlas button:is(:hover, [aria-pressed="true"]) {
+  outline: 2px solid var(--text);
+  z-index: 1;
+}
+.countryList {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-height: 83px;
+  overflow: auto;
+}
+.geoDesk .chip {
+  padding: 6px 9px;
+  font-size: 12px;
+}
+.geoDesk .chip[aria-pressed="true"] {
+  border-color: var(--blue);
+}
+.alertFilter {
+  color: var(--amber);
+}
+.geoEvents,
+.matches {
+  max-height: 650px;
+  overflow: auto;
+}
+.matches {
+  max-height: 210px;
+}
+.geoEvents button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  line-height: 1.45;
+  padding: 13px 10px;
+  border-left: 2px solid transparent;
+  border-bottom: 1px solid var(--stroke);
+}
+.geoEvents button small {
+  display: block;
+  margin-bottom: 6px;
+}
+.geoEvents button[aria-pressed="true"] {
+  border-left-color: var(--blue);
+  background: var(--hover);
+}
+.studyScroll {
+  overflow: auto;
+  margin: 14px 0;
+}
+.studyTable {
+  width: 100%;
+  min-width: 570px;
+  border-spacing: 3px;
+  border-collapse: separate;
+  table-layout: fixed;
+}
+.studyTable th,
+.studyTable td {
+  padding: 2px;
+  font-size: 12px;
+  white-space: normal;
+  text-align: center;
+}
+.studyTable th:first-child {
+  text-align: left;
+  width: 25%;
+}
+.studyTable button {
+  width: 100%;
+  min-height: 38px;
+  background: var(--hover);
+  border-radius: 4px;
+  flex-direction: column;
+  gap: 1px;
+  padding: 4px 0;
+}
+.studyTable button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.studyTable button.up {
+  background: color-mix(in srgb, var(--green) 13%, var(--card));
+}
+.studyTable button.down {
+  background: color-mix(in srgb, var(--red) 13%, var(--card));
+}
+@media (max-width: 1100px) {
+  .geoPair,
+  .geoBody {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .geoEvents {
+    max-height: 240px;
+  }
+  .riskBars {
+    height: 85px;
+  }
+  .geoDesk .riskAtlas {
+    max-width: 630px;
+    margin: 0 auto 10px;
+  }
+}

@@ -41,6 +41,7 @@ import { loadSnapshot } from "@/lib/mock-data";
 import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
 import News from "./news";
+import Geopolitics from "./geopolitics";
 import { Dashboard } from "./dashboard";
 import { Research } from "./research";
 import { Settings, Tools } from "./tools";
@@ -290,13 +291,13 @@ function Workspace({ page }: { page: Page }) {
           >
             <Search />
             <span>
-              {page === "global" || page === "news"
+              {["global", "news", "geopolitics"].includes(page)
                 ? "Search demo…"
                 : "Search markets…"}
             </span>
             <kbd>Ctrl K</kbd>
           </button>
-          {page !== "global" && page !== "news" && (
+          {!["global", "news", "geopolitics"].includes(page) && (
             <span className="badge">Demo data</span>
           )}
           <button title="Toggle theme" onClick={toggleTheme}>
@@ -352,6 +353,8 @@ function Workspace({ page }: { page: Page }) {
             <Global />
           ) : page === "news" ? (
             <News />
+          ) : page === "geopolitics" ? (
+            <Geopolitics />
           ) : (
             <>
               {(mode || stale) && (

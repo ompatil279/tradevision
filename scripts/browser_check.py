@@ -26,6 +26,7 @@ def verify():
                 {
                     "/global": ".globalWorkspace .atlas",
                     "/news": ".newsRoom .panel:first-of-type",
+                    "/geopolitics": ".geoDesk .panel",
                 }.get(route, ".ticker")
             ).first.wait_for()
             assert tab.locator("h1").inner_text() == title
@@ -114,6 +115,16 @@ def verify():
             tab.locator(".newsArticle").first.wait_for()
         else:
             tab.get_by_text("No recent news").wait_for()
+        tab.goto(BASE + "/geopolitics")
+        tab.get_by_label("Refresh geopolitical risk").wait_for()
+        tab.get_by_text("Index methodology").click()
+        if tab.locator(".countryList button").count():
+            tab.locator(".countryList button").first.click()
+            tab.get_by_role("button", name="All countries", exact=True).click()
+            tab.get_by_label("NIFTY 7 sessions", exact=True).click()
+            tab.get_by_text("NIFTY · 7 sessions", exact=True).wait_for()
+            click("Excess")
+            click("Realised")
         tab.goto(BASE + "/calendar")
         tab.get_by_label("Category").select_option("US")
         assert tab.locator(".entry").count() == 1

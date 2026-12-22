@@ -19,7 +19,6 @@ import {
   PriceChart,
   ranked,
   Result,
-  Risks,
   Watch,
 } from "./dashboard";
 import { routes, type Page } from "@/lib/routes";
@@ -84,9 +83,9 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
       </Panel>
     );
   }
-  if (["calendar", "geopolitics"].includes(page)) {
-    const rows = page === "calendar" ? d.calendar : d.risks;
-    const col = page === "calendar" ? 2 : 1;
+  if (page === "calendar") {
+    const rows = d.calendar;
+    const col = 2;
     const selected = rows.filter(
       (r) => (filter === "All" || r[col] === filter) && match(r.join(" ")),
     );
@@ -101,11 +100,7 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
             onChange={setFilter}
           />
         </div>
-        {page === "calendar" ? (
-          <Events rows={selected} />
-        ) : (
-          <Risks rows={selected} />
-        )}
+        <Events rows={selected} />
       </Panel>
     );
   }

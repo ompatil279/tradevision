@@ -10,6 +10,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 7** adds [News](http://127.0.0.1:3000/news) and a stored-news panel on the homepage. Run `docker compose --profile news up -d --build --wait` after initializing .env to start automatic RSS collection and local FinBERT. The first run downloads around 112 MB of model files. Other pages retain their labelled demonstrations. Read the [source list, access requirements and score definitions](docs/NEWS.md).
 
+**Step 8** adds [Geopolitical Intelligence](http://127.0.0.1:3000/geopolitics). After initializing .env run `docker compose --profile geo up -d --build --wait` for news, USGS, Federal Register monitoring and local MiniLM. Event studies need authorised closing prices. Read the [index formula, archive schema and benchmarks](docs/GEOPOLITICS.md).
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.

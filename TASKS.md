@@ -58,4 +58,12 @@ See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders ar
 - [x] Verify migrations, repeat collection, model inference, API cutoffs and browser interactions. Document limits in [NEWS.md](docs/NEWS.md).
 - [ ] Confirm live GDELT service access and entitled Finnhub responses. Measure precision, recall and sentiment calibration on a representative, licensed and independently labelled Indian dataset.
 
-Next planned work is Stage 8, geopolitical intelligence.
+## Stage 8 · Geopolitical intelligence
+
+- [x] Monitor dated news, USGS significant earthquakes and Federal Register notices. Validate reviewed historical imports and pre-event expectations.
+- [x] Add 15 event classes, evidence-weighted risk with category concentration limits, escalation alerts, a world map, timeline, country filters and source-linked explanations.
+- [x] Store MiniLM embeddings in pgvector and rank prior episodes using text and structured features. Separate realised outcomes and exclude overlapping historical windows.
+- [x] Validate seven core assets, sector indices, five horizons, benchmark subtraction, sample counts, dispersion, intervals and missing-data handling. See [the implementation guide](docs/GEOPOLITICS.md).
+- [ ] Expand geographic and language coverage. Review classifications and sector mappings against human labels. Validate longer historical event archives with licensed prices and complete exchange calendars before interpreting empirical relationships.
+
+Next planned work is Stage 9, commodity intelligence.

@@ -1,3 +1,4 @@
+import { GeoPreview } from "./geopolitics";
 import { NewsPreview } from "./news";
 import dynamic from "next/dynamic";
 import Link from "next/link";
@@ -142,28 +143,6 @@ export function Events({ rows }: { rows: string[][] }) {
     </>
   );
 }
-export function Risks({ rows }: { rows: string[][] }) {
-  return (
-    <>
-      {rows.map(([region, risk, sector, body]) => (
-        <div className="entry" key={region}>
-          <strong>{region}</strong>
-          <span
-            className={
-              risk === "High" ? "down" : risk === "Low" ? "up" : "amber"
-            }
-          >
-            {risk}
-          </span>
-          <p>
-            {sector} · {body}
-          </p>
-        </div>
-      ))}
-      {!rows.length && <Empty />}
-    </>
-  );
-}
 export function Result({ desk }: { desk: Desk }) {
   const rows = desk.data.history,
     correct = rows.filter(
@@ -280,7 +259,7 @@ export function Dashboard({ desk }: { desk: Desk }) {
           icon={<ShieldAlert />}
           link="geopolitics"
         >
-          <Risks rows={d.risks} />
+          <GeoPreview />
         </Panel>
         <Panel
           title="Economic calendar"

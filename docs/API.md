@@ -31,3 +31,7 @@ High and low pivots require two completed bars on each side. Trendlines start on
 ## News intelligence
 
 GET /api/v1/news/intelligence returns stories, trend points, companies, instruments, sectors, commodities, topics, event count and the snapshot time. Supply an optional timezone-aware as_of cutoff, for example `?as_of=2026-12-22T10:00:00Z`. Future cutoffs return 422. Up to 500 articles from eight days are included. The graph uses only items already available and ingested by each point. Missing scores are null. The raw collections are /api/v1/news-articles and /api/v1/sentiment-scores. Index-only records retain observed_at and nullable published_at. See [News](NEWS.md) for import and scoring details.
+
+## Geopolitical intelligence
+
+GET /api/v1/geo/overview returns the composite index, rolling timeline, country centres, event evidence and escalation IDs. GET /api/v1/geo/events/{event_id} returns a selected event, historical matches, exclusion reasons, explanations and asset matrix. Both accept optional timezone-aware as_of timestamps. Future dates return 422. Events unavailable by the requested time return 404. The existing /api/v1/geopolitical-events collection lists raw event rows. See [study definitions and import controls](GEOPOLITICS.md).

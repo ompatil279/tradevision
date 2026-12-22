@@ -35,3 +35,9 @@ The Global Markets client separates query caches by mode, report date, series an
 An optional Compose worker runs backend.news independently of web traffic. backend.news_sources fetches a closed endpoint list, bounds responses and parses feed metadata. backend.news_nlp verifies pinned CPU model files and computes classification, extractive summaries and entity tags. No feed data is interpreted as an instruction. Each feed commits article and sentiment records together under an advisory lock. Failures are isolated per source.
 
 Migration 94202a883dab adds a unique article fingerprint, retained excerpt, cluster ID and JSONB evidence. Index-only records may lack a publication timestamp. The API checks availability and ingestion cutoffs before computing trends or exposing conflicts. The dashboard and News page share a local query cache. They never substitute simulated stories for unavailable data. See [news methodology](docs/NEWS.md) for window limits and trust assumptions.
+
+## Stage 8 · Geopolitical intelligence
+
+The geo profile enables separate news and geopolitical polling workers. The latter scans dated news and two official public sources. An advisory lock serializes evidence writes. PostgreSQL stores event times and provenance in geopolitical_events. geo_signals stores immutable episode metadata, an optional news link and a 384-dimensional vector. A local ONNX encoder is shared with the news infrastructure using separate model files.
+
+FastAPI performs exact pgvector cosine retrieval, then applies structured similarity, evidence and time checks. backend/geo_study.py selects independent per-asset windows, keeps realised results separate from the historical sample and reports benchmark availability. The frontend requests the overview and a single selected study, with cutoff-specific query keys. The detailed [runbook](docs/GEOPOLITICS.md) documents selection biases and missing data.

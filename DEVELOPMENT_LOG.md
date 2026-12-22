@@ -44,3 +44,11 @@ Implemented global and macro imports, revision history, an India pre-market API,
 - Retrieved 113 RSS items from the RBI, Federal Reserve, ECB, SEC, BSE, Microsoft and NVIDIA into disposable storage. Replaying the same inputs added zero duplicates. GDELT returned HTTP 503 on repeated attempts. Finnhub had no supplied credential. Exercised both response formats with fixtures.
 - Reviewed rendered articles, corrected misclassification of ETF names and excluded numeric table fragments from sentence selection. Checked extract containment against retained source text. No publisher content or downloaded weights were committed.
 - Verified Alembic upgrade, downgrade, re-upgrade and schema consistency. All 37 tests passed with PostgreSQL, Redis and real CPU model checks enabled. Frontend lint, types, production build and Chromium checks across 18 routes and five widths passed.
+
+## 2026-12-23 · Step 8
+
+Added the geopolitical collector, historical archive loader, date-aware risk dashboard, GIS markers, MiniLM embeddings, pgvector comparison, structured explanations and benchmarked event studies. Migration 67af34ed580c links evidence versions to the existing event and news tables.
+
+- A disposable live run ingested 21 USGS records and 49 Federal Register records across the two searches. Repeat earthquake ingestion inserted zero duplicates. The first index saturated under concentrated trade coverage. Added diminishing category contributions and a regression check. Corrected stretched mobile markers and incomplete evidence extracts.
+- All 49 tests passed locally with PostgreSQL, pgvector, Redis, MiniLM and FinBERT. Verified upgrade, downgrade, re-upgrade and schema comparison. Checked production build, browser interactions and 18 routes at five widths with both populated and empty storage.
+- Verified the calculations with controlled price fixtures. Public notices alone did not provide a price panel or enough evidence for market direction. No market data, retrieved notices or weights were committed.
