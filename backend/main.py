@@ -9,6 +9,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from .api import install_errors, router
+from .market import market
 from .storage import cache, db
 
 log = logging.getLogger("uvicorn.error")
@@ -26,6 +27,7 @@ async def lifespan(_: FastAPI):
 app = FastAPI(title="TradeVision AI", version="1.0.0", lifespan=lifespan)
 install_errors(app)
 app.include_router(router, prefix="/api/v1")
+app.include_router(market, prefix="/api/v1")
 
 
 class Health(BaseModel):

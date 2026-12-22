@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState } from "react";
 import { candles } from "@/lib/mock-data";
 import {
@@ -48,6 +49,11 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
   );
   const match = (s: string) => s.toLowerCase().includes(query.toLowerCase());
   const panelTitle = routes[page];
+  const stored = (
+    <Link href="/data" className="more">
+      Open stored market data →
+    </Link>
+  );
   if (page === "history") {
     const rows = d.history.filter(
       (r) => filter === "All" || r.direction === filter,
@@ -113,6 +119,7 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
       mean = (n: number) => bars.slice(-n).reduce((s, b) => s + b.close, 0) / n;
     return (
       <div className="stack">
+        {stored}
         <PriceChart desk={desk} />
         <Panel title="Daily indicators">
           <div className="metrics">
@@ -188,6 +195,7 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
   return (
     <div className="stack">
       {predict && <Outlook desk={desk} />}
+      {page === "markets" && stored}
       <Panel
         title={predict ? "One-session outlook" : panelTitle}
         action={<small>{items.length} instruments</small>}

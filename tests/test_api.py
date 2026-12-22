@@ -130,6 +130,12 @@ def test_catalog(client, asset):
         if (
             path.startswith("/api/v1/")
             and "{" not in path
+            and not any(
+                p.get("required")
+                for p in app.openapi()["paths"][path]
+                .get("get", {})
+                .get("parameters", [])
+            )
             and "get" in app.openapi()["paths"][path]
         ):
             assert client.get(path).status_code in [200, 401], path

@@ -62,3 +62,7 @@ If PostgreSQL already has a data volume, changing .env alone will not reset its 
 | docs | Development conventions and verification commands |
 
 Read the [architecture](ARCHITECTURE.md), [16-stage roadmap](ROADMAP.md), [task checklist](TASKS.md), [development log](DEVELOPMENT_LOG.md) and [contributing guide](docs/DEVELOPMENT.md).
+
+## Stored market data
+
+Open [Stored data](http://127.0.0.1:3000/data) or follow the link from Markets. The [market data runbook](docs/MARKET_DATA.md) covers reference downloads, authorized OHLCV files, optional Kite access and source limitations. The database starts empty.

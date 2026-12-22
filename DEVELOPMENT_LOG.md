@@ -21,3 +21,7 @@ The frontend has no live financial data, forecasting service, notification deliv
 ## 2026-12-22 · Stage 3
 
 Added PostgreSQL records for all requested domains and revocable sessions. Tested blank upgrade, downgrade and upgrade, schema drift, Redis caching, scoped access, password verification, paper balances and authenticated WebSocket events. Seven tests passed on disposable PostgreSQL and Redis. Corrected Redis expiry compatibility. Chromium registered a generated test account through Next, persisted a portfolio and signed out. Production build, type checks, lint and smoke checks passed.
+
+## 2026-12-22 · Stage 4
+
+Tested 2–3 January 2025 reference imports on disposable storage. Two USD/INR and eight Treasury records matched the source observations. Repeating both imported zero rows. A separate 280-bar explicitly simulated CSV loaded in Chromium, with daily and monthly reads. Nine tests passed. The Kite adapter has no configured entitlement in this environment. No market data, passwords or provider tokens are checked in.

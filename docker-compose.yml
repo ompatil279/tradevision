@@ -26,6 +26,9 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://tradevision:${POSTGRES_PASSWORD}@postgres:5432/tradevision
       REDIS_URL: redis://redis:6379/0
+      KITE_API_KEY: ${KITE_API_KEY:-}
+      KITE_ACCESS_TOKEN: ${KITE_ACCESS_TOKEN:-}
+      MARKET_HOLIDAYS: ${MARKET_HOLIDAYS:-}
     ports: ["127.0.0.1:8000:8000"]
     depends_on:
       postgres: {condition: service_healthy}

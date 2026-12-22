@@ -13,3 +13,4 @@ next-env.d.ts
 *.log
 coverage/
 .DS_Store
+imports/

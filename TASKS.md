@@ -27,3 +27,10 @@
 - [x] Preserve separate demo and live modes when replacing fixtures. Keep provenance and freshness visible.
 
 See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders are enabled.
+
+## Stage 4 · Market data
+
+- [x] Implement explicit CSV, broker candle and public rate adapters, revision-aware reads, incremental updates and coverage checks.
+- [x] Add the stored data page, provenance, availability cutoffs, gap checks, raw and adjusted views.
+- [x] Verify deduplication against Treasury and USD/INR source records, plus simulated CSV imports and browser display.
+- [ ] Connect entitled production market feeds, historical constituent files and complete exchange calendars. Verify symbol mappings, coverage and adjustment rights per provider before enabling live use.
