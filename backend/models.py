@@ -279,3 +279,19 @@ def local(source="workspace"):
         "available_at": instant,
         "ingested_at": instant,
     }
+
+
+class GlobalObservation(Record):
+    """One vintage of a scalar reading or an announced release schedule."""
+
+    __tablename__ = "global_observations"
+    series = string(40)
+    unit = string(32)
+    value = col(sa.Numeric(28, 10))
+    scheduled_for = col(sa.DateTime(timezone=True))
+    timing = string(24)
+    __table_args__ = (
+        sa.UniqueConstraint("series", "source", "observed_at", "available_at"),
+        sa.CheckConstraint("published_at <= available_at"),
+        sa.CheckConstraint("(value IS NULL) <> (scheduled_for IS NULL)"),
+    )
