@@ -1,29 +1,17 @@
 import logging
-import os
 from contextlib import asynccontextmanager
 from typing import Literal
 
 from fastapi import FastAPI, Response
 from pydantic import BaseModel
-from redis import Redis, RedisError
-from redis.backoff import NoBackoff
-from redis.retry import Retry
-from sqlalchemy import create_engine, text
+from redis import RedisError
+from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
+from .api import install_errors, router
+from .storage import cache, db
+
 log = logging.getLogger("uvicorn.error")
-db = create_engine(
-    os.environ["DATABASE_URL"],
-    pool_timeout=2,
-    pool_pre_ping=True,
-    connect_args={"connect_timeout": 2, "options": "-c statement_timeout=2000"},
-)
-cache = Redis.from_url(
-    os.environ["REDIS_URL"],
-    socket_connect_timeout=2,
-    socket_timeout=2,
-    retry=Retry(NoBackoff(), 0),
-)
 
 
 @asynccontextmanager
@@ -35,7 +23,9 @@ async def lifespan(_: FastAPI):
         db.dispose()
 
 
-app = FastAPI(title="TradeVision AI", lifespan=lifespan)
+app = FastAPI(title="TradeVision AI", version="1.0.0", lifespan=lifespan)
+install_errors(app)
+app.include_router(router, prefix="/api/v1")
 
 
 class Health(BaseModel):

@@ -20,10 +20,10 @@
 - [x] Verify all routes at 320, 390, 768, 1080 and 1440 px. Exercise chart controls, keyboard search, saved preferences, filters and data states in Chromium.
 - [x] Run frontend checks, production build, browser checks and full-stack smoke test.
 
-## Stage 3 · Backend backlog
+## Stage 3 · Backend
 
-- [ ] Define versioned API contracts for instrument search, snapshots and timestamped bars.
-- [ ] Plan migrations, authentication, pagination and integration tests.
-- [ ] Preserve separate demo and live modes when replacing fixtures. Keep provenance and freshness visible.
+- [x] Implement versioned catalog, research and account APIs, filtering, caching and pagination.
+- [x] Implement migrations, authentication, pagination and integration tests.
+- [x] Preserve separate demo and live modes when replacing fixtures. Keep provenance and freshness visible.
 
 See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders are enabled.

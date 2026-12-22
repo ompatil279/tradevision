@@ -17,3 +17,7 @@ Replaced the service overview with an 18-page market workspace. Retained live se
 Inspected dark and light layouts in Chromium. Removed horizontal overflow during the desktop-to-mobile transition, kept chart controls independent of form submission and synchronized sparklines with daily candles. TypeScript, ESLint and the production build passed. The browser script covers 18 routes at five widths and representative interactions. A separate smoke run reached the API and both stores through Next.js, and Settings showed all three services online.
 
 The frontend has no live financial data, forecasting service, notification delivery or execution capability. Backtesting is a synthetic buy-and-hold example. Simulated orders reset on leaving the page.
+
+## 2026-12-22 · Stage 3
+
+Added PostgreSQL records for all requested domains and revocable sessions. Tested blank upgrade, downgrade and upgrade, schema drift, Redis caching, scoped access, password verification, paper balances and authenticated WebSocket events. Seven tests passed on disposable PostgreSQL and Redis. Corrected Redis expiry compatibility. Chromium registered a generated test account through Next, persisted a portfolio and signed out. Production build, type checks, lint and smoke checks passed.

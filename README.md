@@ -4,6 +4,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Stage 2** adds a responsive dashboard and 17 related pages. All prices, candles, forecasts, performance figures, events and holdings are synthetic examples. The assistant uses sample lookups, paper orders are session-only and the backtest illustrates buy and hold. There is no live market feed, trained forecasting model or broker connection.
 
+**Step 3** adds a private workspace in Settings. Register there to manage saved lists, portfolios, paper trades and alert rules. Demo pages stay separate. See the [API guide](docs/API.md).
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.
@@ -24,12 +26,12 @@ Install Git and start Docker Desktop with Linux containers or Docker Engine with
 ```sh
 git clone https://github.com/ompatil279/tradevision.git
 cd tradevision
-cp .env.example .env
+python backend/init_env.py
 docker compose up -d --build --wait
 docker compose ps
 ```
 
-On PowerShell you can also use `Copy-Item .env.example .env`. Copy only once. Use a unique alphanumeric password in .env before the first start for a shared machine. Keep this development stack private.
+The Python 3 initializer creates a random local password only if .env is absent. Alternatively copy .env.example to .env and supply your own random alphanumeric POSTGRES_PASSWORD. Existing volumes must keep their original password. Keep this development stack private.
 
 Open the [homepage](http://127.0.0.1:3000), [readiness endpoint](http://127.0.0.1:8000/health) or [interactive API docs](http://127.0.0.1:8000/docs). A successful check returns
 

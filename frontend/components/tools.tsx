@@ -1,3 +1,4 @@
+import Account from "./account";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { candles } from "@/lib/mock-data";
@@ -36,6 +37,7 @@ export function Settings({ desk }: { desk: Desk }) {
   const health = q.isError ? undefined : q.data;
   return (
     <div className="stack">
+      <Account />
       <Panel title="Appearance">
         <button className="more" onClick={desk.theme}>
           Switch to {desk.light ? "dark" : "light"} mode

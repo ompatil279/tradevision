@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: tradevision
       POSTGRES_USER: tradevision
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Copy .env.example to .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python backend/init_env.py}
     volumes:
       - pgdata:/var/lib/postgresql/data
       - ./infrastructure/init.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
