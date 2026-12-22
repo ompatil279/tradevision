@@ -1,6 +1,6 @@
 # TradeVision AI roadmap
 
-Each stage has an exit check. Only the foundation is in scope for this iteration.
+Each stage has an exit check. Stages 1 and 2 are implemented. Market and model outputs remain illustrative.
 
 | Stage | Deliverable and acceptance check |
 |---|---|

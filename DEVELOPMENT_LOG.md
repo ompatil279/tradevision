@@ -9,3 +9,11 @@ Local verification used native processes because this workspace lacked a Docker 
 Four readiness tests passed, including separate and combined failures. Ruff, TypeScript and ESLint checks passed. Chromium displayed healthy status at 390 px and 1280 px without horizontal overflow. Stopping Redis and refreshing produced HTTP 503 with only Redis offline. Research imports included scikit-learn, XGBoost and LightGBM.
 
 The [GitHub Actions workflow](https://github.com/ompatil279/tradevision/actions/workflows/ci.yml) verifies a clean install, Compose build, container startup and smoke test on Ubuntu.
+
+## 2026-12-22 · Stage 2
+
+Replaced the service overview with an 18-page market workspace. Retained live service health in Settings. Added an isolated synthetic snapshot, dynamic chart imports, crosshair OHLC and volume, screener links, a local watchlist, demo research tools and explicit data-state previews.
+
+Inspected dark and light layouts in Chromium. Removed horizontal overflow during the desktop-to-mobile transition, kept chart controls independent of form submission and synchronized sparklines with daily candles. TypeScript, ESLint and the production build passed. The browser script covers 18 routes at five widths and representative interactions. A separate smoke run reached the API and both stores through Next.js, and Settings showed all three services online.
+
+The frontend has no live financial data, forecasting service, notification delivery or execution capability. Backtesting is a synthetic buy-and-hold example. Simulated orders reset on leaving the page.

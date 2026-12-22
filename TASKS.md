@@ -10,10 +10,20 @@
 - [x] Add logging, error handling, linting, typing, unit tests, smoke checks and GitHub Actions.
 - [x] Run the production web build, API and real stores. Verify healthy responses and a Redis outage in Chromium.
 
-## Stage 2 · Frontend backlog
+## Stage 2 · Frontend
 
-- [ ] Agree on navigation and instrument page layouts.
-- [ ] Implement accessible watchlists and chart panels with explicitly labeled fixture data.
-- [ ] Test keyboard navigation, responsive layouts, loading, empty and error states.
+- [x] Build 18 routes with collapsible navigation, mobile drawer, keyboard search and dark/light themes.
+- [x] Add six ticker instruments, interactive price and volume charts, watchlists, outlook, sentiment and global markets.
+- [x] Link sector heatmap tiles to the screener. Show bullish and bearish examples, news, risk, events, institutional flows and sample performance.
+- [x] Separate labelled fixtures in frontend/lib/mock-data.ts. Keep real readiness probes in Settings.
+- [x] Implement demo portfolio, simulated fills, buy-and-hold comparison, assistant lookup, prediction history and browser-local alerts.
+- [x] Verify all routes at 320, 390, 768, 1080 and 1440 px. Exercise chart controls, keyboard search, saved preferences, filters and data states in Chromium.
+- [x] Run frontend checks, production build, browser checks and full-stack smoke test.
 
-Stages 3–16 are tracked in [ROADMAP.md](ROADMAP.md). No market signals or orders are enabled.
+## Stage 3 · Backend backlog
+
+- [ ] Define versioned API contracts for instrument search, snapshots and timestamped bars.
+- [ ] Plan migrations, authentication, pagination and integration tests.
+- [ ] Preserve separate demo and live modes when replacing fixtures. Keep provenance and freshness visible.
+
+See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders are enabled.

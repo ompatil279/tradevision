@@ -11,3 +11,9 @@ PostgreSQL owns persistent state in a named volume. Initialization SQL runs on a
 Pipeline jobs will store immutable source snapshots and publish normalized, versioned records. Keep event time, available time and ingest time separately in UTC, with exchange timezone and currency metadata. Join features only when available by the forecast cutoff. Redis must never be the only copy of research data.
 
 Training runs separately from request handling. Version datasets, feature definitions, model hashes and evaluation periods together. Agents will consume read-only dated evidence and return traceable assessments. Keep paper portfolios isolated from research and any broker systems. No market credentials or external AI services are needed in stage 1.
+
+## Stage 2 web client
+
+The Next.js App Router serves the dashboard at / and statically generates 17 named sections from frontend/lib/routes.ts. The shared workspace owns navigation, keyboard search, theme and instrument selection. TanStack Query loads the snapshot through frontend/lib/mock-data.ts. Replace loadSnapshot and the candle generator with validated, versioned responses when the data API is ready. Demo intervals are illustrative and do not enforce exchange hours.
+
+Price charts and institutional comparisons load on demand. Watchlists and alert thresholds use browser storage. Paper fills are transient. The assistant matches a small set of keywords. These interactions are independent of the real readiness probe in Settings. The five-minute query freshness window refers to snapshot retrieval, not the sample market date.

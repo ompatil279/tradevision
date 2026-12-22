@@ -28,3 +28,15 @@ For web development start the stack as in the README, run `docker compose stop f
 - Use Uvicorn access logs and service-level warnings. Never log credentials, connection URLs, tokens or private portfolio data. Review logs before sharing.
 - Include success and failure tests. Run scripts/smoke.py against the running stack after integration changes. Keep CI independent of market credentials.
 - Keep commits focused, update TASKS.md and DEVELOPMENT_LOG.md, and record assumptions that affect evaluation or reproducibility.
+
+## Browser regression check
+
+Start the production frontend on port 3000 or run the full Compose stack. Use a second terminal with the Python environment active. The browser check uses a fresh Chromium context and only local demo values.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python scripts/browser_check.py
+```
+
+Set CHROMIUM_PATH to use an existing Chromium executable. Run npm run check and npm run build sequentially because Next regenerates the type directory during a build.
