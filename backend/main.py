@@ -9,6 +9,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from .api import install_errors, router
+from .geo_api import router as geo_router
 from .global_api import router as global_router
 from .market import market
 from .news import router as news_router
@@ -32,6 +33,7 @@ install_errors(app)
 app.include_router(router, prefix="/api/v1")
 app.include_router(market, prefix="/api/v1")
 app.include_router(technical, prefix="/api/v1")
+app.include_router(geo_router, prefix="/api/v1")
 app.include_router(global_router, prefix="/api/v1")
 app.include_router(news_router, prefix="/api/v1")
 

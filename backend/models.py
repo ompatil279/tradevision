@@ -3,6 +3,7 @@
 from datetime import UTC, datetime
 
 import sqlalchemy as sa
+from pgvector.sqlalchemy import Vector
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, declared_attr
 from sqlalchemy.orm import mapped_column as col
@@ -301,3 +302,14 @@ class GlobalObservation(Record):
         sa.CheckConstraint("published_at <= available_at"),
         sa.CheckConstraint("(value IS NULL) <> (scheduled_for IS NULL)"),
     )
+
+
+class GeoSignal(Base):
+    __tablename__ = "geo_signals"
+    event_id = col(sa.ForeignKey("geopolitical_events.id"), primary_key=True)
+    article_id = col(sa.ForeignKey("news_articles.id"), unique=True)
+    fingerprint = string(64, unique=True)
+    episode = string(128, index=True)
+    category = string(64, index=True)
+    evidence = col(JSONB, nullable=False)
+    embedding = col(Vector(384), nullable=False)

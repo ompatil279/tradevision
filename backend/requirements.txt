@@ -14,3 +14,6 @@ TA-Lib==0.8.4
 defusedxml==0.7.1
 onnxruntime==1.23.2
 tokenizers==0.22.1
+
+pgvector==0.4.2
+countryinfo==0.1.2

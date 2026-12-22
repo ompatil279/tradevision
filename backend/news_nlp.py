@@ -18,14 +18,14 @@ FILES = {
 }
 
 
-def model_files():
-    root = Path(os.getenv("FINBERT_DIR", "/tmp/finbert"))
+def model_files(repo, revision, files, cache):
+    root = Path(os.getenv(cache.upper() + "_DIR", "/tmp/" + cache))
     root.mkdir(parents=True, exist_ok=True)
-    for name, digest in FILES.items():
+    for name, digest in files.items():
         path = root / Path(name).name
         if not path.exists():
             r = httpx.get(
-                f"https://huggingface.co/Xenova/finbert/resolve/{REV}/{name}",
+                f"https://huggingface.co/{repo}/resolve/{revision}/{name}",
                 follow_redirects=True,
                 timeout=120,
             )
@@ -40,12 +40,12 @@ def model_files():
         yield str(path)
 
 
-class FinBert:
-    def __init__(self):
+class Encoder:
+    def __init__(self, repo, revision, files, cache):
         import onnxruntime as ort
         from tokenizers import Tokenizer
 
-        tokens, model = model_files()
+        tokens, model = model_files(repo, revision, files, cache)
         self.tokenizer = Tokenizer.from_file(tokens)
         self.tokenizer.enable_truncation(max_length=256)
         options = ort.SessionOptions()
@@ -54,20 +54,28 @@ class FinBert:
             model, options, providers=["CPUExecutionProvider"]
         )
 
-    def __call__(self, text):
+    def encode(self, text):
         encoded = self.tokenizer.encode(text)
         data = {
             "input_ids": encoded.ids,
             "attention_mask": encoded.attention_mask,
             "token_type_ids": encoded.type_ids,
         }
-        logits = self.session.run(
+        return self.session.run(
             None,
             {
                 i.name: np.array([data[i.name]], dtype=np.int64)
                 for i in self.session.get_inputs()
             },
         )[0][0]
+
+
+class FinBert(Encoder):
+    def __init__(self):
+        super().__init__("Xenova/finbert", REV, FILES, "finbert")
+
+    def __call__(self, text):
+        logits = self.encode(text)
         probs = np.exp(logits - logits.max())
         return tuple(map(float, probs / probs.sum()))
 
