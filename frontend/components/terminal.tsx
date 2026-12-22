@@ -1,0 +1,417 @@
+"use client";
+import { useRef, useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
+import {
+  LayoutDashboard,
+  ChartNoAxesCombined,
+  Sparkles,
+  ListFilter,
+  Coins,
+  Globe2,
+  ShieldAlert,
+  Newspaper,
+  CalendarDays,
+  ChartCandlestick,
+  Landmark,
+  BriefcaseBusiness,
+  Wallet,
+  FlaskConical,
+  Bot,
+  History,
+  Bell,
+  Settings2,
+  Menu,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Search,
+  Sun,
+  Moon,
+  X,
+  AlertTriangle,
+  LoaderCircle,
+} from "lucide-react";
+import { routes, pages, url, type Page } from "@/lib/routes";
+import { loadSnapshot } from "@/lib/mock-data";
+import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
+import { Dashboard } from "./dashboard";
+import { Research } from "./research";
+import { Settings, Tools } from "./tools";
+
+const icons = [
+  LayoutDashboard,
+  ChartNoAxesCombined,
+  Sparkles,
+  ListFilter,
+  Coins,
+  Globe2,
+  ShieldAlert,
+  Newspaper,
+  CalendarDays,
+  ChartCandlestick,
+  Landmark,
+  BriefcaseBusiness,
+  Wallet,
+  FlaskConical,
+  Bot,
+  History,
+  Bell,
+  Settings2,
+];
+const headings: Record<number, string> = {
+  0: "Overview",
+  4: "Intelligence",
+  9: "Analysis",
+  11: "Workspace",
+  16: "System",
+};
+function read<T>(key: string, fallback: T): T {
+  try {
+    return JSON.parse(localStorage.getItem("tv." + key) ?? "null") ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function save(key: string, value: unknown) {
+  try {
+    localStorage.setItem("tv." + key, JSON.stringify(value));
+  } catch {}
+}
+export default function Terminal({ page }: { page: Page }) {
+  const [client] = useState(() => new QueryClient());
+  return (
+    <QueryClientProvider client={client}>
+      <Workspace page={page} />
+    </QueryClientProvider>
+  );
+}
+function Workspace({ page }: { page: Page }) {
+  const router = useRouter();
+  const [mobile, setMobile] = useState(false),
+    [compact, collapse] = useState(false),
+    [light, setLight] = useState(false),
+    [ready, setReady] = useState(false);
+  const [watch, setWatch] = useState<string[]>([]),
+    [alerts, setAlerts] = useState<Alert[]>([]),
+    [symbol, change] = useState("NIFTY 50");
+  const [query, search] = useState(""),
+    [mode, preview] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null),
+    drawer = useRef<HTMLDialogElement>(null);
+  const result = useQuery({
+    queryKey: ["snapshot"],
+    queryFn: loadSnapshot,
+    staleTime: 300000,
+    retry: 1,
+  });
+  useEffect(() => {
+    document.title = routes[page] + " · TradeVision AI";
+    const key = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        dialog.current?.showModal();
+      }
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [page]);
+  useEffect(() => {
+    if (!result.data?.instruments.length) return;
+    const data = result.data;
+    const frame = requestAnimationFrame(() => {
+      setLight(read("light", false));
+      collapse(read("compact", false));
+      const symbols = data.instruments.map((a) => a.symbol);
+      setWatch(read("watch", data.watch).filter((s) => symbols.includes(s)));
+      setAlerts(
+        read<Alert[]>("alerts", []).filter((a) =>
+          data.instruments.some((i) => i.sector && i.symbol === a.symbol),
+        ),
+      );
+      const initial =
+        new URLSearchParams(location.search).get("symbol") ||
+        read("symbol", "NIFTY 50");
+      change(symbols.includes(initial) ? initial : symbols[0]);
+      setReady(true);
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [result.data]);
+  const toggleTheme = () => {
+    save("light", !light);
+    setLight(!light);
+  };
+  const chooseResult = (s: string) => {
+    dialog.current?.close();
+    search("");
+    open(s);
+  };
+  const open = (s: string) => {
+    change(s);
+    save("symbol", s);
+    if (["dashboard", "technical"].includes(page)) {
+      window.history.replaceState(
+        null,
+        "",
+        url(page) + "?symbol=" + encodeURIComponent(s),
+      );
+      window.scrollTo(0, 0);
+    } else if (
+      !["metals", "global"].includes(page) ||
+      !result.data?.instruments.some(
+        (a) =>
+          a.symbol === s &&
+          a.group === (page === "metals" ? "Metals" : "Global"),
+      )
+    )
+      router.push("/technical?symbol=" + encodeURIComponent(s));
+  };
+  const nav = (
+    <>
+      <div className="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="#3B82F6" />
+          <path
+            d="M6 10h6l5 12 8-15M7 16l4 8"
+            fill="none"
+            stroke="white"
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span>
+          TradeVision <b>AI</b>
+        </span>
+        {mobile && (
+          <button
+            className="end"
+            title="Close menu"
+            onClick={() => drawer.current?.close()}
+          >
+            <X />
+          </button>
+        )}
+      </div>
+      <nav>
+        {pages.map((key, i) => {
+          const Icon = icons[i];
+          return (
+            <div key={key}>
+              {headings[i] && <small>{headings[i]}</small>}
+              <Link
+                aria-label={routes[key]}
+                title={routes[key]}
+                href={url(key)}
+                aria-current={key === page ? "page" : undefined}
+                onClick={() => drawer.current?.close()}
+              >
+                <Icon />
+                <span>{routes[key]}</span>
+              </Link>
+            </div>
+          );
+        })}
+      </nav>
+    </>
+  );
+  const d = result.data;
+  const stale = Boolean(d && result.isStale && !result.isFetching);
+  const desk: Desk | undefined = d
+    ? {
+        data: d,
+        symbol,
+        watch,
+        toggle: (s) => {
+          const list = watch.includes(s)
+            ? watch.filter((x) => x !== s)
+            : [...watch, s];
+          setWatch(list);
+          save("watch", list);
+        },
+        alerts,
+        setAlerts: (a) => {
+          setAlerts(a);
+          save("alerts", a);
+        },
+        open,
+        light,
+        theme: toggleTheme,
+        preview,
+      }
+    : undefined;
+  const matches =
+    d?.instruments.filter((a) =>
+      (a.symbol + " " + a.name).toLowerCase().includes(query.toLowerCase()),
+    ) ?? [];
+  const reset = () => {
+    preview("");
+    if (result.isError) result.refetch();
+  };
+  return (
+    <div
+      className={"app " + (light ? "light " : "") + (compact ? "compact" : "")}
+    >
+      <aside>{nav}</aside>
+      <dialog ref={drawer} className="drawer" onClose={() => setMobile(false)}>
+        {mobile && nav}
+      </dialog>
+      <div className="work">
+        <header>
+          <button
+            className="deskonly"
+            title={compact ? "Expand sidebar" : "Collapse sidebar"}
+            onClick={() => {
+              collapse(!compact);
+              save("compact", !compact);
+            }}
+          >
+            {compact ? <PanelLeftOpen /> : <PanelLeftClose />}
+          </button>
+          <button
+            className="mobile"
+            title="Open menu"
+            onClick={() => {
+              setMobile(true);
+              drawer.current?.showModal();
+            }}
+          >
+            <Menu />
+          </button>
+          <h1>{routes[page]}</h1>
+          <button
+            className="search"
+            aria-label="Search instruments"
+            onClick={() => dialog.current?.showModal()}
+          >
+            <Search />
+            <span>Search markets…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <span className="badge">Demo data</span>
+          <button title="Toggle theme" onClick={toggleTheme}>
+            {light ? <Moon /> : <Sun />}
+          </button>
+          <Link href="/alerts" className="bell" title="Alerts">
+            <Bell />
+            {alerts.length > 0 && <i />}
+          </Link>
+          <Link href="/settings" className="avatar" title="Settings">
+            TV
+          </Link>
+        </header>
+        <dialog ref={dialog} className="finder" onClose={() => search("")}>
+          <div className="row">
+            <Search />
+            <input
+              autoFocus
+              aria-label="Search markets"
+              value={query}
+              placeholder="Symbol or company"
+              onChange={(e) => search(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" && matches.length)
+                  chooseResult(matches[0].symbol);
+              }}
+            />
+            <button
+              title="Close search"
+              onClick={() => dialog.current?.close()}
+            >
+              <X />
+            </button>
+          </div>
+          {matches.length ? (
+            matches.map((a) => (
+              <button
+                className="quote"
+                key={a.symbol}
+                onClick={() => chooseResult(a.symbol)}
+              >
+                {a.symbol}
+                <small>{a.name}</small>
+                <Delta n={a.change} />
+              </button>
+            ))
+          ) : (
+            <Empty />
+          )}
+        </dialog>
+        <main>
+          {(mode || stale) && (
+            <div className="notice">
+              <AlertTriangle />
+              {mode === "Stale" || !mode
+                ? "Stale data · Showing the last available snapshot"
+                : mode + " preview"}
+              <button
+                className="end"
+                onClick={mode ? reset : () => result.refetch()}
+              >
+                {mode ? "Exit preview" : "Refresh"}
+              </button>
+            </div>
+          )}
+          {(result.isError && !d) || mode === "Error" ? (
+            <div role="alert" className="empty">
+              Market snapshot unavailable.
+              <button className="chip" onClick={reset}>
+                Retry
+              </button>
+            </div>
+          ) : mode === "Empty" || d?.instruments.length === 0 ? (
+            <Empty>No market data available.</Empty>
+          ) : !desk || !d || !ready || mode === "Loading" ? (
+            <div role="status" className="skeleton panel">
+              <LoaderCircle className="animate-spin" /> Loading workspace…
+            </div>
+          ) : (
+            <>
+              <div className="ticker" aria-label="Market ticker">
+                {d.instruments.slice(0, 6).map((a) => (
+                  <button
+                    key={a.symbol}
+                    onClick={() => open(a.symbol)}
+                    aria-label={"Chart " + a.symbol}
+                  >
+                    <span>{a.symbol}</span>
+                    <strong>{num(a.price)}</strong>
+                    <Delta n={a.change} />
+                    <Spark item={a} />
+                  </button>
+                ))}
+              </div>
+              <div className="snapshot">
+                <span>
+                  {page === "dashboard" || mode === "Stale"
+                    ? "Market overview"
+                    : routes[page]}
+                </span>
+                <small>Sample · {d.asOf}</small>
+              </div>
+              {page === "dashboard" || mode === "Stale" ? (
+                <Dashboard desk={desk} />
+              ) : page === "settings" ? (
+                <Settings desk={desk} />
+              ) : [
+                  "portfolio",
+                  "paper",
+                  "alerts",
+                  "assistant",
+                  "backtesting",
+                ].includes(page) ? (
+                <Tools desk={desk} page={page} />
+              ) : (
+                <Research page={page} desk={desk} />
+              )}
+            </>
+          )}
+        </main>
+      </div>
+    </div>
+  );
+}
