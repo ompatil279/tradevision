@@ -20,6 +20,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 12** adds [Backtesting](http://127.0.0.1:3000/backtesting) and [Prediction History](http://127.0.0.1:3000/history). Follow the [replay guide](docs/BACKTESTING.md) to import authorised data, evaluate the Step 11 models and provide dated execution terms.
 
+**Step 13** adds [AI Decisions](http://127.0.0.1:3000/decisions). Inspect twelve research agents, conflicting evidence, calendar risks and validation checks. Read the [research protocol](docs/DECISIONS.md) to refresh Step 12 snapshots and understand abstentions.
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.
@@ -71,7 +73,7 @@ If PostgreSQL already has a data volume, changing .env alone will not reset its 
 | backend | FastAPI, Pydantic, SQLAlchemy, psycopg and Redis client |
 | infrastructure | PostgreSQL initialization. Root Compose connects all four services. |
 | machine_learning | Separate CPU research dependencies. PyTorch is deferred until a model requires it. |
-| data_pipeline and agents | Reserved for ingestion and decision support |
+| data_pipeline and agents | Ingestion and decision support module guides |
 | tests and scripts | Unit tests and end-to-end smoke check |
 | docs | Development conventions and verification commands |
 

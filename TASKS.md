@@ -112,3 +112,11 @@ The audit covers implementation behavior. It does not establish market coverage,
 - [x] Verify database migration and immutability, unit calculations, both window modes and browser behaviour.
 - [ ] Acquire permissioned prices, point-in-time constituents, dated fee schedules, roll records and market events for actual performance evaluation. No model has been promoted on test data.
 - [ ] Keep Step 13 decisions experimental pending independent prospective evidence.
+
+## Stage 13 · Multi-agent research
+
+- [x] Add twelve roles with timestamped evidence, uncertainty, source references and limitations.
+- [x] Learn associations on non-overlapping development outcomes, group related signals, enforce frozen-model eligibility and check current prices and upcoming events.
+- [x] Provide seven classifications, gated paper levels, historical comparisons and a read-only agent dashboard.
+- [x] Exercise all classifications, conflicting and duplicate evidence, missing or stale prices, risk vetoes, holdout isolation and API behaviour.
+- [ ] Regenerate archives on audited histories. Evaluate the combined policy prospectively, including bearish scenarios, calendar completeness and execution costs. Keep broker access disabled.

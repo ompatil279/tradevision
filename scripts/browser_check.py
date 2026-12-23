@@ -19,12 +19,13 @@ def verify():
         links = tab.locator("aside nav a").evaluate_all(
             "links => links.map(a=>[a.pathname,a.title])"
         )
-        assert len(links) == 18
+        assert len(links) == 19
         for route, title in links:
             tab.goto(BASE + route)
             tab.locator(
                 {
                     "/screener": ".equityDesk .panel",
+                    "/decisions": ".decisionDesk .panel",
                     "/predictions": ".forecastDesk .panel",
                     "/backtesting": ".replay .panel",
                     "/history": ".replay .panel",
@@ -42,7 +43,7 @@ def verify():
                 assert tab.evaluate(
                     "document.documentElement.scrollWidth<=innerWidth"
                 ), (route, width)
-        print("18 routes × 5 widths passed")
+        print("19 routes × 5 widths passed")
 
         def click(label):
             tab.get_by_text(label, exact=True).first.click()
@@ -96,6 +97,12 @@ def verify():
         tab.get_by_label("Quantity").fill("2")
         click("Simulate buy")
         tab.get_by_text("2 × ₹1,462.35").wait_for()
+        tab.goto(BASE + "/decisions")
+        tab.get_by_label("Decision asset").select_option("GOLD")
+        tab.get_by_role("button", name="21D", exact=True).click()
+        tab.get_by_text("GOLD · 21 sessions", exact=True).wait_for()
+        assert tab.locator(".agentList details").count() == 12
+        tab.get_by_text("Master Decision", exact=True).click()
         tab.goto(BASE + "/backtesting")
         tab.get_by_text("Demo", exact=True).click()
         click("Run simulation")

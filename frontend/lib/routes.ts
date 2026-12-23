@@ -2,6 +2,7 @@ export const routes = {
   dashboard: "Dashboard",
   markets: "Markets",
   predictions: "AI Predictions",
+  decisions: "AI Decisions",
   screener: "Stock Screener",
   metals: "Gold and Silver",
   global: "Global Markets",

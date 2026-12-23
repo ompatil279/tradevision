@@ -63,3 +63,7 @@ GET /api/v1/forecasts?asset=NIFTY%2050&horizon=1&limit=5 returns the universe, h
 - GET /api/v1/issued-forecasts returns original Stage 11 publications, newest first. Use limit from 1 to 100 and before with the last ID for pagination.
 
 See [backtesting](BACKTESTING.md) for input contracts, metric definitions and limitations.
+
+## Decision research
+
+GET /api/v1/decisions?asset=NIFTY%2050&horizon=1 returns classification, version, as_of, freshness, horizon, regimes, conflicts, known events, twelve structured findings and a nullable setup. Each finding has analysis, direction, quality, uncertainty, supporting, opposing, sources, timestamp, limitations, role and details. Missing evidence returns an explicit abstention. Unsupported selections return 422. See [AI Decisions](DECISIONS.md).

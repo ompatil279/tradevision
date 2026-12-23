@@ -1,0 +1,70 @@
+.decisionDesk,
+.decisionPair,
+.decisionLevels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+}
+.decisionDesk {
+  overflow-wrap: anywhere;
+}
+.decisionDesk p {
+  margin: 7px 0;
+}
+.decisionDesk small {
+  display: block;
+  color: var(--sub);
+  margin: 8px 0;
+  font-size: 12px;
+}
+.decisionDesk summary {
+  cursor: pointer;
+}
+.decisionDesk code {
+  display: block;
+  margin-top: 10px;
+}
+.decisionVerdict {
+  font-size: 21px;
+}
+.decisionLevels {
+  grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
+}
+.agentList details {
+  border-top: 1px solid var(--stroke);
+}
+.agentList summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 0.8fr) 16px;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 3px;
+}
+.agentList summary:hover,
+.agentList details[open] summary {
+  background: var(--hover);
+}
+.agentList details[open] svg {
+  transform: rotate(180deg);
+}
+.agentBody {
+  padding: 4px 8px 14px;
+}
+@media (min-width: 940px) {
+  .decisionPair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 540px) {
+  .agentList summary {
+    grid-template-columns: minmax(0, 1fr) 16px;
+  }
+  .agentList svg {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .agentList span {
+    grid-column: 1;
+  }
+}

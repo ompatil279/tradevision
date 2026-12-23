@@ -11,6 +11,7 @@ import {
   LayoutDashboard,
   ChartNoAxesCombined,
   Sparkles,
+  Network,
   ListFilter,
   Coins,
   Globe2,
@@ -42,6 +43,7 @@ import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
 import News from "./news";
 import Equities from "./equities";
+import Decisions from "./decisions";
 import Forecasts from "./forecasts";
 import Replay, { History as IssuedHistory } from "./replay";
 import Metals from "./metals";
@@ -54,6 +56,7 @@ const icons = [
   LayoutDashboard,
   ChartNoAxesCombined,
   Sparkles,
+  Network,
   ListFilter,
   Coins,
   Globe2,
@@ -72,10 +75,10 @@ const icons = [
 ];
 const headings: Record<number, string> = {
   0: "Overview",
-  4: "Intelligence",
-  9: "Analysis",
-  11: "Workspace",
-  16: "System",
+  5: "Intelligence",
+  10: "Analysis",
+  12: "Workspace",
+  17: "System",
 };
 function read<T>(key: string, fallback: T): T {
   try {
@@ -128,7 +131,7 @@ function Workspace({
   const [demoEquity, showDemo] = useState(Boolean(initialSector));
   const stored =
     (equityPage && !demoEquity) ||
-    ["global", "news", "geopolitics", "metals"].includes(page);
+    ["global", "news", "geopolitics", "metals", "decisions"].includes(page);
   const [watch, setWatch] = useState<string[]>([]),
     [alerts, setAlerts] = useState<Alert[]>([]),
     [symbol, change] = useState("NIFTY 50");
@@ -401,6 +404,8 @@ function Workspace({
             ) : (
               <Equities page={page} />
             )
+          ) : page === "decisions" ? (
+            <Decisions />
           ) : page === "global" ? (
             <Global />
           ) : page === "news" ? (

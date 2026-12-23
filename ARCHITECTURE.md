@@ -57,3 +57,7 @@ An opt-in trainer container reads the same PostgreSQL records as the API. Point-
 ## Stage 12 · Model validation
 
 The offline replay worker reuses Stage 11 estimators with an outer assessment boundary. Each immutable tv12 snapshot stores fold provenance, pre-outcome features by digest, model estimates, realized outcomes, optional execution records and fixed ensemble gates. FastAPI computes interactive strategy comparisons over saved rows. PostgreSQL triggers protect both legacy predictions and the version registry. Issued tv11 reports use a separate cursor-paginated endpoint. See [the evaluation protocol](docs/BACKTESTING.md).
+
+## Step 13 · Decision research
+
+The trainer computes development-fold evidence profiles and a current-origin prediction from the frozen final fold. Only successful tv12 validation stores that prediction. Existing immutable versions remain unchanged. FastAPI reads the selected snapshot, rechecks market freshness and local schedules, then packages eight specialist findings, model evidence, historical comparisons, risk checks and a decision. The Next.js route has no write path to orders or accounts. See [the decision protocol](docs/DECISIONS.md).
