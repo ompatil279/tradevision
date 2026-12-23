@@ -41,6 +41,7 @@ import { loadSnapshot } from "@/lib/mock-data";
 import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
 import News from "./news";
+import Metals from "./metals";
 import Geopolitics from "./geopolitics";
 import { Dashboard } from "./dashboard";
 import { Research } from "./research";
@@ -163,13 +164,7 @@ function Workspace({ page }: { page: Page }) {
         url(page) + "?symbol=" + encodeURIComponent(s),
       );
       window.scrollTo(0, 0);
-    } else if (
-      page !== "metals" ||
-      !result.data?.instruments.some(
-        (a) => a.symbol === s && a.group === "Metals",
-      )
-    )
-      router.push("/technical?symbol=" + encodeURIComponent(s));
+    } else router.push("/technical?symbol=" + encodeURIComponent(s));
   };
   const nav = (
     <>
@@ -291,13 +286,13 @@ function Workspace({ page }: { page: Page }) {
           >
             <Search />
             <span>
-              {["global", "news", "geopolitics"].includes(page)
+              {["global", "news", "geopolitics", "metals"].includes(page)
                 ? "Search demo…"
                 : "Search markets…"}
             </span>
             <kbd>Ctrl K</kbd>
           </button>
-          {!["global", "news", "geopolitics"].includes(page) && (
+          {!["global", "news", "geopolitics", "metals"].includes(page) && (
             <span className="badge">Demo data</span>
           )}
           <button title="Toggle theme" onClick={toggleTheme}>
@@ -353,6 +348,8 @@ function Workspace({ page }: { page: Page }) {
             <Global />
           ) : page === "news" ? (
             <News />
+          ) : page === "metals" ? (
+            <Metals />
           ) : page === "geopolitics" ? (
             <Geopolitics />
           ) : (

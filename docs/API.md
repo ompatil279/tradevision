@@ -35,3 +35,10 @@ GET /api/v1/news/intelligence returns stories, trend points, companies, instrume
 ## Geopolitical intelligence
 
 GET /api/v1/geo/overview returns the composite index, rolling timeline, country centres, event evidence and escalation IDs. GET /api/v1/geo/events/{event_id} returns a selected event, historical matches, exclusion reasons, explanations and asset matrix. Both accept optional timezone-aware as_of timestamps. Future dates return 422. Events unavailable by the requested time return 404. The existing /api/v1/geopolitical-events collection lists raw event rows. See [study definitions and import controls](GEOPOLITICS.md).
+
+## Precious metals
+
+- GET /api/v1/metals/dashboard returns dated series by basis, INR comparisons, drivers, risk, sentiment, volatility and seasonal changes.
+- GET /api/v1/metals/dataset?metal=SILVER&horizon=21 downloads JSON training rows or an empty array with a coverage notice. Valid horizons are 1, 3, 5, 21 and 63 sessions.
+
+Both endpoints accept an optional offset-aware as_of timestamp. See [metals](METALS.md) for the import schema and target definition.

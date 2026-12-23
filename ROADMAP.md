@@ -1,6 +1,6 @@
 # TradeVision AI roadmap
 
-Each stage has an exit check. Stages 1–3, technical analysis and the global intelligence engine are implemented. Stage 6 requires authorised imports for full coverage. Stage 7 provides news ingestion and local analysis. Broader accuracy evaluation and additional provider verification remain open. Stage 4 has working imports with outstanding provider entitlements. Stage 8 adds source-linked event studies with coverage and calibration checks outstanding. Dashboard forecasts remain illustrative.
+Each stage has an exit check. Stages 1–3, technical analysis and the global intelligence engine are implemented. Stage 6 requires authorised imports for full coverage. Stage 7 provides news ingestion and local analysis. Broader accuracy evaluation and additional provider verification remain open. Stage 4 has working imports with outstanding provider entitlements. Stage 8 adds source-linked event studies with coverage and calibration checks outstanding. Stage 9 implements gold and silver with provider-dependent coverage. Other dashboard forecasts remain illustrative.
 
 | Stage | Deliverable and acceptance check |
 |---|---|
@@ -12,7 +12,7 @@ Each stage has an exit check. Stages 1–3, technical analysis and the global in
 | 6. Global intelligence | Align indices, FX, rates and macro releases by actual availability and vintage. Test holiday mismatches. |
 | 7. News intelligence | Deduplicate permitted news, identify entities and evaluate sentiment on labeled samples. |
 | 8. Geopolitical intelligence | Map sourced events to exposed regions and sectors. Review confidence and contradictory reports. |
-| 9. Commodity intelligence | Cover gold, silver, energy and other commodities. Reconcile units, INR conversion, expiry and futures rolls. |
+| 9. Commodity intelligence | Gold and silver have separate pipelines, native units, INR comparisons and isolated contracts. Future extensions include energy and explicit roll studies. |
 | 10. Fundamental analysis | Normalize filings, ratios and revisions. Verify point-in-time queries against original disclosures. |
 | 11. Prediction models | Compare naive, linear, XGBoost and LightGBM forecasts per horizon on chronological splits. Evaluate calibration before adding PyTorch. |
 | 12. Backtesting | Walk forward with purged overlapping labels, fees, slippage and historical constituents. Report drawdown and benchmark returns. |

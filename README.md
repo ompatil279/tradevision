@@ -12,6 +12,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 8** adds [Geopolitical Intelligence](http://127.0.0.1:3000/geopolitics). After initializing .env run `docker compose --profile geo up -d --build --wait` for news, USGS, Federal Register monitoring and local MiniLM. Event studies need authorised closing prices. Read the [index formula, archive schema and benchmarks](docs/GEOPOLITICS.md).
 
+**Step 9** adds [Gold and Silver](http://127.0.0.1:3000/metals). After startup run `docker compose exec backend python -m backend.metal_data public` for public quotes, monthly averages, FX and macro data. Read the [metals guide](docs/METALS.md) for MCX, physical demand, historical spot closes and five training horizons. This page uses stored data only.
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.

@@ -66,4 +66,12 @@ See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders ar
 - [x] Validate seven core assets, sector indices, five horizons, benchmark subtraction, sample counts, dispersion, intervals and missing-data handling. See [the implementation guide](docs/GEOPOLITICS.md).
 - [ ] Expand geographic and language coverage. Review classifications and sector mappings against human labels. Validate longer historical event archives with licensed prices and complete exchange calendars before interpreting empirical relationships.
 
-Next planned work is Stage 9, commodity intelligence.
+## Stage 9 · Gold and silver
+
+- [x] Add versioned imports, separate drivers, period alignment, units and contract validation.
+- [x] Build the stored dashboard, seasonality, volatility, domestic comparisons, currency decomposition, news and risk context.
+- [x] Export realised outcomes at 1, 3, 5, 21 and 63 sessions with cutoff and missing-session tests. Keep forecasting disabled.
+- [x] Test migrations, public imports, browser controls and responsive layouts. Document [coverage and limitations](docs/METALS.md).
+- [ ] Obtain entitled MCX, physical, sector demand and timestamped daily spot archives. Validate source calendars, availability and coverage before training.
+
+Next planned work is Stage 10, fundamental analysis.

@@ -26,6 +26,7 @@ def verify():
                 {
                     "/global": ".globalWorkspace .atlas",
                     "/news": ".newsRoom .panel:first-of-type",
+                    "/metals": ".metalsDesk .panel",
                     "/geopolitics": ".geoDesk .panel",
                 }.get(route, ".ticker")
             ).first.wait_for()
@@ -148,8 +149,12 @@ def verify():
         tab.get_by_text("Stored observations", exact=True).wait_for()
         assert "Illustrative scenario" not in tab.locator("main").inner_text()
         tab.goto(BASE + "/metals")
-        tab.get_by_label("Chart instrument").select_option("SILVER")
-        assert tab.get_by_label("Chart instrument").input_value() == "SILVER"
+        tab.get_by_label("Dataset metal").select_option("Silver")
+        tab.get_by_label("Trading sessions").select_option("63")
+        with tab.expect_download() as exported:
+            tab.get_by_text("Export JSON").click()
+        assert "SILVER-63d" in exported.value.suggested_filename
+        tab.get_by_label("Refresh metals").click()
         tab.goto(BASE + "/markets")
         tab.get_by_label("Group").select_option("Stocks")
         tab.get_by_label("Sort").select_option("Price ↓")

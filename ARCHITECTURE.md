@@ -41,3 +41,7 @@ Migration 94202a883dab adds a unique article fingerprint, retained excerpt, clus
 The geo profile enables separate news and geopolitical polling workers. The latter scans dated news and two official public sources. An advisory lock serializes evidence writes. PostgreSQL stores event times and provenance in geopolitical_events. geo_signals stores immutable episode metadata, an optional news link and a 384-dimensional vector. A local ONNX encoder is shared with the news infrastructure using separate model files.
 
 FastAPI performs exact pgvector cosine retrieval, then applies structured similarity, evidence and time checks. backend/geo_study.py selects independent per-asset windows, keeps realised results separate from the historical sample and reports benchmark availability. The frontend requests the overview and a single selected study, with cutoff-specific query keys. The detailed [runbook](docs/GEOPOLITICS.md) documents selection biases and missing data.
+
+## Stage 9 · Precious metals
+
+The metal_data CLI stores timestamped scalar vintages by provider, basis, contract and expiry. Shared macro readings remain in global_observations. The metal_engine cursor advances by historical availability and supplies separate gold and silver feature builders. The API joins stored news and event evidence, serves descriptive charts and exports realised spot outcomes. Futures never roll automatically. Read [METALS.md](docs/METALS.md) for source conventions and calculation boundaries.

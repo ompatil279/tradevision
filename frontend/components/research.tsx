@@ -10,7 +10,6 @@ import {
   Select,
   Tabs,
   num,
-  Quotes,
   Jump,
 } from "./common";
 import {
@@ -128,32 +127,6 @@ export function Research({ desk, page }: { desk: Desk; page: Page }) {
           </p>
         </Panel>
         <Watch desk={desk} />
-      </div>
-    );
-  }
-  if (page === "metals") {
-    const items = all.filter((a) => a.group === "Metals");
-    const shown = items.find((a) => a.symbol === desk.symbol) ?? items[0];
-    return (
-      <div className="stack">
-        <Panel title={panelTitle}>
-          <Quotes desk={desk} items={items} stars />
-        </Panel>
-        <PriceChart
-          desk={{
-            ...desk,
-            symbol: shown.symbol,
-            data: { ...d, instruments: items },
-          }}
-        />
-        {page === "metals" && (
-          <Panel title="Gold / silver ratio">
-            <strong className="price">
-              {num((items[0].price * 100) / items[1].price)}
-            </strong>
-            <p>Gold per kg divided by silver per kg.</p>
-          </Panel>
-        )}
       </div>
     );
   }

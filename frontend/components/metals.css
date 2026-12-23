@@ -1,0 +1,99 @@
+.metalsDesk {
+  overflow-wrap: anywhere;
+}
+.metalsDesk .panel {
+  min-width: 0;
+}
+.metalsDesk small {
+  display: block;
+  font-size: 12px;
+  color: var(--sub);
+  margin-top: 3px;
+  font-weight: 400;
+}
+.metalStrip,
+.metalPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.metalStrip {
+  grid-template-columns: 1fr 1fr 1.15fr;
+}
+.metalValue {
+  font-size: 23px;
+  letter-spacing: -0.6px;
+  margin-right: 6px;
+}
+.metalRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid var(--stroke);
+  margin-top: 10px;
+  padding-top: 10px;
+}
+.metalRow b {
+  text-align: right;
+  font-weight: 600;
+}
+.metalsDesk select {
+  min-width: 0;
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+.metalsDesk .notice {
+  flex-wrap: wrap;
+}
+.metalHeat {
+  max-height: 360px;
+  overflow: auto;
+  margin-bottom: 10px;
+}
+.metalHeat table {
+  width: 100%;
+  border-spacing: 3px;
+  border-collapse: separate;
+}
+.metalHeat td,
+.metalHeat th {
+  text-align: center;
+  padding: 7px 6px;
+  font-size: 12px;
+  border: 0;
+  border-radius: 4px;
+}
+.metalHeat th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+}
+.metalHeat tbody th {
+  left: 0;
+  top: auto;
+}
+@media (max-width: 960px) {
+  .metalStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metalStrip .panel:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 790px) {
+  .metalPair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .metalStrip .panel {
+    padding: 12px;
+  }
+  .metalStrip h2 {
+    font-size: 13px;
+  }
+  .metalValue {
+    font-size: 19px;
+  }
+}

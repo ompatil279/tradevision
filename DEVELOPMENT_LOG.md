@@ -53,3 +53,9 @@ Added the geopolitical collector, historical archive loader, date-aware risk das
 - All 49 tests passed locally with PostgreSQL, pgvector, Redis, MiniLM and FinBERT. Verified upgrade, downgrade, re-upgrade and schema comparison. Checked production build, browser interactions and 18 routes at five widths with both populated and empty storage.
 - Verified the calculations with controlled price fixtures. Public notices alone did not provide a price panel or enough evidence for market direction. No market data, retrieved notices or weights were committed.
 - GitHub integration exposed a missing extension on standalone PostgreSQL. The Stage 8 migration now enables vector before creating the embedding column. Repeated all 49 checks on a clean database without the Compose initialization script.
+
+## 2026-12-23 · Stage 9
+
+Replaced the metals demo with a stored-data dashboard. Added independent gold and silver pipelines, imports, versioned observations, India comparisons and five historical label horizons. The public import populated 3,262 metal and driver records and 498 shared observations in disposable PostgreSQL. All nine sources responded, including 1,606 World Bank monthly price observations. MCX and domestic retail coverage still require authorised imports. No forecasts were generated.
+
+Verified Alembic upgrade, downgrade, re-upgrade and schema checks with PostgreSQL 16, pgvector and Redis. The test run passed 54 cases with two optional model checks skipped. Ruff, TypeScript, ESLint and the production build passed. Chromium covered 18 routes at five widths with both populated and empty databases. Checked price selectors, heatmap history and the 63-session silver export. Local tests used native processes. GitHub Actions covers Compose.
