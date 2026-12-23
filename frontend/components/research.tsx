@@ -22,18 +22,22 @@ import {
 } from "./dashboard";
 import { routes, type Page } from "@/lib/routes";
 
-export function Research({ desk, page }: { desk: Desk; page: Page }) {
+export function Research({
+  desk,
+  page,
+  initialSector,
+}: {
+  desk: Desk;
+  page: Page;
+  initialSector: string;
+}) {
   const d = desk.data,
     all = d.instruments,
     stocks = ranked(all);
   const [filter, setFilter] = useState("All"),
     [sort, setSort] = useState("Default"),
     [query, search] = useState("");
-  const [sector, setSector] = useState(() =>
-    typeof window === "undefined"
-      ? "All sectors"
-      : new URLSearchParams(location.search).get("sector") || "All sectors",
-  );
+  const [sector, setSector] = useState(initialSector || "All sectors");
   const [limit, setLimit] = useState("");
   const text = (
     <input

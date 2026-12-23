@@ -84,4 +84,15 @@ See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders ar
 - [ ] Recheck GDELT after HTTP 503. Complete the open coverage, licensing, calendar and evaluation items above before financial deployment.
 - [ ] Retire remaining illustrative dashboard and prediction panels as validated replacements become available.
 
-Stage 10 can begin as development work. This review does not establish market coverage, investment suitability or forecasting accuracy.
+The audit covers implementation behavior. It does not establish market coverage, investment suitability or forecasting accuracy.
+
+## Stage 10 · Fundamental analysis and stock screening
+
+- [x] Add normalized versioned filings, separate statement scopes, dated ownership, guidance, rating changes and pre-release estimates. Import 16 source-linked records covering Infosys, TCS and ICICI Bank.
+- [x] Calculate annual and quarterly growth, returns, leverage, profitability, valuation, cash flow, ownership changes and earnings surprises. Separate operating companies from banks and NBFCs.
+- [x] Expose nine transparent assessments, nine preset screens, combined numeric rules, sorting, sector selection and historical cutoffs.
+- [x] Connect company pages, statements, charts, peers, stored news, private watchlists and technical analysis. Preserve the demonstration pages and sector shortcuts.
+- [x] Verify migrations, revision handling, price and news cutoffs, calculations and browser interactions. See [EQUITIES.md](docs/EQUITIES.md).
+- [ ] Expand authorised issuer coverage, pricing and corporate actions, consensus histories, credit releases and institutional holdings. Review accounting comparability and calibrate lender thresholds before production research.
+
+Stage 11 is prediction modeling. Training and forecasts remain disabled.

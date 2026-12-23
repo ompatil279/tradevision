@@ -76,3 +76,13 @@ Reviewed the implementation at faa72c9 and tested the fixes in aa803d8. No Stage
 The final local suite passed 62 tests without skips, including CPU FinBERT and MiniLM. Two upstream test framework deprecation warnings remain. Ruff, TypeScript, ESLint, production build and browser checks passed. Chromium exercised the 18 main routes and the separate stored-data view at 320, 390, 768, 1080 and 1440 pixels. The additional chart test used disposable fixtures. Repeated the main route checks against public imports.
 
 The UI still contains labelled demo instruments, forecasts, performance, sample trading and assistant responses. The global scenario is explicitly selected and separate from stored mode. Clarified the homepage outlook and stored risk labels. The review verifies selected calculations and data flow, not independent vendor accuracy or market-wide completeness. Broker and licensed archives, full holiday calendars and representative model calibration remain open. No trading or forecast model was enabled.
+
+## 2026-12-23 · Stage 10
+
+Added Alembic revision 78b083315ba0 and an atomic, idempotent disclosure importer. The initial archive contains 16 sourced records for three Indian listings. Inputs are manually normalized, with date-only releases deferred until the following midnight IST. The Infosys ownership filing uses a retrieval bound. Stored prices, company news and estimates must be available by the selected cutoff.
+
+Built the equity screening and issuer APIs, nine rule groups and nine screens. Added historical company pages, financial charts, peer comparisons, disclosure links, watchlist saving and navigation to stored technical analysis. Fixed swapped exchange and symbol labels during testing, restored the demo sector shortcut and corrected technical navigation to retain the selected company.
+
+Local verification used PostgreSQL 16, pgvector, Redis, FastAPI and the production Next.js build. Migration upgrade, downgrade, re-upgrade and schema checks passed. All 68 Python tests passed with two framework deprecation warnings. Ruff, TypeScript, ESLint, build and smoke checks passed. Chromium exercised 18 routes at five widths and the stored-data regression. The dedicated equity check verified the nine preset options, quarterly screen, ROE filter, historical filing selection, statement controls, private watchlist save and INFY technical lookup.
+
+The archive is a small historical selection. Live exchange-wide ingestion, price entitlements and representative validation of thresholds remain open. Missing source data is not replaced with demo values.

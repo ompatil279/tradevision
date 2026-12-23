@@ -1,7 +1,7 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { Suspense, useRef, useState, useEffect } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import {
   QueryClient,
   QueryClientProvider,
@@ -41,6 +41,7 @@ import { loadSnapshot } from "@/lib/mock-data";
 import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
 import News from "./news";
+import Equities from "./equities";
 import Metals from "./metals";
 import Geopolitics from "./geopolitics";
 import { Dashboard } from "./dashboard";
@@ -90,16 +91,37 @@ export default function Terminal({ page }: { page: Page }) {
   const [client] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={client}>
-      <Workspace page={page} />
+      {page === "screener" ? (
+        <Suspense>
+          <SectorWorkspace />
+        </Suspense>
+      ) : (
+        <Workspace page={page} />
+      )}
     </QueryClientProvider>
   );
 }
-function Workspace({ page }: { page: Page }) {
+function SectorWorkspace() {
+  const sector = useSearchParams().get("sector") ?? "";
+  return <Workspace key={sector} page="screener" initialSector={sector} />;
+}
+function Workspace({
+  page,
+  initialSector = "",
+}: {
+  page: Page;
+  initialSector?: string;
+}) {
   const router = useRouter();
   const [mobile, setMobile] = useState(false),
     [compact, collapse] = useState(false),
     [light, setLight] = useState(false),
     [ready, setReady] = useState(false);
+  const equityPage = page === "screener" || page === "fundamental";
+  const [demoEquity, showDemo] = useState(Boolean(initialSector));
+  const stored =
+    (equityPage && !demoEquity) ||
+    ["global", "news", "geopolitics", "metals"].includes(page);
   const [watch, setWatch] = useState<string[]>([]),
     [alerts, setAlerts] = useState<Alert[]>([]),
     [symbol, change] = useState("NIFTY 50");
@@ -285,16 +307,10 @@ function Workspace({ page }: { page: Page }) {
             onClick={() => dialog.current?.showModal()}
           >
             <Search />
-            <span>
-              {["global", "news", "geopolitics", "metals"].includes(page)
-                ? "Search demo…"
-                : "Search markets…"}
-            </span>
+            <span>{stored ? "Search demo…" : "Search markets…"}</span>
             <kbd>Ctrl K</kbd>
           </button>
-          {!["global", "news", "geopolitics", "metals"].includes(page) && (
-            <span className="badge">Demo data</span>
-          )}
+          {!stored && <span className="badge">Demo data</span>}
           <button title="Toggle theme" onClick={toggleTheme}>
             {light ? <Moon /> : <Sun />}
           </button>
@@ -344,7 +360,27 @@ function Workspace({ page }: { page: Page }) {
           )}
         </dialog>
         <main>
-          {page === "global" ? (
+          {equityPage && (
+            <div className="row wrap">
+              <button
+                className={demoEquity ? "" : "blue"}
+                aria-pressed={!demoEquity}
+                onClick={() => showDemo(false)}
+              >
+                Stored filings
+              </button>
+              <button
+                className={demoEquity ? "blue" : ""}
+                aria-pressed={demoEquity}
+                onClick={() => showDemo(true)}
+              >
+                Demo
+              </button>
+            </div>
+          )}
+          {equityPage && !demoEquity ? (
+            <Equities page={page} />
+          ) : page === "global" ? (
             <Global />
           ) : page === "news" ? (
             <News />
@@ -418,7 +454,11 @@ function Workspace({ page }: { page: Page }) {
                     ].includes(page) ? (
                     <Tools desk={desk} page={page} />
                   ) : (
-                    <Research page={page} desk={desk} />
+                    <Research
+                      page={page}
+                      desk={desk}
+                      initialSector={initialSector}
+                    />
                   )}
                 </>
               )}

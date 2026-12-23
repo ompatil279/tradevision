@@ -14,6 +14,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 9** adds [Gold and Silver](http://127.0.0.1:3000/metals). After startup run `docker compose exec backend python -m backend.metal_data public` for public quotes, monthly averages, FX and macro data. Read the [metals guide](docs/METALS.md) for MCX, physical demand, historical spot closes and five training horizons. This page uses stored data only.
 
+**Step 10** adds [Stock Screener](http://127.0.0.1:3000/screener) and [Fundamental Analysis](http://127.0.0.1:3000/fundamental). After startup run `docker compose exec backend python -m backend.disclosures` for 16 sourced entries across three NSE companies. See [filing coverage, import format and calculations](docs/EQUITIES.md).
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.

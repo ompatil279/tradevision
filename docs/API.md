@@ -44,3 +44,10 @@ GET /api/v1/geo/overview returns the composite index, rolling timeline, country 
 Both endpoints accept an optional offset-aware as_of timestamp. See [metals](METALS.md) for the import schema and target definition.
 
 GET /api/v1/metal-observations exposes individual metal vintages with source and timestamp filters. Exact USD spot closes also feed global reports and geopolitical studies. Event studies require availability strictly before their cutoff. The shared market importers can supply Frankfurter USD/INR and Treasury US10Y to the metals dashboard.
+
+## Equity research
+
+- GET /api/v1/equities/screen returns the eligible universe size, match count, page, sectors, supported fields and nine predefined screens. Use q, sector, preset, sort, descending, offset, limit and repeated rule parameters such as `rule=roe:min:15&rule=debt_equity:max:0.5`. Filters are conjunctive. Nulls sort last.
+- GET /api/v1/equities/{asset_id} returns the company, filing vintages, comparable listings, assessment checks and stored news. Use the listing id from the screen.
+
+Both accept scope (preferred, consolidated or standalone) and an offset-aware as_of timestamp. See [the import and assessment guide](EQUITIES.md).

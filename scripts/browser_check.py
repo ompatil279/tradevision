@@ -24,6 +24,8 @@ def verify():
             tab.goto(BASE + route)
             tab.locator(
                 {
+                    "/screener": ".equityDesk .panel",
+                    "/fundamental": ".equityDesk .panel",
                     "/global": ".globalWorkspace .atlas",
                     "/news": ".newsRoom .panel:first-of-type",
                     "/metals": ".metalsDesk .panel",

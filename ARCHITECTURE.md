@@ -45,3 +45,7 @@ FastAPI performs exact pgvector cosine retrieval, then applies structured simila
 ## Stage 9 · Precious metals
 
 The metal_data CLI stores timestamped scalar vintages by provider, basis, contract and expiry. Shared macro readings remain in global_observations. The metal_engine cursor advances by historical availability and supplies separate gold and silver feature builders. The API joins stored news and event evidence, serves descriptive charts and exports realised spot outcomes. Futures never roll automatically. Read [METALS.md](docs/METALS.md) for source conventions and calculation boundaries.
+
+## Stage 10 · Equity research
+
+The disclosure importer reuses exchange and asset IDs so authenticated watchlists and stored technical analysis address the same listing. Alembic adds equity_disclosures for complete statement vintages, textual updates and source provenance. The existing scalar fundamental_data API stays available. Equity queries filter observation, publication and availability before comparing periods, quotes or peers. Issuer disclosures are independent of the demonstration snapshot. See [EQUITIES.md](docs/EQUITIES.md).

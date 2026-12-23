@@ -2,7 +2,8 @@
 import dynamic from "next/dynamic";
 import type { Metrics, Comparison } from "@/components/studies";
 import Link from "next/link";
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   useQuery,
   QueryClient,
@@ -70,12 +71,13 @@ const ist = (value: string) =>
     timeStyle: "short",
   }) + " IST";
 function Workspace() {
-  const [term, find] = useState(""),
+  const link = useSearchParams();
+  const [term, find] = useState(link.get("symbol") || ""),
     [offset, move] = useState(0),
-    [chosen, choose] = useState<Coverage>(),
+    [selection, choose] = useState<Coverage>(),
     [period, setPeriod] = useState("1d"),
     [basis, setBasis] = useState("raw"),
-    [cutoff, setCutoff] = useState("");
+    [cutoff, setCutoff] = useState(link.get("day") || "");
   const coverage = useQuery({
     queryKey: ["coverage", term, offset],
     queryFn: () =>
@@ -86,6 +88,15 @@ function Workspace() {
           offset,
       ),
   });
+  const chosen =
+    selection ??
+    coverage.data?.items.find(
+      (c) =>
+        String(c.asset_id) === link.get("asset") &&
+        c.source === link.get("source") &&
+        c.timeframe === "1d" &&
+        c.mode !== "simulated",
+    );
   const { data: today } = useQuery({
     queryKey: ["ist-date"],
     queryFn: () => new Date(Date.now() + 19800000).toISOString().slice(0, 10),
@@ -119,7 +130,7 @@ function Workspace() {
   const series = useQuery({
     queryKey: [path],
     queryFn: () => api<Series>(path),
-    enabled: !!chosen,
+    enabled: !!chosen && (!cutoff || !!today),
   });
   const data = series.data;
   return (
@@ -365,7 +376,9 @@ export default function Data() {
   );
   return (
     <QueryClientProvider client={client}>
-      <Workspace />
+      <Suspense>
+        <Workspace />
+      </Suspense>
     </QueryClientProvider>
   );
 }

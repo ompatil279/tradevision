@@ -1,6 +1,6 @@
 # TradeVision AI roadmap
 
-Each stage has an exit check. Stages 1–3, technical analysis and the global intelligence engine are implemented. Stage 6 requires authorised imports for full coverage. Stage 7 provides news ingestion and local analysis. Broader accuracy evaluation and additional provider verification remain open. Stage 4 has working imports with outstanding provider entitlements. Stage 8 adds source-linked event studies with coverage and calibration checks outstanding. Stage 9 implements gold and silver with provider-dependent coverage. Other dashboard forecasts remain illustrative.
+Each stage has an exit check. Stages 1–3, technical analysis and the global intelligence engine are implemented. Stage 6 requires authorised imports for full coverage. Stage 7 provides news ingestion and local analysis. Broader accuracy evaluation and additional provider verification remain open. Stage 4 has working imports with outstanding provider entitlements. Stage 8 adds source-linked event studies with coverage and calibration checks outstanding. Stage 9 implements gold and silver with provider-dependent coverage. Stage 10 adds dated filings and rule-based screening with limited issuer coverage. Other dashboard forecasts remain illustrative.
 
 | Stage | Deliverable and acceptance check |
 |---|---|
