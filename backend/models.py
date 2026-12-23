@@ -313,3 +313,28 @@ class GeoSignal(Base):
     category = string(64, index=True)
     evidence = col(JSONB, nullable=False)
     embedding = col(Vector(384), nullable=False)
+
+
+class MetalObservation(Record):
+    __tablename__ = "metal_observations"
+    series = string(40, index=True)
+    instrument = string(128, default="")
+    expiry = col(sa.Date)
+    unit = string(32)
+    value = money()
+    timing = string(24)
+    __table_args__ = (
+        sa.UniqueConstraint(
+            "series",
+            "instrument",
+            "expiry",
+            "source",
+            "observed_at",
+            "available_at",
+            postgresql_nulls_not_distinct=True,
+            name="uq_metal_vintage",
+        ),
+        sa.CheckConstraint(
+            "observed_at <= published_at AND published_at <= available_at"
+        ),
+    )
