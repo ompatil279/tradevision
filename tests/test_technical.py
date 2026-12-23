@@ -76,3 +76,17 @@ def test_intraday_reset_and_breakout():
     output = describe(bars, "5m", "Asia/Kolkata")
     assert output["values"]["VWAP"] == 300
     assert {"Gap up", "Volume spike", "20-bar breakout"} <= set(output["patterns"])
+
+
+def test_rolling_volume_recovery():
+    bars = fixture(55)
+    bars[-21]["volume"] = None
+    result = describe(bars, "1d", "UTC")
+    assert result["lines"]["VWAP"][-2] is None
+    total = sum(b["volume"] for b in bars[-20:])
+    weighted = sum(
+        b["volume"] * (b["high"] + b["low"] + b["close"]) / 3 for b in bars[-20:]
+    )
+    assert result["values"]["VWAP"] == pytest.approx(weighted / total)
+    assert result["values"]["Volume SMA 20"] == pytest.approx(total / 20)
+    assert result["values"]["OBV"] is None

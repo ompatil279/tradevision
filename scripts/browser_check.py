@@ -159,6 +159,31 @@ def verify():
         tab.get_by_label("Group").select_option("Stocks")
         tab.get_by_label("Sort").select_option("Price ↓")
         assert "TCS" in tab.locator("tbody tr").first.inner_text()
+        if os.getenv("TV_TEST_DB") == "1":
+            # Disposable database populated by tests/test_market.py.
+            tab.goto(BASE + "/data")
+            tab.get_by_label("Search stored symbols").fill("TEST")
+            tab.locator("button.quote").filter(
+                has_text="fixture · simulated"
+            ).first.click()
+            tab.get_by_label("Indicator").select_option("RSI 14")
+            tab.get_by_label("Stored candle chart").locator("canvas").first.wait_for()
+            tab.get_by_text("Hide levels", exact=True).click()
+            tab.get_by_label("Price basis").select_option("adjusted")
+            tab.get_by_text("54.00", exact=True).first.wait_for()
+            tab.get_by_label("As of", exact=True).fill("2025-01-04")
+            tab.get_by_text("50.00", exact=True).first.wait_for()
+            today = tab.get_by_label("As of", exact=True).get_attribute("max")
+            assert today
+            tab.get_by_label("As of", exact=True).fill(today)
+            tab.get_by_text("54.00", exact=True).first.wait_for()
+            for width in (320, 390, 768, 1080, 1440):
+                tab.set_viewport_size({"width": width, "height": 850})
+                tab.wait_for_timeout(150)
+                assert tab.evaluate(
+                    "document.documentElement.scrollWidth<=innerWidth"
+                ), ("/data", width)
+            print("Stored charts, adjusted closes and IST cutoffs passed")
         assert not errors, errors
         print(
             "Chart, search, filters, previews, watchlist, navigation and local tools passed"

@@ -33,7 +33,7 @@ router = APIRouter(prefix="/metals", tags=["Precious metals"])
 
 def inputs(conn, at, archive=False):
     groups = defaultdict(list)
-    for t in (m.MetalObservation, m.GlobalObservation):
+    for t in (m.MetalObservation, m.GlobalObservation, m.EconomicIndicator):
         q = (
             select(t)
             .where(
@@ -44,12 +44,17 @@ def inputs(conn, at, archive=False):
             )
             .order_by(t.id)
         )
-        if t == m.GlobalObservation:
+        if t != m.MetalObservation:
             q = q.where(t.series.in_(set(GOLD + SILVER + METALS) & CAT.keys()))
+        if t == m.EconomicIndicator:
+            q = q.where(
+                t.series.in_(("USD/INR", "US10Y")),
+                t.source.in_(("treasury", "frankfurter")),
+            )
         for r in conn.scalars(q):
             key = r.series + "_SPOT" if r.series in METALS else r.series
             if r.unit != (
-                CAT[r.series][2] if t == m.GlobalObservation else spec(key)[1]
+                CAT[r.series][2] if t != m.MetalObservation else spec(key)[1]
             ):
                 continue
             if (key.endswith("_SPOT") or key == "USD/INR") and r.value <= 0:

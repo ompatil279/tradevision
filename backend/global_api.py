@@ -11,6 +11,7 @@ from .global_data import CAT, IST
 from .global_demo import demo
 from .global_engine import WINDOWS, Point, analyse, briefing, premarket
 from .market import holidays
+from .metal_data import spot_closes
 
 router = APIRouter(prefix="/global", tags=["Global intelligence"])
 ALIASES = {name.upper(): key for key, (name, *_) in CAT.items()} | {
@@ -48,6 +49,14 @@ def read_inputs(conn, cutoff):
                 )
             )
 
+    for r in spot_closes(conn, cutoff):
+        add(
+            r.series.removesuffix("_SPOT"),
+            " · ".join(filter(None, (r.source, r.instrument, "USD/troy oz"))),
+            r,
+            r.value,
+            r.timing,
+        )
     g = m.GlobalObservation
     for r in conn.scalars(select(g).where(*known(g)).order_by(g.available_at)):
         if r.scheduled_for is not None:

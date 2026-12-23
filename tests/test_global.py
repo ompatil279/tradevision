@@ -248,3 +248,25 @@ def test_inflation_uses_same_month_prior_year(monkeypatch):
         for r, _ in feeds.public("bls", date(2025, 1, 1), date(2025, 1, 31))
     }
     assert values["USINF"] == 5
+
+
+def test_incomplete_nifty_session_grid(monkeypatch):
+    from backend.global_engine import target_data
+
+    cutoff = premarket(date(2025, 2, 5))
+    dates = [date(2025, 1, 1) + timedelta(days=i) for i in range(35)]
+    points = []
+    for d in dates:
+        if d.weekday() < 5 and d != date(2025, 2, 3):
+            close = premarket(d) + timedelta(hours=7)
+            points.append(Point(close, close, close, 100 + len(points), "test"))
+    monkeypatch.setenv("MARKET_HOLIDAYS", "{}")
+    days, returns = target_data(points, cutoff)
+    assert days[-2:] == [date(2025, 2, 3), date(2025, 2, 4)]
+    assert returns[-2:] == [None, None]
+    assert analyse({"NIFTY": points}, cutoff, "SPX", 7)["regime"]["return20"] is None
+    monkeypatch.setenv("MARKET_HOLIDAYS", '{"NSE":["2025-02-03"]}')
+    assert target_data(points, cutoff)[1][-1] == pytest.approx(100 / points[-2].value)
+    assert (
+        analyse({"NIFTY": points}, cutoff, "SPX", 7)["regime"]["return20"] is not None
+    )

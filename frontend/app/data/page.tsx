@@ -86,9 +86,22 @@ function Workspace() {
           offset,
       ),
   });
+  const { data: today } = useQuery({
+    queryKey: ["ist-date"],
+    queryFn: () => new Date(Date.now() + 19800000).toISOString().slice(0, 10),
+    refetchInterval: 60000,
+  });
+  const asOf =
+    cutoff && cutoff !== today
+      ? new Date(cutoff + "T23:59:59.999+05:30").toISOString()
+      : "";
   const rates = useQuery({
-    queryKey: ["reference"],
-    queryFn: () => api<Collection<Rate>>("economic-indicators?limit=10"),
+    queryKey: ["reference", asOf],
+    queryFn: () =>
+      api<Collection<Rate>>(
+        "economic-indicators?limit=10" +
+          (asOf ? "&as_of=" + encodeURIComponent(asOf) : ""),
+      ),
   });
   const status = useQuery({
     queryKey: ["status"],
@@ -101,8 +114,7 @@ function Workspace() {
     basis,
     limit: "500",
   });
-  if (cutoff)
-    params.set("as_of", new Date(cutoff + "T23:59:59+05:30").toISOString());
+  if (asOf) params.set("as_of", asOf);
   const path = "market/technical?" + params;
   const series = useQuery({
     queryKey: [path],
@@ -215,6 +227,7 @@ function Workspace() {
               <input
                 type="date"
                 aria-label="As of"
+                max={today}
                 value={cutoff}
                 onChange={(e) => setCutoff(e.target.value)}
               />

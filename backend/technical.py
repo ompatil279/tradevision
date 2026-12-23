@@ -79,12 +79,22 @@ def pivot_line(x, high):
     return pivots, line
 
 
+def rolling_volume_sum(values):
+    """A missing volume invalidates only windows that contain it."""
+    finite = np.isfinite(values)
+    complete = ta.SUM(finite.astype(float), 20) == 20
+    return np.where(complete, ta.SUM(np.where(finite, values, 0.0), 20), np.nan)
+
+
 def volume_weighted(bars, h, l, c, v, frame, zone):
     typical = (h + l + c) / 3
     if frame in {"1d", "1w", "1mo"}:
-        total = ta.SUM(v, 20)
+        total = rolling_volume_sum(v)
         return np.divide(
-            ta.SUM(typical * v, 20), total, out=np.full(len(v), np.nan), where=total > 0
+            rolling_volume_sum(typical * v),
+            total,
+            out=np.full(len(v), np.nan),
+            where=total > 0,
         )
     output = np.full(len(v), np.nan)
     last = None
@@ -126,7 +136,7 @@ def describe(bars, frame, timezone):
     # A gap disables cumulative volume from that point forward only.
     known = np.logical_and.accumulate(np.isfinite(v)) & np.logical_or.accumulate(v > 0)
     volume_ok = bool(known[-1])
-    volume_mean = np.where(known, ta.SMA(v, 20), np.nan)
+    volume_mean = rolling_volume_sum(v) / 20
     lines = {
         "SMA 20": sma,
         "SMA 50": slow,

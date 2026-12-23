@@ -203,6 +203,7 @@ def expose(model):
 
 for resource in (
     m.GlobalObservation,
+    m.MetalObservation,
     m.Asset,
     m.Exchange,
     m.HistoricalPrice,

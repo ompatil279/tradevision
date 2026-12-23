@@ -155,3 +155,46 @@ def test_import_and_api():
         r = client.get(base + "dataset", params={"horizon": 1, **params})
         assert r.json()["rows"][0]["realised_return_pct"] == pytest.approx(1)
         assert client.get(base + "dataset?horizon=2").status_code == 422
+
+
+@pytest.mark.skipif(os.getenv("TV_TEST_DB") != "1", reason="disposable database only")
+def test_spot_and_fx_interoperability():
+    from backend import models as m
+    from backend.geo_study import prices
+    from backend.global_api import read_inputs
+    from backend.metal_api import inputs
+
+    at = T - 400 * DAY
+
+    def sample(series, value):
+        return entry(
+            series=series, value=value, observed_at=at, published_at=at, available_at=at
+        )
+
+    with Session(db) as c:
+        store(
+            c,
+            [
+                sample("SILVER_SPOT", 23),
+                sample("SILVER_QUOTE", 99),
+                sample("SILVER_MONTHLY", 97),
+            ],
+        )
+        c.add(
+            m.EconomicIndicator(
+                series="USD/INR",
+                country="IN",
+                source="frankfurter",
+                observed_at=at,
+                available_at=at,
+                published_at=at,
+                unit="INR per USD",
+                value=75,
+            )
+        )
+        c.flush()
+        assert "SILVER" not in read_inputs(c, at - DAY)[0]
+        assert [p.value for p in read_inputs(c, at)[0]["SILVER"]] == [23]
+        assert "SILVER" not in prices(c, at, {"SILVER"})
+        assert [p.value for p in prices(c, at + DAY, {"SILVER"})["SILVER"].rows] == [23]
+        assert inputs(c, at)[0]["USD/INR", "frankfurter"][0].value == 75

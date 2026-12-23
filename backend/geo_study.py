@@ -12,6 +12,7 @@ from sqlalchemy import select
 
 from . import models as m
 from .market import holidays
+from .metal_data import spot_closes
 
 HORIZONS = (1, 3, 7, 30, 90)
 BASE = ("NIFTY", "BANK NIFTY", "SENSEX", "GOLD", "SILVER", "BRENT", "USD/INR")
@@ -87,6 +88,7 @@ def prices(conn, cutoff, keys):
             *eligible(t),
             t.timeframe == "1d",
             m.Provider.mode != "simulated",
+            m.Asset.kind != "future",
             m.Asset.symbol.in_(keys | set(ALIASES)),
         )
     )
@@ -110,6 +112,18 @@ def prices(conn, cutoff, keys):
             row,
             row.value,
         )
+    if keys & {"GOLD", "SILVER"}:
+        for r in spot_closes(conn, cutoff):
+            key = r.series.removesuffix("_SPOT")
+            if key in keys and r.available_at < cutoff:
+                add(
+                    key,
+                    " · ".join(filter(None, (r.source, r.instrument, r.unit))),
+                    "METALS",
+                    "UTC",
+                    r,
+                    r.value,
+                )
     result = {}
     for (key, source, exchange, zone), days in sorted(groups.items()):
         if key not in result or len(days) > len(result[key].rows):

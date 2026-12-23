@@ -55,6 +55,24 @@ for metal in METALS:
         SPECS[f"{metal}_{basis}"] = (name, unit, 70 if basis == "MONTHLY" else 4)
 
 
+def spot_closes(conn, cutoff):
+    """Share only explicitly dated, exact USD daily closes with other modules."""
+    t = m.MetalObservation
+    return conn.scalars(
+        select(t)
+        .where(
+            t.series.in_([name + "_SPOT" for name in METALS]),
+            t.unit == "USD/troy oz",
+            t.timing == "exact",
+            t.value > 0,
+            t.observed_at <= cutoff,
+            t.published_at <= cutoff,
+            t.available_at <= cutoff,
+        )
+        .order_by(t.available_at, t.id)
+    )
+
+
 class Input(BaseModel):
     model_config = ConfigDict(
         extra="forbid", str_strip_whitespace=True, allow_inf_nan=False

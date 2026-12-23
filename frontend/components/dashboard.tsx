@@ -33,7 +33,7 @@ export function Outlook({ desk }: { desk: Desk }) {
   const o = desk.data.outlook;
   return (
     <Panel
-      title="AI market outlook"
+      title="AI market outlook · Demo"
       icon={<Sparkles className="blue" />}
       action={
         <Link href="/predictions" aria-label="Open AI Predictions">
@@ -255,7 +255,7 @@ export function Dashboard({ desk }: { desk: Desk }) {
           <NewsPreview />
         </Panel>
         <Panel
-          title="Geopolitical risk"
+          title="Geopolitical risk · Stored"
           icon={<ShieldAlert />}
           link="geopolitics"
         >

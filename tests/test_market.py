@@ -101,3 +101,20 @@ def test_kite_contract(monkeypatch):
     bar = feeds.Kite(123).history(product, date(2025, 1, 2), date(2025, 1, 2))[0]
     assert bar.observed_at.isoformat() == "2025-01-02T09:20:00+05:30"
     assert bar.available_at >= bar.observed_at
+
+
+@pytest.mark.parametrize("field", ["low", "volume", "adjusted_close"])
+def test_reject_precision_loss(field):
+    stamp = datetime(2025, 1, 1, tzinfo=UTC)
+    fields = {
+        "open": 1,
+        "high": 1,
+        "low": 1,
+        "close": 1,
+        "published_at": stamp,
+        "available_at": stamp,
+        "observed_at": stamp,
+    }
+    fields[field] = "0.00000000001"
+    with pytest.raises(ValidationError):
+        Candle(**fields)

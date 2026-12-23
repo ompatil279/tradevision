@@ -158,16 +158,13 @@ export default function Studies({
         anchor(null);
       }
     });
-    chart
-      .timeScale()
-      .setVisibleLogicalRange({
-        from: Math.max(
-          0,
-          bars.length -
-            Math.min(100, Math.round(host.current!.clientWidth / 10)),
-        ),
-        to: bars.length + 2,
-      });
+    chart.timeScale().setVisibleLogicalRange({
+      from: Math.max(
+        0,
+        bars.length - Math.min(100, Math.round(host.current!.clientWidth / 10)),
+      ),
+      to: bars.length + 2,
+    });
     return () => chart.remove();
   }, [
     bars,
@@ -280,7 +277,9 @@ export default function Studies({
         </div>
         <p>
           Pattern checks · {metrics.patterns.join(" · ") || "No current flags"}
-          {!metrics.volume_available ? " · Volume indicators unavailable" : ""}
+          {!metrics.volume_available
+            ? " · Incomplete volume · OBV unavailable"
+            : ""}
         </p>
       </div>
       <div>

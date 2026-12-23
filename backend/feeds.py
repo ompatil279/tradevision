@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
-from typing import Literal, Protocol
+from typing import Annotated, Literal, Protocol
 from zoneinfo import ZoneInfo
 
 import httpx
@@ -31,17 +31,20 @@ class Product(BaseModel):
         return self
 
 
+BarAmount = Annotated[Decimal, Field(max_digits=28, decimal_places=10)]
+
+
 class Candle(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     observed_at: AwareDatetime
     published_at: AwareDatetime
     available_at: AwareDatetime
-    open: Decimal
-    high: Decimal
-    low: Decimal
-    close: Decimal
-    volume: Decimal | None = Field(None, ge=0)
-    adjusted_close: Decimal | None = Field(None, gt=0)
+    open: BarAmount
+    high: BarAmount
+    low: BarAmount
+    close: BarAmount
+    volume: Decimal | None = Field(None, ge=0, max_digits=30, decimal_places=6)
+    adjusted_close: BarAmount | None = Field(None, gt=0)
 
     @model_validator(mode="after")
     def quality(self):
@@ -112,7 +115,7 @@ class CSVFeed:
 
 class Action(BaseModel):
     kind: Literal["split", "dividend"]
-    amount: Decimal = Field(gt=0)
+    amount: BarAmount = Field(gt=0)
     effective_at: AwareDatetime
     observed_at: AwareDatetime
     published_at: AwareDatetime

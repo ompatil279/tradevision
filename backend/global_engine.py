@@ -10,6 +10,7 @@ from statistics import stdev
 import numpy as np
 
 from .global_data import CAT, IST
+from .market import holidays
 
 WINDOWS = (7, 30, 90, 252, 756)
 LAGS = (-3, -2, -1, 0, 1, 2, 3)
@@ -143,6 +144,21 @@ def regime(prices, breadth, vix):
     }
 
 
+def session_grid(observed):
+    """Keep missing sessions on the lag axis and preserve actual special sessions."""
+    if not observed:
+        return []
+    closed = holidays("NSE")
+    day = min(observed)
+    last = max(observed)
+    result = []
+    while day <= last:
+        if day in observed or (day.weekday() < 5 and day not in closed):
+            result.append(day)
+        day += timedelta(days=1)
+    return result
+
+
 def target_data(rows, cutoff):
     # Label a session with its first published close. Never backfill later revisions.
     first = {}
@@ -150,10 +166,13 @@ def target_data(rows, cutoff):
         day = p.observed.astimezone(IST).date()
         if p.known <= cutoff and day < cutoff.astimezone(IST).date():
             first.setdefault(day, p)
-    days = sorted(first)[-820:]
+    days = session_grid(set(sorted(first)[-820:]))[-820:]
     dates = days[1:]
     returns = []
     for left, right in zip(days, dates, strict=False):
+        if left not in first or right not in first:
+            returns.append(None)
+            continue
         a, b = first[left], first[right]
         returns.append(
             move("NIFTY", b.value, a.value)
@@ -220,7 +239,9 @@ def analyse(dataset, cutoff, focus, window):
         if p.known <= cutoff:
             prices[p.observed.astimezone(IST).date()] = p.value
     recent = sorted(prices)[-21:]
-    contiguous = all((b - a).days <= 7 for a, b in itertools.pairwise(recent))
+    contiguous = recent == session_grid(set(recent)) and all(
+        (b - a).days <= 7 for a, b in itertools.pairwise(recent)
+    )
     trend_prices = (
         [prices[k] for k in recent] if "NIFTY" in latest and contiguous else []
     )
