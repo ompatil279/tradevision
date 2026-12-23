@@ -162,10 +162,19 @@ def percentages(p):
     return dict(zip(CLASSES, (parts / 100).tolist()))
 
 
-def run(frame, features, h):
+def run(frame, features, h, *, replay_start=None):
     # Last row is a separate, unlabelled inference origin.
     labelled = frame[frame.end.notna()]
-    folds, tr, cal, test = split(labelled)
+    if replay_start is None:
+        folds, tr, cal, test = split(labelled)
+    else:
+        # Outer assessment starts at a fixed boundary. All inner labels must
+        # mature before it, including those used for probability calibration.
+        history = labelled[labelled.end < replay_start]
+        folds, tr, cal, _ = split(history)
+        test = np.flatnonzero(labelled.index >= replay_start)
+        if not len(test):
+            raise Insufficient("No assessment origins")
     data = pd.concat([labelled, frame.tail(1)])
     x = data[features]
     y = data.target.to_numpy()
@@ -221,6 +230,35 @@ def run(frame, features, h):
     positions = frame.index.get_indexer(data.index)
     full_vol, method = garch(frame, np.arange(positions[tr[-1]] + 1), h)
     vol = full_vol[positions]
+    if replay_start is not None:
+        return {
+            "fit_end": data.end.iloc[tr[-1]].isoformat(),
+            "calibration_end": data.end.iloc[cal[-1]].isoformat(),
+            "weights": w.tolist(),
+            "depths": depths.tolist(),
+            "features": list(z.columns),
+            "rows": [
+                {
+                    "at": data.index[i].isoformat(),
+                    "end": data.end.iloc[i].isoformat(),
+                    "session": int(data.session.iloc[i]),
+                    "actual": float(y[i]),
+                    "band": float(band[i]),
+                    "returns": {k: float(v[i]) for k, v in pred.items()},
+                    "probabilities": {
+                        "Ensemble": probs[i].tolist(),
+                        "Logistic": logistic[i].tolist(),
+                        "Class prior": prior[i].tolist(),
+                    },
+                    "volatility": float(vol[i]),
+                    "vol_method": method,
+                    "trailing": float(data.sigma.iloc[i] * np.sqrt(h)),
+                    "realized": float(data.realized.iloc[i]),
+                    "interval": [float(lo[i]), float(hi[i])],
+                }
+                for i in test
+            ],
+        }
     # Scores below this line are reporting and publication gates only.
     errors = {k: rmse(y[test], v[test]) for k, v in pred.items()}
     loss = {

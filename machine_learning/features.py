@@ -140,6 +140,7 @@ def context(conn, at, asset, times, filings):
             "market_sentiment": aggregate(recent, t),
             "geo_risk": risk(latest(events, t), t),
         }
+        item["elections"] = sum(e["category"] == "Election" for e in latest(events, t))
         mentions = [a for a in recent if asset in a.intelligence["assets"]]
         item["issuer_sentiment"] = aggregate(mentions, t, asset)
         if asset in BUILD:
