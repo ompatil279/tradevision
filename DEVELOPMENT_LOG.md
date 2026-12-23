@@ -94,3 +94,5 @@ Added the optional CPU trainer, as-of features, purged validation, calibration, 
 Local verification used native PostgreSQL with pgvector, Redis, FastAPI and production Next.js. Schema upgrade, downgrade and drift checks, Ruff, TypeScript, ESLint, production build, smoke checks and 81 tests passed with two dependency deprecation warnings. Chromium checked 18 routes at five widths. A separate disposable database exercised a populated gold forecast at all five widths. Fixed handling of news without publication times and a browser-native progress bar that miscoloured bearish probabilities.
 
 All fitted-model checks used synthetic fixtures isolated from the project data. The empty gold archive correctly withheld all four horizons. Real-world predictive skill, calibration quality and profitability remain unverified. The trainer image was not built locally because the Docker daemon was unavailable.
+
+Added a Compose CI check for the optional trainer image. It runs all four gold horizons against an empty archive and checks abstention through the frontend proxy.

@@ -31,6 +31,19 @@ jobs:
           docker compose config --quiet
           docker compose up -d --build --wait --wait-timeout 180
           python scripts/smoke.py
+      - name: Verify offline trainer and forecast proxy
+        run: |
+          docker compose run --rm --build trainer --asset GOLD
+          python - <<'PYTHON'
+          import json
+          from urllib.request import urlopen
+          for horizon in (1, 3, 5, 21):
+              url = f"http://127.0.0.1:3000/api/v1/forecasts?asset=GOLD&horizon={horizon}"
+              with urlopen(url, timeout=20) as response:
+                  run, = json.load(response)["runs"]
+              assert run["experimental"] and "prediction" not in run
+              assert run["validation"] == "No eligible daily closes for this feed"
+          PYTHON
       - if: failure()
         run: docker compose logs --tail=80
       - if: always()
