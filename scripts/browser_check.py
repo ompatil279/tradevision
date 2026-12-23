@@ -26,6 +26,8 @@ def verify():
                 {
                     "/screener": ".equityDesk .panel",
                     "/predictions": ".forecastDesk .panel",
+                    "/backtesting": ".replay .panel",
+                    "/history": ".replay .panel",
                     "/fundamental": ".equityDesk .panel",
                     "/global": ".globalWorkspace .atlas",
                     "/news": ".newsRoom .panel:first-of-type",
@@ -95,6 +97,7 @@ def verify():
         click("Simulate buy")
         tab.get_by_text("2 × ₹1,462.35").wait_for()
         tab.goto(BASE + "/backtesting")
+        tab.get_by_text("Demo", exact=True).click()
         click("Run simulation")
         tab.locator("p[role=status]").wait_for()
         tab.goto(BASE + "/assistant")

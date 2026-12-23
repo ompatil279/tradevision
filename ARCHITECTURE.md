@@ -53,3 +53,7 @@ The disclosure importer reuses exchange and asset IDs so authenticated watchlist
 ## Stage 11 · Offline model worker
 
 An opt-in trainer container reads the same PostgreSQL records as the API. Point-in-time adapters reuse global replay, news aggregation, geopolitical risk, company statements and commodity features. The worker writes one immutable JSONB report per experiment to model_versions. FastAPI reads these reports and applies the freshness rule. Next.js displays them separately from demonstrations. Web requests cannot start training or deserialize model binaries. See [experiment design](docs/PREDICTIONS.md).
+
+## Stage 12 · Model validation
+
+The offline replay worker reuses Stage 11 estimators with an outer assessment boundary. Each immutable tv12 snapshot stores fold provenance, pre-outcome features by digest, model estimates, realized outcomes, optional execution records and fixed ensemble gates. FastAPI computes interactive strategy comparisons over saved rows. PostgreSQL triggers protect both legacy predictions and the version registry. Issued tv11 reports use a separate cursor-paginated endpoint. See [the evaluation protocol](docs/BACKTESTING.md).

@@ -18,6 +18,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 11** adds [experimental forecasts](http://127.0.0.1:3000/predictions). Import authorised history and run `docker compose run --rm --build trainer --asset "NIFTY 50"` for all four horizons. See [eligibility, baselines and validation](docs/PREDICTIONS.md).
 
+**Step 12** adds [Backtesting](http://127.0.0.1:3000/backtesting) and [Prediction History](http://127.0.0.1:3000/history). Follow the [replay guide](docs/BACKTESTING.md) to import authorised data, evaluate the Step 11 models and provide dated execution terms.
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.

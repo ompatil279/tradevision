@@ -145,7 +145,8 @@ export default function Forecasts() {
               </>
             )}
             <small>
-              Experimental research only. Step 12 backtesting is pending.
+              Experimental research only. Review holdout evidence in
+              Backtesting.
             </small>
           </>
         )}

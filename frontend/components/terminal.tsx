@@ -43,6 +43,7 @@ import Global from "./global";
 import News from "./news";
 import Equities from "./equities";
 import Forecasts from "./forecasts";
+import Replay, { History as IssuedHistory } from "./replay";
 import Metals from "./metals";
 import Geopolitics from "./geopolitics";
 import { Dashboard } from "./dashboard";
@@ -119,7 +120,11 @@ function Workspace({
     [light, setLight] = useState(false),
     [ready, setReady] = useState(false);
   const equityPage =
-    page === "predictions" || page === "screener" || page === "fundamental";
+    page === "backtesting" ||
+    page === "history" ||
+    page === "predictions" ||
+    page === "screener" ||
+    page === "fundamental";
   const [demoEquity, showDemo] = useState(Boolean(initialSector));
   const stored =
     (equityPage && !demoEquity) ||
@@ -369,7 +374,13 @@ function Workspace({
                 aria-pressed={!demoEquity}
                 onClick={() => showDemo(false)}
               >
-                {page === "predictions" ? "Experiments" : "Stored filings"}
+                {page === "backtesting"
+                  ? "Validation"
+                  : page === "history"
+                    ? "Issued forecasts"
+                    : page === "predictions"
+                      ? "Experiments"
+                      : "Stored filings"}
               </button>
               <button
                 className={demoEquity ? "blue" : ""}
@@ -381,7 +392,11 @@ function Workspace({
             </div>
           )}
           {equityPage && !demoEquity ? (
-            page === "predictions" ? (
+            page === "backtesting" ? (
+              <Replay />
+            ) : page === "history" ? (
+              <IssuedHistory />
+            ) : page === "predictions" ? (
               <Forecasts />
             ) : (
               <Equities page={page} />

@@ -96,3 +96,11 @@ Local verification used native PostgreSQL with pgvector, Redis, FastAPI and prod
 All fitted-model checks used synthetic fixtures isolated from the project data. The empty gold archive correctly withheld all four horizons. Real-world predictive skill, calibration quality and profitability remain unverified. The trainer image was not built locally because the Docker daemon was unavailable.
 
 Added a Compose CI check for the optional trainer image. It runs all four gold horizons against an empty archive and checks abstention through the frontend proxy.
+
+## 2026-12-23 · Step 12
+
+Added immutable records, offline walk-forward model replay, historical execution files, fixed validation gates and the Backtesting and Prediction History screens. Retained the prior demo controls. Corrected a desktop form layout issue found during visual inspection.
+
+Local verification passed 88 tests including the two optional NLP checks. PostgreSQL upgrade, downgrade and schema checks, Redis, API and proxy smoke tests, TypeScript, lint and production build passed. Chromium checked all 18 routes at five widths. A populated disposable replay checked charts and changing model, capital and evaluation period. Two dependency deprecation warnings remained.
+
+Expanding and rolling runs used an isolated synthetic silver fixture. It failed the validation gates and remained experimental. No real instrument or market regime performance is claimed. Refer to docs/BACKTESTING.md for input requirements and assumptions.

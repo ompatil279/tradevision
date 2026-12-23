@@ -55,3 +55,11 @@ Both accept scope (preferred, consolidated or standalone) and an offset-aware as
 ## Experimental forecast registry
 
 GET /api/v1/forecasts?asset=NIFTY%2050&horizon=1&limit=5 returns the universe, horizons and up to 25 recent experiment reports, newest first. Unsupported selections return 422. An empty runs array means no recorded experiment. Each run includes asset, horizon, experimental flag, model_version, prediction_timestamp, validation, provider and available freshness metadata. A successful fresh run adds prediction with current and expected prices, percent return, volatility, direction percentages, price interval and signed SHAP factors. Missing prediction means abstention. See [protocol and commands](PREDICTIONS.md). The legacy scalar predictions endpoint is unchanged.
+
+## Step 12
+
+- GET /api/v1/replays lists immutable replay versions and fixed holdout checks.
+- POST /api/v1/replays/{run_id} accepts a JSON strategy. Send {} for default development results. Optional fields are model, period (development or holdout), start, end, capital, allocation, threshold, confidence, participation and slippage_bps. The operation is read-only. Invalid ranges and unknown models return 422.
+- GET /api/v1/issued-forecasts returns original Stage 11 publications, newest first. Use limit from 1 to 100 and before with the last ID for pagination.
+
+See [backtesting](BACKTESTING.md) for input contracts, metric definitions and limitations.

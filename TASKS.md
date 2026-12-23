@@ -102,4 +102,13 @@ The audit covers implementation behavior. It does not establish market coverage,
 - [x] Record coverage, model versions, uncertainty, holdout errors, importance and SHAP attribution. Withhold stale or unsuccessful forecasts.
 - [x] Connect the read-only API and dashboard. Verify database, browser and synthetic regression tests.
 - [ ] Acquire complete permissioned histories, audit timestamps, calendars, splits and coverage, then evaluate on actual instruments. Defer LSTM, GRU and Transformer trials pending adequate data and compute.
-- [ ] Step 12 needs prospective evaluation, realistic execution costs and risk tests. Keep all results experimental.
+- [ ] Collect prospective observations before promoting any issued model.
+
+## Stage 12 · Backtesting and model validation
+
+- [x] Replay the Step 11 families with expanding and rolling windows, purges, fixed holdout, calibration and transparent baseline checks.
+- [x] Support dated eligibility, fees, taxes, splits, dividends, liquidity, next-open orders and futures rolls through the execution file.
+- [x] Protect forecast history and expose strategy controls, performance charts, model comparisons, regime scores, costs and failed directions.
+- [x] Verify database migration and immutability, unit calculations, both window modes and browser behaviour.
+- [ ] Acquire permissioned prices, point-in-time constituents, dated fee schedules, roll records and market events for actual performance evaluation. No model has been promoted on test data.
+- [ ] Keep Step 13 decisions experimental pending independent prospective evidence.

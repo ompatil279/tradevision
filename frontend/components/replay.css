@@ -1,0 +1,102 @@
+.replay,
+.replayPair,
+.replayStats,
+.replayFields,
+.monthTiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  min-width: 0;
+}
+.replay {
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.replayPlot {
+  height: 244px;
+  overflow: hidden;
+}
+.replay small,
+.replay label {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  margin: 6px 0;
+}
+.replay label,
+.replayStats small {
+  text-transform: capitalize;
+}
+.replay p,
+.replay form {
+  margin: 12px 0;
+}
+.replay input,
+.replay select {
+  max-width: 100%;
+  min-width: 0;
+}
+.replay label input,
+.replay label select {
+  width: 100%;
+  display: block;
+  margin-top: 6px;
+}
+.replayFields {
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}
+.replayStats {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+}
+.replayStats strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.replay .runReplay {
+  background: #2563eb;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+.replayScroll {
+  overflow: auto;
+}
+.replay td,
+.replay th {
+  white-space: nowrap;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.replay td:first-child,
+.replay th:first-child {
+  text-align: left;
+}
+.monthTiles {
+  grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+  gap: 4px;
+}
+.monthTiles div {
+  border-radius: 4px;
+  text-align: center;
+  padding: 6px;
+}
+.replay summary {
+  cursor: pointer;
+}
+@media (min-width: 960px) {
+  .replayPair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.replay form {
+  display: block;
+}
+.replay form .tabs {
+  width: fit-content;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.replayFields {
+  margin: 12px 0;
+}
