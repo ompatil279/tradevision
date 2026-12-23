@@ -59,3 +59,20 @@ Added the geopolitical collector, historical archive loader, date-aware risk das
 Replaced the metals demo with a stored-data dashboard. Added independent gold and silver pipelines, imports, versioned observations, India comparisons and five historical label horizons. The public import populated 3,262 metal and driver records and 498 shared observations in disposable PostgreSQL. All nine sources responded, including 1,606 World Bank monthly price observations. MCX and domestic retail coverage still require authorised imports. No forecasts were generated.
 
 Verified Alembic upgrade, downgrade, re-upgrade and schema checks with PostgreSQL 16, pgvector and Redis. The test run passed 54 cases with two optional model checks skipped. Ruff, TypeScript, ESLint and the production build passed. Chromium covered 18 routes at five widths with both populated and empty databases. Checked price selectors, heatmap history and the 63-session silver export. Local tests used native processes. GitHub Actions covers Compose.
+
+## 2026-12-23 · Review of Stages 1–9
+
+Reviewed the implementation at faa72c9 and tested the fixes in aa803d8. No Stage 10 work was started.
+
+| Stages | Checks and findings |
+|---|---|
+| 1–3 | Ran native production Next.js, FastAPI, PostgreSQL 16 with pgvector and Redis. Smoke checks passed through both API paths. Stopping Redis changed readiness from 200 to 503 while PostgreSQL stayed healthy. Alembic upgrade, downgrade to base, re-upgrade and schema comparison passed on disposable storage. Checked user isolation, session handling, simulated balances, cache and WebSockets. |
+| 4–5 | Aligned decimal validation with database precision. Corrected the IST date picker so today uses the latest available data and earlier dates constrain both charts and reference readings. Rolling VWAP and volume SMA now recover after 20 complete bars following missing volume. Cumulative OBV remains unavailable. |
+| 6 | Reproduced a missing weekday counted as a single NIFTY return. Kept missing sessions on the lag axis, excluded affected returns and suppressed the 20-session regime across gaps. Tested holiday overrides and independent correlation and volatility formulas. |
+| 7 | RBI, Fed and ECB yielded 45 items. A second pass inserted zero duplicates. BSE, SEC, Microsoft and Nvidia parsed separately. GDELT returned 503 twice. No entitlement checks for Finnhub. |
+| 8 | Local MiniLM and pgvector checks passed. The public run added four news events, 20 USGS records and 52 Federal Register records. Event research excludes futures from spot comparisons. Similarity and return tests do not validate causal effects. |
+| 9 | All nine public imports responded. Compared 803 monthly observations per metal against stored values and independently recomputed monthly annualised volatility, the latest monthly ratio and both INR conversions. All ten metal/horizon exports remained empty with only averages and snapshots. Tested actual label logic on fixtures. Shared exact spot data with Stages 6 and 8 and read eligible Stage 4 FX and yield inputs. |
+
+The final local suite passed 62 tests without skips, including CPU FinBERT and MiniLM. Two upstream test framework deprecation warnings remain. Ruff, TypeScript, ESLint, production build and browser checks passed. Chromium exercised the 18 main routes and the separate stored-data view at 320, 390, 768, 1080 and 1440 pixels. The additional chart test used disposable fixtures. Repeated the main route checks against public imports.
+
+The UI still contains labelled demo instruments, forecasts, performance, sample trading and assistant responses. The global scenario is explicitly selected and separate from stored mode. Clarified the homepage outlook and stored risk labels. The review verifies selected calculations and data flow, not independent vendor accuracy or market-wide completeness. Broker and licensed archives, full holiday calendars and representative model calibration remain open. No trading or forecast model was enabled.

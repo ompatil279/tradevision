@@ -74,4 +74,14 @@ See [ROADMAP.md](ROADMAP.md) for stages 3–16. No real predictions or orders ar
 - [x] Test migrations, public imports, browser controls and responsive layouts. Document [coverage and limitations](docs/METALS.md).
 - [ ] Obtain entitled MCX, physical, sector demand and timestamped daily spot archives. Validate source calendars, availability and coverage before training.
 
-Next planned work is Stage 10, fundamental analysis.
+## Stages 1–9 review · 2026-12-23
+
+- [x] Run migrations in both directions, verify schema and exercise the production web build, API, Redis outage, PostgreSQL and pgvector.
+- [x] Run the full backend suite including both pinned models. Verify authentication, private data isolation, cache, WebSocket and timestamp cutoffs.
+- [x] Fix price and volume precision checks, missing-session returns, volume window recovery and IST date selection. Add regression coverage.
+- [x] Share exact international spot closes with global and event research. Accept stored public FX and US ten-year yields in metals. Keep futures, indicative quotes, monthly averages and demos separate.
+- [x] Verify public imports, duplicate handling and stored metal calculations. Exercise 18 routes and /data at five widths.
+- [ ] Recheck GDELT after HTTP 503. Complete the open coverage, licensing, calendar and evaluation items above before financial deployment.
+- [ ] Retire remaining illustrative dashboard and prediction panels as validated replacements become available.
+
+Stage 10 can begin as development work. This review does not establish market coverage, investment suitability or forecasting accuracy.

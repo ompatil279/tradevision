@@ -42,3 +42,5 @@ GET /api/v1/geo/overview returns the composite index, rolling timeline, country 
 - GET /api/v1/metals/dataset?metal=SILVER&horizon=21 downloads JSON training rows or an empty array with a coverage notice. Valid horizons are 1, 3, 5, 21 and 63 sessions.
 
 Both endpoints accept an optional offset-aware as_of timestamp. See [metals](METALS.md) for the import schema and target definition.
+
+GET /api/v1/metal-observations exposes individual metal vintages with source and timestamp filters. Exact USD spot closes also feed global reports and geopolitical studies. Event studies require availability strictly before their cutoff. The shared market importers can supply Frankfurter USD/INR and Treasury US10Y to the metals dashboard.

@@ -31,7 +31,7 @@ For web development start the stack as in the README, run `docker compose stop f
 
 ## Browser regression check
 
-Start the production frontend on port 3000 or run the full Compose stack. Use a second terminal with the Python environment active. The browser check uses a fresh Chromium context and only local demo values.
+Start the production frontend on port 3000 or run the full Compose stack. Use a second terminal with the Python environment active. The browser check uses a fresh Chromium context. It exercises demo controls and stored API pages. Run the local API, PostgreSQL and Redis alongside the frontend.
 
 ```sh
 python -m pip install playwright
@@ -40,3 +40,6 @@ python scripts/browser_check.py
 ```
 
 Set CHROMIUM_PATH to use an existing Chromium executable. Run npm run check and npm run build sequentially because Next regenerates the type directory during a build.
+
+
+To include the stored chart checks, start with an empty disposable database. Run `TV_TEST_DB=1 TV_TEST_FINBERT=1 TV_TEST_MINILM=1 sh scripts/check_database.sh` with the disposable database and Redis URLs. The model tests need access to pinned model downloads or a populated cache. Start FastAPI against that same test database and the production frontend, then use `TV_TEST_DB=1 python scripts/browser_check.py`. This extra check uses the simulated TEST candles written by test_market. Never point the test suite at a production database.
