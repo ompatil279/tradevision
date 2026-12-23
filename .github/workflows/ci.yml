@@ -17,8 +17,8 @@ jobs:
       - name: Python checks
         run: |
           python -m pip install -r backend/requirements.txt -r tests/requirements.txt
-          ruff check backend scripts tests
-          ruff format --check backend scripts tests
+          ruff check backend scripts tests machine_learning
+          ruff format --check backend scripts tests machine_learning
           python -m pytest -q
       - name: Web checks
         working-directory: frontend
@@ -45,7 +45,7 @@ jobs:
           python-version: '3.12'
       - name: Disposable database and Redis
         run: |
-          python -m pip install -r backend/requirements.txt -r tests/requirements.txt
+          python -m pip install -r backend/requirements.txt -r tests/requirements.txt -r machine_learning/requirements.txt
           export POSTGRES_PASSWORD=$(openssl rand -hex 24)
           echo "::add-mask::$POSTGRES_PASSWORD"
           docker run -d --name pg -e POSTGRES_PASSWORD -p 127.0.0.1:5432:5432 pgvector/pgvector:pg16
@@ -55,4 +55,4 @@ jobs:
           export REDIS_URL=redis://127.0.0.1
           alembic -c backend/alembic.ini upgrade head
           alembic -c backend/alembic.ini downgrade base
-          TV_TEST_DB=1 sh scripts/check_database.sh
+          OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 TV_TEST_DB=1 sh scripts/check_database.sh

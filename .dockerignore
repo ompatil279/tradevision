@@ -1,0 +1,9 @@
+**
+!backend
+!backend/**
+!machine_learning
+!machine_learning/**
+**/__pycache__
+**/.env*
+**/.venv
+**/imports

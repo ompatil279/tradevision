@@ -62,6 +62,17 @@ services:
       REDIS_URL: redis://redis:6379/0
     depends_on:
       backend: {condition: service_healthy}
+  trainer:
+    profiles: ["ml"]
+    build:
+      context: .
+      dockerfile: machine_learning/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://tradevision:${POSTGRES_PASSWORD}@postgres:5432/tradevision
+      REDIS_URL: redis://redis:6379/0
+      MARKET_HOLIDAYS: ${MARKET_HOLIDAYS:-}
+    depends_on:
+      backend: {condition: service_healthy}
   frontend:
     build: ./frontend
     ports: ["127.0.0.1:3000:3000"]

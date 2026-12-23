@@ -71,7 +71,7 @@ def inputs(conn, at, archive=False):
             groups[key, name].append(
                 Reading(
                     r.observed_at,
-                    r.available_at,
+                    max(r.available_at, r.published_at, r.observed_at),
                     float(r.value),
                     name,
                     getattr(r, "expiry", None),

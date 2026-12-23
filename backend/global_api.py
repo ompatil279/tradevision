@@ -24,7 +24,7 @@ ALIASES = {name.upper(): key for key, (name, *_) in CAT.items()} | {
 }
 
 
-def read_inputs(conn, cutoff):
+def read_inputs(conn, cutoff, *, grouped=False):
     # Do not splice series from different vendors, exchanges or contract bases.
     groups = defaultdict(lambda: defaultdict(list))
     schedules = {}
@@ -99,6 +99,8 @@ def read_inputs(conn, cutoff):
                 r.close,
                 "retrieved" if r.source == "kite" else "exact",
             )
+    if grouped:
+        return groups
     data = {}
     for key, sources in groups.items():
         data[key] = max(
