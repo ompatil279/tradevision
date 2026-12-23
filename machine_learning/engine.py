@@ -232,6 +232,16 @@ def run(frame, features, h, *, replay_start=None):
     vol = full_vol[positions]
     if replay_start is not None:
         return {
+            # Same frozen fit as these assessment rows, never a separate tv11 run.
+            "origin": {
+                "at": data.index[-1].isoformat(),
+                "price": float(data.price.iloc[-1]),
+                "band": float(band[-1]),
+                "expected": float(ensemble[-1]),
+                "probabilities": probs[-1].tolist(),
+                "interval": [float(lo[-1]), float(hi[-1])],
+                "volatility": float(vol[-1]),
+            },
             "fit_end": data.end.iloc[tr[-1]].isoformat(),
             "calibration_end": data.end.iloc[cal[-1]].isoformat(),
             "weights": w.tolist(),

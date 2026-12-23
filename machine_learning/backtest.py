@@ -19,6 +19,7 @@ from backend.storage import db
 from backend.validation import gates
 
 from .engine import Insufficient, run
+from .evidence import profile
 from .features import context, dataset, prices
 
 
@@ -75,6 +76,8 @@ def reconstruct(frame, fields, h, window, day):
             training.loc[training.end >= stop, "end"] = pd.NaT
         fold = run(training, fields, h, replay_start=boundary)
         records = fold.pop("rows")
+        if not final:
+            fold.pop("origin")
         for r in records:
             t = pd.Timestamp(r["at"])
             r.update(
@@ -127,7 +130,10 @@ def load_tape(path, rows, metal):
 def build(conn, asset, h, window, source=None, tape=None):
     at = datetime.now(UTC)
     raw, provider, filings = prices(conn, asset, at, source)
-    frame, fields = dataset(raw, h, lambda ts: context(conn, at, asset, ts, filings))
+    refs = {}
+    frame, fields = dataset(
+        raw, h, lambda ts: context(conn, at, asset, ts, filings, refs)
+    )
     metal = asset in ("GOLD", "SILVER")
     zone = UTC if metal else IST
     days = {
@@ -154,6 +160,14 @@ def build(conn, asset, h, window, source=None, tape=None):
         "holdout": folds[-1]["from"],
         "instrument": bars[0]["instrument"] if bars else None,
         **gates(data),
+    }
+    current = folds[-1].pop("origin")
+    data["evidence"] = {
+        "observed": raw.observed.iloc[-1].isoformat(),
+        "regimes": regimes(frame.iloc[-1]),
+        "agents": profile(frame, rows, refs, provider, raw.observed.iloc[-1]),
+        "price": current["price"],
+        "forecast": current if data["summary"]["status"] == "Validated" else None,
     }
     version = hashlib.sha256(
         json.dumps(data, sort_keys=True, allow_nan=False).encode()

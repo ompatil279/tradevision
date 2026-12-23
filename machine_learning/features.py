@@ -11,12 +11,12 @@ from backend import models as m
 from backend.fundamentals import company
 from backend.geo_api import latest, risk
 from backend.global_api import read_inputs
-from backend.global_data import IST
+from backend.global_data import CAT, IST
 from backend.global_engine import replay, valid
 from backend.market import holidays
 from backend.metal_api import defaults, inputs
 from backend.metal_data import spot_closes
-from backend.metal_engine import BUILD, Tape
+from backend.metal_engine import BUILD, Tape, spec
 from backend.news import aggregate
 
 from .engine import Insufficient
@@ -108,13 +108,22 @@ def prices(conn, asset, at, source):
     return frame, provider, filings
 
 
-def context(conn, at, asset, times, filings):
+def context(conn, at, asset, times, filings, provenance=None):
     signals = {}
     for key, sources in sorted(read_inputs(conn, at, grouped=True).items()):
         rows = min(
             sources.values(), key=lambda r: (min(p.known for p in r), r[0].source)
         )
         readings = replay(key, rows, times)
+        if provenance is not None:
+            point = readings[-1][0]
+            if valid(key, point, times[-1]):
+                for prefix in ("level_", "change_"):
+                    provenance[prefix + key] = {
+                        "sources": [point.source + " · " + key],
+                        "at": point.observed.isoformat(),
+                        "days": CAT[key][4],
+                    }
         signals["level_" + key] = [
             p.value if valid(key, p, t) else None
             for (p, _, _), t in zip(readings, times)
@@ -126,6 +135,14 @@ def context(conn, at, asset, times, filings):
     ]
     for event in events:
         event["available"] = max(event["at"], event["available"], event["published"])
+    if provenance is not None:
+        articles = [
+            a
+            for a in articles
+            if a.intelligence.get("source_reliability", 0) >= 0.6
+            and a.published_at <= a.available_at
+        ]
+        events = [e for e in events if e["reliability"] >= 0.6]
     tape = Tape(defaults(groups), events, articles)
     extra = []
     for t in times:
@@ -135,6 +152,28 @@ def context(conn, at, asset, times, filings):
             if t - timedelta(days=7) < a.observed_at <= t
             and max(a.ingested_at, a.published_at, a.available_at) <= t
         ]
+        if provenance is not None and t == times[-1]:
+            for field, subset in [
+                ("market_sentiment", recent),
+                (
+                    "issuer_sentiment",
+                    [a for a in recent if asset in a.intelligence["assets"]],
+                ),
+            ]:
+                if subset:
+                    ordered = sorted(subset, key=lambda a: a.observed_at, reverse=True)
+                    provenance[field] = {
+                        "sources": [a.url for a in ordered[:4]],
+                        "at": ordered[0].observed_at.isoformat(),
+                        "days": 3,
+                    }
+            active = latest(events, t)
+            if active:
+                provenance["geo_risk"] = {
+                    "sources": [f"{e['source']} · event {e['id']}" for e in active[:4]],
+                    "at": active[0]["at"].isoformat(),
+                    "days": 7,
+                }
         item = {
             "news_events": len({a.cluster_id for a in recent}),
             "market_sentiment": aggregate(recent, t),
@@ -145,6 +184,23 @@ def context(conn, at, asset, times, filings):
         item["issuer_sentiment"] = aggregate(mentions, t, asset)
         if asset in BUILD:
             tape.advance(t)
+            if provenance is not None and t == times[-1]:
+                for k in (
+                    "SOLAR",
+                    "ETF_FLOW",
+                    "INVENTORY",
+                    "DEMAND",
+                    "SUPPLY",
+                    "CENTRAL_BANK",
+                    "PHYSICAL",
+                    "MINING",
+                ):
+                    if point := tape.get(k):
+                        provenance["metal_" + k] = {
+                            "sources": [point.source + " · " + k],
+                            "at": point.observed.isoformat(),
+                            "days": spec(k)[2],
+                        }
             item.update(
                 {
                     "metal_" + k: v
@@ -162,6 +218,23 @@ def context(conn, at, asset, times, filings):
                 ]
                 result = company(known, [], "NSE", asset, t, [])
                 if result:
+                    if (
+                        provenance is not None
+                        and t == times[-1]
+                        and not result["stale"]
+                    ):
+                        annual = sorted(
+                            [r for r in known if r.report == "annual"],
+                            key=lambda r: r.period_end,
+                            reverse=True,
+                        )
+                        if annual:
+                            for k in ("profit_growth", "revenue_growth", "roe"):
+                                provenance["issuer_" + k] = {
+                                    "sources": [r.url for r in annual[:3]],
+                                    "at": annual[0].published_at.isoformat(),
+                                    "days": 400,
+                                }
                     item.update(
                         {
                             "issuer_" + k: v
