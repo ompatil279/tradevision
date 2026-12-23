@@ -338,3 +338,31 @@ class MetalObservation(Record):
             "observed_at <= published_at AND published_at <= available_at"
         ),
     )
+
+
+class Disclosure(Record):
+    """Complete revision of one report, ownership return or issuer update."""
+
+    __tablename__ = "equity_disclosures"
+    asset_id = fk("assets")
+    company = string(256)
+    sector = string()
+    industry_type = string(16)
+    scope = string(16)
+    period_end = col(sa.Date, nullable=False)
+    report = string(20)
+    url = string(2048)
+    facts = col(JSONB, nullable=False)
+    __table_args__ = (
+        sa.UniqueConstraint(
+            "asset_id",
+            "scope",
+            "period_end",
+            "report",
+            "available_at",
+            name="uq_equity_release",
+        ),
+        sa.CheckConstraint(
+            "observed_at <= published_at AND published_at <= available_at"
+        ),
+    )
