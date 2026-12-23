@@ -49,3 +49,7 @@ The metal_data CLI stores timestamped scalar vintages by provider, basis, contra
 ## Stage 10 · Equity research
 
 The disclosure importer reuses exchange and asset IDs so authenticated watchlists and stored technical analysis address the same listing. Alembic adds equity_disclosures for complete statement vintages, textual updates and source provenance. The existing scalar fundamental_data API stays available. Equity queries filter observation, publication and availability before comparing periods, quotes or peers. Issuer disclosures are independent of the demonstration snapshot. See [EQUITIES.md](docs/EQUITIES.md).
+
+## Stage 11 · Offline model worker
+
+An opt-in trainer container reads the same PostgreSQL records as the API. Point-in-time adapters reuse global replay, news aggregation, geopolitical risk, company statements and commodity features. The worker writes one immutable JSONB report per experiment to model_versions. FastAPI reads these reports and applies the freshness rule. Next.js displays them separately from demonstrations. Web requests cannot start training or deserialize model binaries. See [experiment design](docs/PREDICTIONS.md).

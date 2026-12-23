@@ -2,7 +2,7 @@
 
 TradeVision AI is a locally runnable financial research platform in development for Indian stocks, NIFTY, BANK NIFTY, gold, silver, other commodities and global markets. The goal is to test whether historical prices, company fundamentals, news, geopolitical events and macroeconomic data improve forecasts over simple benchmarks.
 
-**Stage 2** adds a responsive dashboard and 17 related pages. On the Stage 2 demo pages, prices, candles, forecasts, performance figures, events and holdings are synthetic examples. The assistant uses sample lookups, paper orders are session-only and the backtest illustrates buy and hold. There is no live market feed, trained forecasting model or broker connection.
+**Stage 2** adds a responsive dashboard and 17 related pages. On the Stage 2 demo pages, prices, candles, forecasts, performance figures, events and holdings are synthetic examples. The assistant uses sample lookups, paper orders are session-only and the backtest illustrates buy and hold. No live feed, pretrained forecasting model or broker connection ships with the demo.
 
 **Step 3** adds a private workspace in Settings. Register there to manage saved lists, portfolios, paper trades and alert rules. Demo pages stay separate. See the [API guide](docs/API.md).
 
@@ -15,6 +15,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 **Step 9** adds [Gold and Silver](http://127.0.0.1:3000/metals). After startup run `docker compose exec backend python -m backend.metal_data public` for public quotes, monthly averages, FX and macro data. Read the [metals guide](docs/METALS.md) for MCX, physical demand, historical spot closes and five training horizons. This page uses stored data only.
 
 **Step 10** adds [Stock Screener](http://127.0.0.1:3000/screener) and [Fundamental Analysis](http://127.0.0.1:3000/fundamental). After startup run `docker compose exec backend python -m backend.disclosures` for 16 sourced entries across three NSE companies. See [filing coverage, import format and calculations](docs/EQUITIES.md).
+
+**Step 11** adds [experimental forecasts](http://127.0.0.1:3000/predictions). Import authorised history and run `docker compose run --rm --build trainer --asset "NIFTY 50"` for all four horizons. See [eligibility, baselines and validation](docs/PREDICTIONS.md).
 
 ## Explore the dashboard
 

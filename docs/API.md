@@ -51,3 +51,7 @@ GET /api/v1/metal-observations exposes individual metal vintages with source and
 - GET /api/v1/equities/{asset_id} returns the company, filing vintages, comparable listings, assessment checks and stored news. Use the listing id from the screen.
 
 Both accept scope (preferred, consolidated or standalone) and an offset-aware as_of timestamp. See [the import and assessment guide](EQUITIES.md).
+
+## Experimental forecast registry
+
+GET /api/v1/forecasts?asset=NIFTY%2050&horizon=1&limit=5 returns the universe, horizons and up to 25 recent experiment reports, newest first. Unsupported selections return 422. An empty runs array means no recorded experiment. Each run includes asset, horizon, experimental flag, model_version, prediction_timestamp, validation, provider and available freshness metadata. A successful fresh run adds prediction with current and expected prices, percent return, volatility, direction percentages, price interval and signed SHAP factors. Missing prediction means abstention. See [protocol and commands](PREDICTIONS.md). The legacy scalar predictions endpoint is unchanged.

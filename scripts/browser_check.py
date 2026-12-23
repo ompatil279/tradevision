@@ -25,6 +25,7 @@ def verify():
             tab.locator(
                 {
                     "/screener": ".equityDesk .panel",
+                    "/predictions": ".forecastDesk .panel",
                     "/fundamental": ".equityDesk .panel",
                     "/global": ".globalWorkspace .atlas",
                     "/news": ".newsRoom .panel:first-of-type",
@@ -132,6 +133,10 @@ def verify():
         tab.get_by_label("Category").select_option("US")
         assert tab.locator(".entry").count() == 1
         tab.goto(BASE + "/predictions")
+        tab.get_by_label("Forecast asset").select_option("GOLD")
+        tab.get_by_role("button", name="21D", exact=True).click()
+        tab.get_by_text("GOLD · 21 sessions", exact=True).wait_for()
+        tab.get_by_text("Demo", exact=True).click()
         tab.get_by_label("Group").select_option("Bearish")
         assert tab.locator("tbody tr").count() == 5
         tab.goto(BASE + "/global")

@@ -86,3 +86,11 @@ Built the equity screening and issuer APIs, nine rule groups and nine screens. A
 Local verification used PostgreSQL 16, pgvector, Redis, FastAPI and the production Next.js build. Migration upgrade, downgrade, re-upgrade and schema checks passed. All 68 Python tests passed with two framework deprecation warnings. Ruff, TypeScript, ESLint, build and smoke checks passed. Chromium exercised 18 routes at five widths and the stored-data regression. The dedicated equity check verified the nine preset options, quarterly screen, ROE filter, historical filing selection, statement controls, private watchlist save and INFY technical lookup.
 
 The archive is a small historical selection. Live exchange-wide ingestion, price entitlements and representative validation of thresholds remain open. Missing source data is not replaced with demo values.
+
+## 2026-12-23 · Stage 11
+
+Added the optional CPU trainer, as-of features, purged validation, calibration, interval and volatility estimators, SHAP, baseline gates, immutable version reports and a read-only prediction dashboard. The previous demo is still selectable. See [the experiment guide](docs/PREDICTIONS.md).
+
+Local verification used native PostgreSQL with pgvector, Redis, FastAPI and production Next.js. Schema upgrade, downgrade and drift checks, Ruff, TypeScript, ESLint, production build, smoke checks and 81 tests passed with two dependency deprecation warnings. Chromium checked 18 routes at five widths. A separate disposable database exercised a populated gold forecast at all five widths. Fixed handling of news without publication times and a browser-native progress bar that miscoloured bearish probabilities.
+
+All fitted-model checks used synthetic fixtures isolated from the project data. The empty gold archive correctly withheld all four horizons. Real-world predictive skill, calibration quality and profitability remain unverified. The trainer image was not built locally because the Docker daemon was unavailable.

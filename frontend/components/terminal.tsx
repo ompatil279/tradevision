@@ -42,6 +42,7 @@ import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
 import News from "./news";
 import Equities from "./equities";
+import Forecasts from "./forecasts";
 import Metals from "./metals";
 import Geopolitics from "./geopolitics";
 import { Dashboard } from "./dashboard";
@@ -117,7 +118,8 @@ function Workspace({
     [compact, collapse] = useState(false),
     [light, setLight] = useState(false),
     [ready, setReady] = useState(false);
-  const equityPage = page === "screener" || page === "fundamental";
+  const equityPage =
+    page === "predictions" || page === "screener" || page === "fundamental";
   const [demoEquity, showDemo] = useState(Boolean(initialSector));
   const stored =
     (equityPage && !demoEquity) ||
@@ -367,7 +369,7 @@ function Workspace({
                 aria-pressed={!demoEquity}
                 onClick={() => showDemo(false)}
               >
-                Stored filings
+                {page === "predictions" ? "Experiments" : "Stored filings"}
               </button>
               <button
                 className={demoEquity ? "blue" : ""}
@@ -379,7 +381,11 @@ function Workspace({
             </div>
           )}
           {equityPage && !demoEquity ? (
-            <Equities page={page} />
+            page === "predictions" ? (
+              <Forecasts />
+            ) : (
+              <Equities page={page} />
+            )
           ) : page === "global" ? (
             <Global />
           ) : page === "news" ? (

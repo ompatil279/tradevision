@@ -95,4 +95,11 @@ The audit covers implementation behavior. It does not establish market coverage,
 - [x] Verify migrations, revision handling, price and news cutoffs, calculations and browser interactions. See [EQUITIES.md](docs/EQUITIES.md).
 - [ ] Expand authorised issuer coverage, pricing and corporate actions, consensus histories, credit releases and institutional holdings. Review accounting comparability and calibrate lender thresholds before production research.
 
-Stage 11 is prediction modeling. Training and forecasts remain disabled.
+## Stage 11 · Experimental prediction engine
+
+- [x] Build point-in-time input adapters and independent 1, 3, 5 and 21-session experiments.
+- [x] Compare five baselines, four tree ensembles and conditional volatility. Tune on purged walk-forward folds, calibrate separately and reserve the final period.
+- [x] Record coverage, model versions, uncertainty, holdout errors, importance and SHAP attribution. Withhold stale or unsuccessful forecasts.
+- [x] Connect the read-only API and dashboard. Verify database, browser and synthetic regression tests.
+- [ ] Acquire complete permissioned histories, audit timestamps, calendars, splits and coverage, then evaluate on actual instruments. Defer LSTM, GRU and Transformer trials pending adequate data and compute.
+- [ ] Step 12 needs prospective evaluation, realistic execution costs and risk tests. Keep all results experimental.
