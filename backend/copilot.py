@@ -597,6 +597,36 @@ def history(conn, a, yesterday):
 
 def portfolio(conn, a, credentials):
     owner = resolve(conn, credentials.credentials if credentials else "").owner_id
+    virtual = conn.scalar(select(m.PaperBook).filter_by(owner_id=owner))
+    if virtual:
+        from .paper import summary
+
+        b = virtual.state
+        s = summary(b)
+        a.cite(
+            "private paper account",
+            f"Virtual equity INR {s['equity']:,.2f} · drawdown {s['drawdown']:.2f}% · day P&L {s['daily']:+,.2f} · risk block {b['blocked'] or 'none'}.",
+            b["source"],
+            virtual.available_at,
+        )
+        marks = []
+        for p in b["positions"].values():
+            marks.append((p["symbol"], p["qty"] * p["mark"]))
+            a.cite(
+                "paper mark",
+                f"{p['symbol']} · {p['qty']} units at INR {p['mark']} · stop {p['stop']}.",
+                b["source"],
+                p.get("marked"),
+            )
+        a.plot("Virtual allocation · INR", marks + [("Cash", b["cash"])], "bar")
+        if marks and s["equity"] > 0:
+            name, amount = max(marks, key=lambda x: x[1])
+            a.alternatives.append(
+                f"An isolated hypothetical 10% decline in {name} would cost {10 * amount / s['equity']:.2f}% of marked equity before exits and costs."
+            )
+        a.risks.append(
+            "Virtual marks may be stale. Stop orders can gap or lack liquidity."
+        )
     for account in conn.scalars(
         select(m.Portfolio).where(m.Portfolio.owner_id == owner)
     ):

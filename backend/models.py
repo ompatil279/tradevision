@@ -366,3 +366,11 @@ class Disclosure(Record):
             "observed_at <= published_at AND published_at <= available_at"
         ),
     )
+
+
+class PaperBook(Record):
+    """One transactionally locked virtual ledger per user."""
+
+    __tablename__ = "paper_books"
+    owner_id = col(sa.ForeignKey("users.id"), unique=True, nullable=False)
+    state = col(JSONB, nullable=False)

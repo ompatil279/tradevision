@@ -18,6 +18,7 @@ from .global_api import router as global_router
 from .market import market
 from .metal_api import router as metal_router
 from .news import router as news_router
+from .paper_api import router as paper_router
 from .replay_api import router as replay_router
 from .storage import cache, db
 from .technical import technical
@@ -48,6 +49,7 @@ app.include_router(forecast_router, prefix="/api/v1")
 app.include_router(replay_router, prefix="/api/v1")
 app.include_router(decision_router, prefix="/api/v1")
 app.include_router(copilot_router, prefix="/api/v1")
+app.include_router(paper_router, prefix="/api/v1")
 
 
 class Health(BaseModel):

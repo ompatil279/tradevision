@@ -43,6 +43,23 @@ services:
       interval: 5s
       timeout: 10s
       retries: 15
+  paper:
+    build: ./backend
+    command: ["python", "-m", "backend.paper_worker"]
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://tradevision:${POSTGRES_PASSWORD}@postgres:5432/tradevision
+      REDIS_URL: redis://redis:6379/0
+      MARKET_HOLIDAYS: ${MARKET_HOLIDAYS:-}
+      PAPER_NOTIFY_OWNER: ${PAPER_NOTIFY_OWNER:-}
+      PAPER_BOT_TOKEN: ${PAPER_BOT_TOKEN:-}
+      PAPER_CHAT_ID: ${PAPER_CHAT_ID:-}
+      PAPER_SMTP_HOST: ${PAPER_SMTP_HOST:-}
+      PAPER_SMTP_USER: ${PAPER_SMTP_USER:-}
+      PAPER_SMTP_PASSWORD: ${PAPER_SMTP_PASSWORD:-}
+      PAPER_EMAIL_TO: ${PAPER_EMAIL_TO:-}
+    depends_on:
+      backend: {condition: service_healthy}
   news:
     profiles: ["news", "geo"]
     build: ./backend
