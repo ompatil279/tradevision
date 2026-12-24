@@ -24,6 +24,10 @@ services:
   backend:
     build: ./backend
     environment:
+      COPILOT_PROVIDER: ${COPILOT_PROVIDER:-offline}
+      COPILOT_URL: ${COPILOT_URL:-}
+      COPILOT_MODEL: ${COPILOT_MODEL:-}
+      COPILOT_API_KEY: ${COPILOT_API_KEY:-}
       DATABASE_URL: postgresql+psycopg://tradevision:${POSTGRES_PASSWORD}@postgres:5432/tradevision
       REDIS_URL: redis://redis:6379/0
       KITE_API_KEY: ${KITE_API_KEY:-}
