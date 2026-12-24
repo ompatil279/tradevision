@@ -1,0 +1,21 @@
+// Run with Node 22.18+ using node --test scripts/journal.test.mjs
+import test from "node:test";
+import assert from "node:assert/strict";
+import { reviewNotes } from "../frontend/lib/journal.ts";
+
+const notes = [
+  { text: "Patience", order: null, at: "2026-12-23T18:29:59Z" },
+  { text: "Wait", order: 12, at: "2026-12-23T18:30:00Z" },
+  { text: "Review", order: 123, at: "2026-12-24T18:30:00Z" },
+];
+const orders = [{ id: 12, symbol: "INFY" }];
+const review = (q, scope = "all") => reviewNotes(notes, orders, q, scope);
+
+test("combines scope with text, symbol or exact order ID and preserves source order", () => {
+  assert.deepEqual(review(" infY "), review("#12", "linked"));
+  assert.equal(review("12").length, 1);
+  assert.equal(review("infy", "general").length, 0);
+  assert.equal(review("PATI", "general")[0].text, "Patience");
+  assert.deepEqual(review("", "linked").map(n => n.order), [123, 12]);
+  assert.equal(notes[0].order, null);
+});

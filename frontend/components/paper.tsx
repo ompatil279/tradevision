@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Panel, tone, Empty } from "./common";
+import { reviewNotes, type JournalNote } from "@/lib/journal";
 import "./paper.css";
 type Asset = { id: number; symbol: string; ai: boolean };
 type Settings = {
@@ -91,7 +92,7 @@ type Book = {
   positions: Record<string, Position>;
   updated: string;
   curve: Point[];
-  journal: { text: string; order?: number; at: string }[];
+  journal: JournalNote[];
   rules: { symbol: string; kind: string; level: number; id: number }[];
   messages: {
     id: number;
@@ -870,17 +871,7 @@ export default function Paper({ page }: { page: string }) {
               Save note
             </button>
           </form>
-          {b.journal
-            .slice()
-            .reverse()
-            .map((n, i) => (
-              <article key={i}>
-                <small>
-                  {date(n.at)} {n.order && " · #" + n.order}
-                </small>
-                <p>{n.text}</p>
-              </article>
-            ))}
+          <JournalReview notes={b.journal} orders={b.orders} />
         </Panel>
       )}
       {section === "Risk & AI" && (
@@ -1099,5 +1090,47 @@ export default function Paper({ page }: { page: string }) {
         </div>
       )}
     </div>
+  );
+}
+
+function JournalReview({ notes, orders }: { notes: JournalNote[]; orders: Order[] }) {
+  const [query, setQuery] = useState("");
+  const [scope, setScope] = useState("all");
+  const rows = reviewNotes(notes, orders, query, scope);
+  return (
+    <section aria-label="Review journal">
+      <h4>Review notes</h4>
+      <form onSubmit={event => event.preventDefault()}>
+        <label>
+          Search notes, symbols or order IDs
+          <input type="search" value={query} placeholder="e.g. RELIANCE or #12"
+            onChange={event => setQuery(event.target.value)} />
+        </label>
+        <label>
+          Note type
+          <select value={scope} onChange={event => setScope(event.target.value)}>
+            <option value="all">All notes</option>
+            <option value="linked">Linked to orders</option>
+            <option value="general">General reflections</option>
+          </select>
+        </label>
+        <button type="button" onClick={() => { setQuery(""); setScope("all"); }}>
+          Clear filters
+        </button>
+      </form>
+      <small role="status">
+        {!notes.length ? "Save your first note above." : !rows.length
+          ? "No matching notes. Try clearing the filters."
+          : `Showing ${rows.length} of ${notes.length} notes`}
+      </small>
+      {rows.map((note, index) => (
+        <article key={note.at + index}>
+          <small>
+            {date(note.at)} · {note.order == null ? "General reflection" : `#${note.order} ${note.symbol}`}
+          </small>
+          <p>{note.text}</p>
+        </article>
+      ))}
+    </section>
   );
 }
