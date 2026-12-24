@@ -30,3 +30,25 @@ export function reviewNotes(
       || (note.order != null && ["#" + note.order, String(note.order)].includes(term));
   }).reverse();
 }
+
+// Quote every cell and neutralize spreadsheet formulas in user-entered text.
+function cell(value: string) {
+  const safe = /^(?:[\t\r\n]|\s*[=+@-])/.test(value) ? "'" + value : value;
+  return '"' + safe.replaceAll('"', '""') + '"';
+}
+
+export function journalCsv(rows: ReturnType<typeof reviewNotes>) {
+  const records = rows.map(row => [
+    new Date(row.at).toISOString(), String(row.order ?? ""), row.symbol, row.text,
+  ].map(cell).join(","));
+  return "\uFEFFTimestamp (UTC),Order ID,Symbol,Note\r\n" + records.join("\r\n") + "\r\n";
+}
+
+export function downloadJournal(rows: ReturnType<typeof reviewNotes>) {
+  const file = new Blob([journalCsv(rows)], { type: "text/csv;charset=utf-8" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = "tradevision-journal.csv";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+}

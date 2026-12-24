@@ -1,7 +1,7 @@
 // Run with Node 22.18+ using node --test scripts/journal.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { reviewNotes } from "../frontend/lib/journal.ts";
+import { reviewNotes, journalCsv } from "../frontend/lib/journal.ts";
 
 const notes = [
   { text: "Patience", order: null, at: "2026-12-23T18:29:59Z" },
@@ -26,4 +26,12 @@ test("includes both selected IST dates and handles open and inverted ranges", ()
   assert.deepEqual(range("", "2026-12-23"), ["Patience"]);
   assert.deepEqual(range("2026-12-24", ""), ["Review", "Wait"]);
   assert.deepEqual(range("2026-12-25", "2026-12-23"), []);
+});
+
+test("exports only selected notes with UTC timestamps and safe CSV cells", () => {
+  const csv = journalCsv(review("INFY"));
+  assert.ok(csv.includes('"2026-12-23T18:30:00.000Z","12","INFY","Wait"'));
+  assert.ok(!csv.includes("Patience"));
+  const row = { ...notes[0], symbol: "", text: ' =1,"₹"\nnext' };
+  assert.ok(journalCsv([row]).includes(`"","","' =1,""₹""\nnext"`));
 });

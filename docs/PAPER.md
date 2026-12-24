@@ -14,6 +14,14 @@ Open [Paper Trading](http://localhost:3000/paper). Sign in or tick Create a new 
 
 This is a virtual, long-only NSE cash equity simulator. It has no broker order endpoint. Demo, legacy manual records and the Step 15 account are independent. Copilot can retrieve both persisted ledgers for the signed-in owner. Demo clicks never fund, trade or validate a strategy.
 
+## Review and export journal notes
+
+In Paper Trading → Journal, search saved notes by text, symbol or exact order number (such as #12). Combine the search with note type and optional dates. Both dates include the full day in India. The summary counts unique linked orders, so two notes about one order count once toward that figure. Clear filters restores all loaded notes.
+
+Export matching notes (CSV) downloads only the visible results, newest first. Timestamps in the file are UTC. The browser creates the file locally and prefixes potential spreadsheet formulas with an apostrophe. Treat the download as private since it contains your journal text.
+
+Run the journal tests from the repository root with Node 22.18+ using `node --test scripts/journal.test.mjs`.
+
 ## Data requirements
 
 Use the [market data guide](MARKET_DATA.md). For example, given permitted daily CSV files in the specified format, run the following commands. Replace the filenames, symbol and source with your own.

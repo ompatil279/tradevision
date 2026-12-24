@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Panel, tone, Empty } from "./common";
-import { reviewNotes, type JournalNote } from "@/lib/journal";
+import { downloadJournal, reviewNotes, type JournalNote } from "@/lib/journal";
 import "./paper.css";
 type Asset = { id: number; symbol: string; ai: boolean };
 type Settings = {
@@ -1134,6 +1134,10 @@ function JournalReview({ notes, orders }: { notes: JournalNote[]; orders: Order[
           setTo("");
         }}>
           Clear filters
+        </button>
+        <button type="button" className="run15" disabled={!rows.length}
+          onClick={() => downloadJournal(rows)}>
+          Export matching notes (CSV)
         </button>
       </form>
       <small role="status">
