@@ -1,0 +1,118 @@
+.paper15,
+.paper15 .columns15,
+.paper15 .stats15,
+.paper15 .pair15,
+.gate15 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+  min-width: 0;
+}
+.paper15 {
+  overflow-wrap: anywhere;
+}
+.paper15 .stats15 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.paper15 .stats15 > div {
+  padding: 13px;
+  border-radius: 9px;
+  background: var(--card, #111827);
+  border: 1px solid var(--stroke);
+}
+.paper15 .stats15 strong {
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.paper15 .stats15 small {
+  margin-top: 0;
+}
+.paper15 .pair15 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.paper15 p,
+.paper15 label,
+.paper15 small,
+.paper15 article {
+  display: block;
+  margin: 10px 0;
+  line-height: 1.55;
+}
+.paper15 article {
+  padding: 10px 0;
+  border-top: 1px solid var(--stroke);
+}
+.paper15 label,
+.paper15 small {
+  color: var(--sub);
+  font-size: 12px;
+}
+.paper15 form {
+  display: block;
+  max-width: 650px;
+}
+.paper15 form select,
+.paper15 input:not([type="checkbox"]),
+.paper15 progress {
+  width: 100%;
+  display: block;
+  margin: 5px 0 10px;
+  accent-color: #3b82f6;
+}
+.paper15 progress {
+  height: 8px;
+}
+.paper15 button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--stroke);
+  border-radius: 7px;
+  padding: 8px 12px;
+}
+.paper15 button:hover {
+  background: var(--hover);
+}
+.paper15 button.run15,
+.paper15 button[aria-pressed="true"] {
+  background: #2563eb;
+  color: white;
+}
+.paper15 button:disabled {
+  opacity: 0.6;
+}
+.paper15 .notice15 {
+  border-left: 3px solid var(--blue);
+  padding: 6px 10px;
+}
+.paper15 svg[role="img"] {
+  width: 100%;
+}
+.paper15 .row {
+  justify-content: space-between;
+}
+.paper15 .panel,
+.paper15 .columns15 > div {
+  min-width: 0;
+}
+.paper15 h3 {
+  font-size: 24px;
+  margin-top: 18px;
+}
+@media (min-width: 780px) {
+  .paper15 .stats15 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .paper15 .columns15,
+  .gate15 {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+}
+@media (min-width: 1250px) {
+  .paper15 .stats15 {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}

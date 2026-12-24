@@ -127,3 +127,12 @@ The audit covers implementation behavior. It does not establish market coverage,
 - [x] Add eight hypothetical shocks, three residual scenarios and sample, variation and extrapolation checks.
 - [x] Verify API behaviour, example routing, mocked provider fallback, responsive charts and sign-in prompting.
 - [ ] Validate scenario stability on permitted market histories and verify optional provider deployments with operator credentials before use.
+
+## Stage 15 · Virtual portfolio management
+
+- [x] Add owner-scoped accounts, cash and position reconciliation, immutable terminal orders, next-bar fills, exits, fees, slippage, journal, allocation and benchmark comparison.
+- [x] Add risk budgets, volatility and common-return checks, daily and drawdown gates and emergency suspension.
+- [x] Connect validated, fresh research to opt-in, deduplicated paper entries. Keep broker trading disabled.
+- [x] Add event monitoring, IST reports, browser preferences and owner-bound optional SMTP and Telegram notices.
+- [x] Check migrations, calculations, market timing, risk controls, privacy, simulated notification delivery and responsive account workflows.
+- [ ] Verify with the operator's permitted price and calendar feeds. Validate the execution policy prospectively. Test live notification destinations only after explicit setup.

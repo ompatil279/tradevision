@@ -43,6 +43,7 @@ import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
 import News from "./news";
 import Equities from "./equities";
+import Paper from "./paper";
 import Copilot from "./copilot";
 import Decisions from "./decisions";
 import Forecasts from "./forecasts";
@@ -123,7 +124,9 @@ function Workspace({
     [compact, collapse] = useState(false),
     [light, setLight] = useState(false),
     [ready, setReady] = useState(false);
+  const paperPage = ["portfolio", "paper", "alerts"].includes(page);
   const equityPage =
+    paperPage ||
     page === "assistant" ||
     page === "backtesting" ||
     page === "history" ||
@@ -379,15 +382,17 @@ function Workspace({
                 aria-pressed={!demoEquity}
                 onClick={() => showDemo(false)}
               >
-                {page === "assistant"
-                  ? "Copilot"
-                  : page === "backtesting"
-                    ? "Validation"
-                    : page === "history"
-                      ? "Issued forecasts"
-                      : page === "predictions"
-                        ? "Experiments"
-                        : "Stored filings"}
+                {paperPage
+                  ? "Paper account"
+                  : page === "assistant"
+                    ? "Copilot"
+                    : page === "backtesting"
+                      ? "Validation"
+                      : page === "history"
+                        ? "Issued forecasts"
+                        : page === "predictions"
+                          ? "Experiments"
+                          : "Stored filings"}
               </button>
               <button
                 className={demoEquity ? "blue" : ""}
@@ -399,7 +404,9 @@ function Workspace({
             </div>
           )}
           {equityPage && !demoEquity ? (
-            page === "assistant" ? (
+            paperPage ? (
+              <Paper page={page} />
+            ) : page === "assistant" ? (
               <Copilot />
             ) : page === "backtesting" ? (
               <Replay />

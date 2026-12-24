@@ -1,10 +1,53 @@
 """Run against a production Next.js server with Playwright and Chromium."""
 
 import os
+import secrets
 
 from playwright.sync_api import sync_playwright
 
 BASE = "http://127.0.0.1:3000"
+
+
+def paper_flow(t):
+    t.goto("http://127.0.0.1:3000/paper")
+
+    def click(name):
+        t.get_by_role("button", name=name, exact=True).click()
+
+    t.get_by_label("Account email").fill(secrets.token_hex(8) + "@example.org")
+    t.get_by_label("Password", exact=True).fill(secrets.token_urlsafe())
+    t.get_by_label("Create a new account", exact=False).check()
+    click("Access workspace")
+    t.get_by_label("Price source").select_option("testpaper")
+    click("Open paper account")
+    t.locator(".paper15 select[name=asset]").select_option(label="TESTPAPER")
+    t.get_by_label("Stop-loss").fill("90")
+    t.get_by_label("Target · optional").fill("112")
+    click("Place paper order")
+    t.get_by_role("button", name="Cancel", exact=True).wait_for()
+
+    for name in ["Orders", "Risk & AI", "Portfolio", "Alerts", "Journal"]:
+        click(name)
+        for width in [320, 390, 768, 1080, 1440]:
+            t.set_viewport_size({"width": width, "height": 940})
+            t.wait_for_timeout(110)
+            assert t.evaluate("document.documentElement.scrollWidth<=innerWidth"), (
+                name,
+                width,
+            )
+        print(name, "passed", flush=True)
+    t.get_by_label("Journal note").fill("testing journal")
+    click("Save note")
+    t.get_by_text("testing journal", exact=True).wait_for()
+    click("Alerts")
+    click("Add rule")
+    click("Remove")
+    click("Orders")
+    click("Cancel")
+    t.get_by_role("article").get_by_text("cancelled", exact=True).wait_for()
+    click("Suspend trading")
+    click("Resume trading")
+    click("Sign out")
 
 
 def verify():
@@ -24,6 +67,9 @@ def verify():
             tab.goto(BASE + route)
             tab.locator(
                 {
+                    "/alerts": ".paper15",
+                    "/paper": ".paper15",
+                    "/portfolio": ".paper15",
                     "/screener": ".equityDesk .panel",
                     "/assistant": ".copilot .panel",
                     "/decisions": ".decisionDesk .panel",
@@ -91,10 +137,12 @@ def verify():
         tab.set_viewport_size({"width": 390, "height": 844})
         tab.get_by_title("Open menu").click()
         tab.locator('.drawer a[href="/alerts"]').click()
+        tab.get_by_text("Demo", exact=True).click()
         tab.get_by_label("Target price").fill("900")
         click("Create alert")
         click("Remove")
         tab.goto(BASE + "/paper")
+        tab.get_by_text("Demo", exact=True).click()
         tab.get_by_label("Quantity").fill("2")
         click("Simulate buy")
         tab.get_by_text("2 × ₹1,462.35").wait_for()
@@ -210,6 +258,7 @@ def verify():
                     "document.documentElement.scrollWidth<=innerWidth"
                 ), ("/data", width)
             print("Stored charts, adjusted closes and IST cutoffs passed")
+            paper_flow(tab)
         assert not errors, errors
         print(
             "Chart, search, filters, previews, watchlist, navigation and local tools passed"

@@ -43,3 +43,7 @@ Leave COPILOT_PROVIDER=offline for deterministic retrieval and answer templates.
 Ensure the backend can reach the local model host. On Linux use a private Docker network with service name ollama or a host gateway. Keep secrets out of URLs, screenshots, chat and client environment variables.
 
 When several statements are eligible and no fixed conclusion is required, the optional model sees only the research intent label and evidence type labels. It selects an integer index. The server renders the retrieved statement. Invalid output or connection failure falls back to offline selection. No user text, retrieved values, account data, headlines or conversation transcript goes to inference. Portfolio queries bypass inference entirely. The browser keeps up to 12 turns in memory and requests logout after a private review. Use HTTPS outside localhost and keep request bodies and authorization headers out of logs.
+
+## Step 15 account
+
+Portfolio questions also retrieve the signed-in user's [virtual ledger](PAPER.md) if present. Review each mark timestamp. Step 15 totals use the last processed bar and are shown independently from the older manual records. Copilot has no trading command.

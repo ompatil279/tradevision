@@ -67,3 +67,9 @@ The trainer computes development-fold evidence profiles and a current-origin pre
 The browser sends one question and bounded context to FastAPI. The local planner validates tool names, instruments, event identifiers, shocks and horizons. A fixed dispatcher retrieves structured records through the existing research services and SQLAlchemy. Geopolitical comparisons reuse the pgvector event study. The server builds claims, chart series and references from retrieved values. Optional inference can rank evidence types by index only. No generated code, SQL, prose or numbers enter the answer.
 
 Portfolio retrieval resolves the bearer session on each call and filters the ledger by owner. No inference service participates in this path. Scenario fits run in memory and never write predictions. See [Copilot](docs/COPILOT.md).
+
+## Step 15 · Paper accounts
+
+The private API and the Compose paper worker share one PostgreSQL row per owner. A row lock serializes commands and bar processing. The JSONB document keeps ordered tickets, cash, marks, positions, journal, settings, reports and delivery status together. The database disallows rewriting final orders and deleting books. Before saving, reconciliation compares settled ledger quantities, cash, basis, fees, slippage and P&L with the projected state. This local design reads the full history on writes. Partition the ledger and paginate history before high-volume use.
+
+The worker checks release and ingestion times, reads NSE bars, queues eligible Step 13 setups and builds IST reports. Fills commit separately from optional research and notification work. Only the worker has outbound credentials. Delivery is claimed before I/O so a crash may lose a notice. No broker order API is present. The [paper protocol](docs/PAPER.md) covers order priority, limitations and calendar configuration.

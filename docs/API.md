@@ -81,3 +81,23 @@ GET /api/v1/copilot/options lists assets and hypothetical shock defaults. POST /
 ```
 
 Read conclusion, evidence, charts, alternatives, risks, as_of, context, tools, engine and scenario. A null cases value indicates withheld estimates. Read reason for the failed gate or check coverage if results is empty.
+
+## Step 15 · INR paper trading
+
+All paper routes require a bearer session. GET /api/v1/paper returns the NSE universe, providers and the current user's book or null. POST /api/v1/paper/open accepts optional capital (default 100000), source and frame (1d or 1m). Omitting source allows a later one-time connect command. Orders never accept a client fill price, owner, timestamp or validation status.
+
+POST /api/v1/paper/command accepts one action per request. Example requests below are independent. Substitute an eligible asset ID from the account response. Use size for a preview and order to submit. The controls action replaces the entire configuration. Send the complete controls object to preserve your current preferences.
+
+```jsonl
+{"action":"connect","source":"licensed-eod"}
+{"action":"size","asset":1,"kind":"market","side":"buy","qty":1,"stop":90}
+{"action":"order","asset":1,"kind":"limit","side":"buy","qty":1,"price":100,"stop":90,"target":115}
+{"action":"cancel","id":1}
+{"action":"journal","order":1,"text":"Cancelled before the next session."}
+{"action":"watch","asset":1,"kind":"Resistance","level":110}
+{"action":"remove","id":1}
+{"action":"controls","controls":{"suspended":true}}
+{"action":"refresh"}
+```
+
+See the OpenAPI schema for field ranges and [paper trading guide](PAPER.md) for timing, delivery and risk assumptions. The legacy paper-trades route is a separate manual record system.

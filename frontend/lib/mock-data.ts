@@ -129,7 +129,7 @@ const snapshot = {
       (i === 2 || i === 4 ? -score : score) > 0 ? "Bullish" : "Bearish",
     change,
   })),
-  capital: 1000000,
+  capital: 100000,
 };
 export type Snapshot = typeof snapshot;
 export async function loadSnapshot(): Promise<Snapshot> {

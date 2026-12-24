@@ -116,3 +116,11 @@ Local checks passed 98 tests including the two optional NLP checks, with two dep
 Added TradeVision Copilot, read-only service calls, dated references, a private paper concentration check and a hypothetical simulator. Kept the old assistant on the Demo tab. Optional cloud and Ollama clients select an evidence category with server validation.
 
 Local suite passed 119 tests with two dependency warnings. Checked PostgreSQL migrations, Redis, proxy connectivity, lint, types and the production build. Chromium covered 19 routes at five widths. A separate populated scenario check exposed a UTC weekday issue in the fixture. Anchoring it to the Indian close yielded 28 five-session windows. Verified the chart, price-history follow-up and portfolio sign-in prompt at the browser. No test prices were published. Provider checks used mock responses. No real-market profitability or forecast quality was evaluated.
+
+## 2026-12-24 · Step 15
+
+Added the paper ledger, transaction safeguards and owner-only API. Connected the Portfolio, Paper Trading and Alerts pages, retained the original Demo views and added virtual holdings to Copilot. Added the IST paper worker and documented qualifying feeds, stop priority, external notification consent and the limits of paper execution.
+
+Tested a PostgreSQL upgrade, downgrade, re-upgrade and schema drift check. The local suite passed 147 tests with two dependency deprecation warnings, including FinBERT and MiniLM. A test exposed an auto-size placeholder being checked against volume before sizing. Moved participation checks after risk sizing. Verified first-availability timing, idempotent processing, finalized-order protection, account separation, risk limits, worker reports and mocked SMTP and Telegram sends. Frontend checks, production build, proxy, PostgreSQL/pgvector and Redis smoke checks passed. Exercised 19 routes and the signed-in paper workflow at five widths in Chromium.
+
+No external alerts, live broker orders or market performance claims. Real execution quality, unusual sessions and delivery to user-configured endpoints remain unverified.

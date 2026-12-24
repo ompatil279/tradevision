@@ -24,10 +24,12 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 14** adds [TradeVision Copilot](http://127.0.0.1:3000/assistant). Ask about stored evidence, check paper portfolio concentration or simulate eight hypothetical shocks. Read the [Copilot guide](docs/COPILOT.md) for assumptions, privacy and optional cloud or Ollama setup.
 
+**Step 15** adds [Paper Trading](http://localhost:3000/paper), [Portfolio](http://localhost:3000/portfolio) and [Alerts](http://localhost:3000/alerts) with configurable virtual capital starting at ₹1,00,000, risk checks, a journal, opt-in validated strategy simulation and scheduled reports. Read the [paper guide](docs/PAPER.md) before choosing the execution feed. No real-money execution is available.
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.
-- Star instruments in Markets to edit the watchlist. Choose a heatmap tile to open a filtered screener. Theme, sidebar preference, selected instrument, watchlist and alert rules are saved in this browser.
+- Star instruments in Markets to edit the watchlist. Choose a heatmap tile to open a filtered screener. Theme, sidebar preference, selected instrument, watchlist and demo alert rules are saved in this browser.
 - Use Settings to preview loading, empty, error and stale states. Its service checks query the real local API every 30 seconds.
 - To run only the demo with Node 24, use the commands below from the repository root. Settings will show the API offline until the backend starts.
 
