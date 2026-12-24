@@ -19,3 +19,11 @@ test("combines scope with text, symbol or exact order ID and preserves source or
   assert.deepEqual(review("", "linked").map(n => n.order), [123, 12]);
   assert.equal(notes[0].order, null);
 });
+
+test("includes both selected IST dates and handles open and inverted ranges", () => {
+  const range = (from, to) => reviewNotes(notes, orders, "", "all", from, to).map(n => n.text);
+  assert.deepEqual(range("2026-12-24", "2026-12-24"), ["Wait"]);
+  assert.deepEqual(range("", "2026-12-23"), ["Patience"]);
+  assert.deepEqual(range("2026-12-24", ""), ["Review", "Wait"]);
+  assert.deepEqual(range("2026-12-25", "2026-12-23"), []);
+});

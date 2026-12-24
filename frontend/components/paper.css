@@ -116,3 +116,11 @@
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
+.paper15 .journal-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: 0 var(--gap);
+}
+.paper15 .journal-dates input {
+  min-width: 0;
+}

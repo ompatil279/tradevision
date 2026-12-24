@@ -1096,7 +1096,12 @@ export default function Paper({ page }: { page: string }) {
 function JournalReview({ notes, orders }: { notes: JournalNote[]; orders: Order[] }) {
   const [query, setQuery] = useState("");
   const [scope, setScope] = useState("all");
-  const rows = reviewNotes(notes, orders, query, scope);
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const invalid = Boolean(from && to && from > to);
+  const rows = reviewNotes(notes, orders, query, scope, from, to);
+  const linked = rows.filter(row => row.order != null);
+  const count = new Set(linked.map(row => row.order)).size;
   return (
     <section aria-label="Review journal">
       <h4>Review notes</h4>
@@ -1114,14 +1119,27 @@ function JournalReview({ notes, orders }: { notes: JournalNote[]; orders: Order[
             <option value="general">General reflections</option>
           </select>
         </label>
-        <button type="button" onClick={() => { setQuery(""); setScope("all"); }}>
+        <div className="journal-dates">
+          <label>From (IST)
+            <input type="date" value={from} onChange={event => setFrom(event.target.value)} />
+          </label>
+          <label>Through (IST)
+            <input type="date" value={to} onChange={event => setTo(event.target.value)} />
+          </label>
+        </div>
+        <button type="button" onClick={() => {
+          setQuery("");
+          setScope("all");
+          setFrom("");
+          setTo("");
+        }}>
           Clear filters
         </button>
       </form>
       <small role="status">
-        {!notes.length ? "Save your first note above." : !rows.length
+        {invalid ? "Choose an end date on or after the start date." : !notes.length ? "Save your first note above." : !rows.length
           ? "No matching notes. Try clearing the filters."
-          : `Showing ${rows.length} of ${notes.length} notes`}
+          : `Showing ${rows.length} of ${notes.length} notes · ${count} distinct orders · ${rows.length - linked.length} general reflections`}
       </small>
       {rows.map((note, index) => (
         <article key={note.at + index}>
