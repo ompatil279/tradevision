@@ -1,0 +1,122 @@
+.copilot,
+.copilotSide,
+.copilotNotes,
+.copilotQuestions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--gap);
+  min-width: 0;
+}
+.copilot {
+  overflow-wrap: anywhere;
+}
+.copilot p,
+.copilot figure,
+.copilot details {
+  margin: 10px 0;
+}
+.copilot small,
+.copilot label {
+  display: block;
+  color: var(--sub);
+  font-size: 12px;
+  margin: 9px 0;
+}
+.copilot summary {
+  cursor: pointer;
+  color: var(--sub);
+}
+.copilotSide form,
+.copilotLogin {
+  display: block;
+}
+.copilotSide select,
+.copilotSide input,
+.copilotLogin input {
+  width: 100%;
+  display: block;
+  margin: 6px 0;
+}
+.copilotRun,
+.copilotComposer button {
+  background: #2563eb;
+  color: white;
+  border-radius: 7px;
+  padding: 10px 14px;
+}
+.copilotRun {
+  width: 100%;
+  margin: 12px 0 0;
+}
+.copilot button:disabled {
+  opacity: 0.55;
+}
+.copilotStart {
+  margin: 24px 0;
+}
+.copilotQuestions {
+  gap: 8px;
+  margin: 15px 0;
+}
+.copilotQuestions button {
+  border: 1px solid var(--stroke);
+  border-radius: 8px;
+  text-align: left;
+  padding: 12px;
+  height: 100%;
+}
+.copilotQuestions button:hover {
+  background: var(--hover);
+  border-color: var(--blue);
+}
+.copilot .copilotComposer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  margin: 18px 0 0;
+}
+.copilotComposer input {
+  width: 100%;
+  min-width: 0;
+}
+.copilotQuestion {
+  background: var(--hover);
+  padding: 12px;
+  border-radius: 10px;
+  margin: 16px 0 16px auto;
+  width: fit-content;
+  max-width: 90%;
+}
+.copilotAnswer {
+  border-bottom: 1px solid var(--stroke);
+  padding-bottom: 14px;
+}
+.copilotConclusion {
+  font-size: 15px;
+  font-weight: 550;
+}
+.copilotFact {
+  padding-left: 12px;
+  border-left: 2px solid var(--stroke);
+}
+.copilotNotes {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.copilotNotes strong {
+  color: var(--text);
+}
+@media (min-width: 680px) {
+  .copilotNotes,
+  .copilotQuestions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1020px) {
+  .copilot {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 30%);
+  }
+}

@@ -22,6 +22,8 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 13** adds [AI Decisions](http://127.0.0.1:3000/decisions). Inspect twelve research agents, conflicting evidence, calendar risks and validation checks. Read the [research protocol](docs/DECISIONS.md) to refresh Step 12 snapshots and understand abstentions.
 
+**Step 14** adds [TradeVision Copilot](http://127.0.0.1:3000/assistant). Ask about stored evidence, check paper portfolio concentration or simulate eight hypothetical shocks. Read the [Copilot guide](docs/COPILOT.md) for assumptions, privacy and optional cloud or Ollama setup.
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.

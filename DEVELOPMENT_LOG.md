@@ -110,3 +110,9 @@ Expanding and rolling runs used an isolated synthetic silver fixture. It failed 
 Added AI Decisions and a read-only endpoint for twelve research roles. Bound eligibility to the final replay fit, preserved the earlier registry and added development-only feature selection with separate sign confirmation. Added vetoes for expired or replaced prices, opposing evidence, limited comparables and event risk. The dashboard shows failed gates, rejected inputs and eligible paper levels.
 
 Local checks passed 98 tests including the two optional NLP checks, with two dependency deprecation warnings. Verified schema migration and drift checks, Redis, API proxy, production build, TypeScript, lint and formatting. Chromium checked 19 routes at five widths. A disposable fixture exercised a populated setup and the evidence filters. No synthetic forecast was published. No real-market model or Step 13 strategy performance is claimed.
+
+## 2026-12-24 · Step 14
+
+Added TradeVision Copilot, read-only service calls, dated references, a private paper concentration check and a hypothetical simulator. Kept the old assistant on the Demo tab. Optional cloud and Ollama clients select an evidence category with server validation.
+
+Local suite passed 119 tests with two dependency warnings. Checked PostgreSQL migrations, Redis, proxy connectivity, lint, types and the production build. Chromium covered 19 routes at five widths. A separate populated scenario check exposed a UTC weekday issue in the fixture. Anchoring it to the Indian close yielded 28 five-session windows. Verified the chart, price-history follow-up and portfolio sign-in prompt at the browser. No test prices were published. Provider checks used mock responses. No real-market profitability or forecast quality was evaluated.

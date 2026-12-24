@@ -61,3 +61,9 @@ The offline replay worker reuses Stage 11 estimators with an outer assessment bo
 ## Step 13 · Decision research
 
 The trainer computes development-fold evidence profiles and a current-origin prediction from the frozen final fold. Only successful tv12 validation stores that prediction. Existing immutable versions remain unchanged. FastAPI reads the selected snapshot, rechecks market freshness and local schedules, then packages eight specialist findings, model evidence, historical comparisons, risk checks and a decision. The Next.js route has no write path to orders or accounts. See [the decision protocol](docs/DECISIONS.md).
+
+## Step 14 · TradeVision Copilot
+
+The browser sends one question and bounded context to FastAPI. The local planner validates tool names, instruments, event identifiers, shocks and horizons. A fixed dispatcher retrieves structured records through the existing research services and SQLAlchemy. Geopolitical comparisons reuse the pgvector event study. The server builds claims, chart series and references from retrieved values. Optional inference can rank evidence types by index only. No generated code, SQL, prose or numbers enter the answer.
+
+Portfolio retrieval resolves the bearer session on each call and filters the ledger by owner. No inference service participates in this path. Scenario fits run in memory and never write predictions. See [Copilot](docs/COPILOT.md).

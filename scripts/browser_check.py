@@ -25,6 +25,7 @@ def verify():
             tab.locator(
                 {
                     "/screener": ".equityDesk .panel",
+                    "/assistant": ".copilot .panel",
                     "/decisions": ".decisionDesk .panel",
                     "/predictions": ".forecastDesk .panel",
                     "/backtesting": ".replay .panel",
@@ -108,6 +109,14 @@ def verify():
         click("Run simulation")
         tab.locator("p[role=status]").wait_for()
         tab.goto(BASE + "/assistant")
+        tab.get_by_label("Research question").fill(
+            "What is the prediction for NIFTY tomorrow?"
+        )
+        tab.get_by_role("button", name="Send question").click()
+        tab.locator(".copilotAnswer").wait_for()
+        tab.get_by_role("button", name="Run scenario").click()
+        tab.get_by_text("Hypothetical", exact=True).first.wait_for()
+        tab.get_by_text("Demo", exact=True).click()
         click("Top risk")
         tab.locator("p[role=status]").get_by_text(
             "Red Sea shipping", exact=False

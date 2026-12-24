@@ -14,7 +14,7 @@ export const routes = {
   portfolio: "Portfolio",
   paper: "Paper Trading",
   backtesting: "Backtesting",
-  assistant: "AI Assistant",
+  assistant: "TradeVision Copilot",
   history: "Prediction History",
   alerts: "Alerts",
   settings: "Settings",

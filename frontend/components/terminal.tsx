@@ -43,6 +43,7 @@ import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
 import News from "./news";
 import Equities from "./equities";
+import Copilot from "./copilot";
 import Decisions from "./decisions";
 import Forecasts from "./forecasts";
 import Replay, { History as IssuedHistory } from "./replay";
@@ -123,6 +124,7 @@ function Workspace({
     [light, setLight] = useState(false),
     [ready, setReady] = useState(false);
   const equityPage =
+    page === "assistant" ||
     page === "backtesting" ||
     page === "history" ||
     page === "predictions" ||
@@ -377,13 +379,15 @@ function Workspace({
                 aria-pressed={!demoEquity}
                 onClick={() => showDemo(false)}
               >
-                {page === "backtesting"
-                  ? "Validation"
-                  : page === "history"
-                    ? "Issued forecasts"
-                    : page === "predictions"
-                      ? "Experiments"
-                      : "Stored filings"}
+                {page === "assistant"
+                  ? "Copilot"
+                  : page === "backtesting"
+                    ? "Validation"
+                    : page === "history"
+                      ? "Issued forecasts"
+                      : page === "predictions"
+                        ? "Experiments"
+                        : "Stored filings"}
               </button>
               <button
                 className={demoEquity ? "blue" : ""}
@@ -395,7 +399,9 @@ function Workspace({
             </div>
           )}
           {equityPage && !demoEquity ? (
-            page === "backtesting" ? (
+            page === "assistant" ? (
+              <Copilot />
+            ) : page === "backtesting" ? (
               <Replay />
             ) : page === "history" ? (
               <IssuedHistory />

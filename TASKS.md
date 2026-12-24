@@ -120,3 +120,10 @@ The audit covers implementation behavior. It does not establish market coverage,
 - [x] Provide seven classifications, gated paper levels, historical comparisons and a read-only agent dashboard.
 - [x] Exercise all classifications, conflicting and duplicate evidence, missing or stale prices, risk vetoes, holdout isolation and API behaviour.
 - [ ] Regenerate archives on audited histories. Evaluate the combined policy prospectively, including bearish scenarios, calendar completeness and execution costs. Keep broker access disabled.
+
+## Stage 14 · TradeVision Copilot
+
+- [x] Connect structured retrieval, follow-up questions, evidence, charts, paper portfolio isolation and forecast review.
+- [x] Add eight hypothetical shocks, three residual scenarios and sample, variation and extrapolation checks.
+- [x] Verify API behaviour, example routing, mocked provider fallback, responsive charts and sign-in prompting.
+- [ ] Validate scenario stability on permitted market histories and verify optional provider deployments with operator credentials before use.

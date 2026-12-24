@@ -67,3 +67,17 @@ See [backtesting](BACKTESTING.md) for input contracts, metric definitions and li
 ## Decision research
 
 GET /api/v1/decisions?asset=NIFTY%2050&horizon=1 returns classification, version, as_of, freshness, horizon, regimes, conflicts, known events, twelve structured findings and a nullable setup. Each finding has analysis, direction, quality, uncertainty, supporting, opposing, sources, timestamp, limitations, role and details. Missing evidence returns an explicit abstention. Unsupported selections return 422. See [AI Decisions](DECISIONS.md).
+
+## TradeVision Copilot
+
+GET /api/v1/copilot/options lists assets and hypothetical shock defaults. POST /api/v1/copilot/ask accepts one question of up to 750 characters and optional context or simulation. Pass the previous response's context object for a follow-up. Only portfolio questions require the account bearer token. Responses are private and uncached. See [Copilot](COPILOT.md).
+
+```json
+{"question":"NIFTY price history"}
+```
+
+```json
+{"question":"Simulate","simulation":{"factor":"Crude oil","assets":["NIFTY 50"],"shock":20,"horizon":5}}
+```
+
+Read conclusion, evidence, charts, alternatives, risks, as_of, context, tools, engine and scenario. A null cases value indicates withheld estimates. Read reason for the failed gate or check coverage if results is empty.
