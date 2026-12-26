@@ -8,6 +8,7 @@ import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-quer
 import { ArrowLeft, Layers, RefreshCw } from "lucide-react";
 import { api, type Collection } from "@/lib/api";
 import { annualCoverage, calendarDay, describe, type Candle } from "@/lib/explore";
+import { readPrices } from "@/lib/explore-csv";
 import "./explore.css";
 
 type Source = { asset_id: number; symbol: string; source: string; mode: string; timeframe: string; code: string };
@@ -21,6 +22,24 @@ const keyOf = (s: Source) => s.asset_id + "/" + s.source;
 
 function Explorer() {
   const link = useSearchParams();
+  const [local, setLocal] = useState<ReturnType<typeof readPrices>>();
+  const [failure, setFailure] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function openFiles(files: File[]) {
+    if (!files.length) return;
+    setBusy(true);
+    setFailure("");
+    setLocal(undefined);
+    try {
+      if (files.length > 30 || files.reduce((sum,file) => sum + file.size, 0) > 5000000)
+        throw Error("Select up to 30 files totalling 5 MB or less.");
+      setLocal(readPrices(await Promise.all(files.map(file => file.text())), calendarDay(new Date().toISOString(), "Asia/Kolkata")));
+    } catch (error) {
+      setFailure((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
   const [term, setTerm] = useState(link.get("symbol") ?? "NIFTY 50");
   const [offset, setOffset] = useState(0);
   const [pick, setPick] = useState(link.get("asset") + "/" + link.get("source"));
@@ -52,10 +71,27 @@ function Explorer() {
           <h1>Market explorer</h1>
           <p>Explore daily prices, year by year. Each view uses one source.</p>
         </div>
-        <button onClick={() => { sources.refetch(); if (selected) history.refetch(); }}>
+        {!local && !busy && !failure && <button onClick={() => { sources.refetch(); if (selected) history.refetch(); }}>
           <RefreshCw /> Refresh
-        </button>
+        </button>}
       </header>
+      <div className="file-box">
+        <label>Open daily CSVs locally
+          <input type="file" accept=".csv,text/csv" multiple disabled={busy}
+            onChange={event => {
+              void openFiles(Array.from(event.target.files ?? []));
+              event.target.value = "";
+            }} />
+        </label>
+        <p>Choose one or more years of the same index. Dates use IST. Files stay in this tab and are cleared on reload.</p>
+        {(local || failure) && <button onClick={() => { setLocal(undefined); setFailure(""); }}>Back to stored prices</button>}
+      </div>
+      {busy ? <p role="status">Checking files…</p> : failure ? <p role="alert">{failure}</p>
+        : local ? <Review rows={local.rows} title={local.name} currency=""
+            through={calendarDay(new Date().toISOString(), "Asia/Kolkata")}
+            source="Local CSV · Unverified · Raw closes"
+            notice={local.duplicates ? local.duplicates + " matching duplicates removed" : ""} />
+        : <>
       <div className="finder">
         <label>Find an instrument
           <input type="search" value={term} placeholder="Symbol or name"
@@ -80,6 +116,7 @@ function Explorer() {
             source={selected.source + " · " + selected.mode + " · Raw closes"}
             notice={[data.stale && "Stale series", data.suspected_gaps > 0 && data.suspected_gaps + " possible gaps",
               data.rows.length === 6000 && "Latest 6,000 bars only"].filter(Boolean).join(" · ")} />}
+      </>}
     </main>
   </div>;
 }

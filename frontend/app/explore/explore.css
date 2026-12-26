@@ -49,3 +49,6 @@
 .explorer header { height: auto; white-space: normal; padding: 0; border: none; background: transparent; }
 .explorer .surface { overflow-wrap: anywhere; }
 .explorer .plot .axis { width: 80px; }
+.explorer .file-box { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px; border-radius: 14px; border: 1px dashed #45657a; background: #0c1727; }
+.explorer .file-box p { flex: 2 1 220px; }
+.explorer .file-box input::file-selector-button { color: var(--ice); padding-right: 12px; cursor: pointer; }
