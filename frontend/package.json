@@ -5,7 +5,8 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "check": "tsc --noEmit && eslint ."
+    "check": "tsc --noEmit && eslint . && npm run test:research",
+    "test:research": "node --test ../scripts/*.test.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.5.4",

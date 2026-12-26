@@ -26,6 +26,10 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 **Step 15** adds [Paper Trading](http://localhost:3000/paper), [Portfolio](http://localhost:3000/portfolio) and [Alerts](http://localhost:3000/alerts) with configurable virtual capital starting at ₹1,00,000, risk checks, a journal, opt-in validated strategy simulation and scheduled reports. Read the [paper guide](docs/PAPER.md) before choosing the execution feed. No real-money execution is available.
 
+## Market explorer and portfolio tools
+
+Open [Market explorer](http://127.0.0.1:3000/explore) to review stored daily bars or combine annual CSVs privately in your browser. Inspect historical candles, drawdowns, missing years and monthly returns. The dashboard also includes demo market breadth, Portfolio shows paper exposure by sector and Backtesting ranks models within a replay. See the [explorer guide](docs/EXPLORER.md) for file formats, calculations and tests.
+
 ## Explore the dashboard
 
 - Select a ticker or press Ctrl+K (Command+K on macOS) to find an instrument. Choose candles or a line, switch timeframes, drag to pan, scroll to zoom and reset the chart. Press Escape to leave expanded mode.

@@ -1,0 +1,30 @@
+# Using the market explorer
+
+Open [Market explorer](http://127.0.0.1:3000/explore) from the dashboard or Stored market data. You can run the frontend alone for local CSV work. Use the backend to browse stored prices.
+
+## Check which years are available
+
+1. Search for a symbol and confirm the selected exchange, instrument, source and mode. The explorer requests the latest 6,000 raw daily bars from one source. Stored sessions use the exchange timezone. Refresh checks the database again.
+2. Each year button shows the number of available dates. A missing year means the current selection contains no observations for that year. A count does not guarantee every trading session is present.
+3. Choose a year or enter an inclusive date range. The headline compares the first and last available closes within that window. Drawdown uses the highest close reached since the start of the window. Reset period restores all loaded dates.
+4. Use the slider or arrow keys to select a session. The strip shows up to 20 candles ending on that session. Support and resistance require 20 earlier bars in the selected period. These descriptive pattern rules are separate from the technical page's indicator library.
+5. Select a cell in the return calendar for exact comparison dates. The calendar always covers all loaded years and compares consecutive calendar months. Missing months are never filled. Raw prices can reflect corporate actions.
+
+## Extend a local NIFTY archive
+
+Select the archive and all additional authorised annual exports together in **Open daily CSVs locally**. For example, an archive ending in December 2025 requires a separate 2026 export to show 2026 observations. This preview keeps the files in browser memory. Reloading clears the preview. It does not import prices into PostgreSQL or feed model training.
+
+- Use UTF-8 CSV with one record per line. Column names ignore case. Required columns are Date or observed_at, Open, High, Low and Close.
+- Enter dates as 2026-01-02, 02 Jan 2026 or timestamps with an explicit timezone. Timestamped rows use the India calendar day. Local files should contain daily Indian sessions.
+- For multiple files, provide the same instrument in Index Name, index or symbol. Check the currency, provider and adjustment basis yourself before combining files.
+- Choose up to 30 files totalling 5 MB and at most 6,000 distinct sessions. Equal OHLC duplicates count once. Conflicting prices, invalid dates and inconsistent candles reject the selection. Correct the indicated row or use one consistent source.
+
+## Other research views
+
+- The dashboard breadth view ranks the demo snapshot or watchlist. Positive moves count as advances. Unchanged instruments stay in the denominator.
+- Portfolio concentration uses marked holdings as a fraction of paper equity including cash. Select a tile to inspect the included names. The amount to lower stops ignores slippage, fees and gaps.
+- In Backtesting, rank a single replay by accuracy, macro F1 or error metrics. Unavailable scores are excluded. Check sample sizes and dates before interpreting differences.
+
+## Checks
+
+With Node 24, run `node --test scripts/*.test.mjs` from the repository root. The frontend's `npm run check` includes these tests. Run `npm run build` from frontend for the production build.
