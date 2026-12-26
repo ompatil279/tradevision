@@ -49,3 +49,26 @@ export function monthlyReturns(rows: Candle[]) {
   }
   return months;
 }
+
+export function candleContext(rows: Candle[], index: number) {
+  const bar = rows[index], prior = rows[index - 1];
+  const range = bar.high - bar.low;
+  const body = Math.abs(bar.close - bar.open);
+  const flags: string[] = [];
+  if (range > 0 && body <= range * 0.1) flags.push("Doji");
+  if (prior) {
+    if (bar.low > prior.low && bar.high < prior.high) flags.push("Inside bar");
+    if (bar.low > prior.high) flags.push("Gap up");
+    if (bar.high < prior.low) flags.push("Gap down");
+    if (prior.close < prior.open && bar.open <= prior.close && bar.close >= prior.open)
+      flags.push("Bullish engulfing");
+    if (prior.close > prior.open && bar.open >= prior.close && bar.close <= prior.open)
+      flags.push("Bearish engulfing");
+  }
+  const window = rows.slice(Math.max(0, index - 20), index);
+  const support = window.length < 20 ? null : Math.min(...window.map(r => r.low));
+  const resistance = window.length < 20 ? null : Math.max(...window.map(r => r.high));
+  if (support != null && bar.close < support) flags.push("20-bar breakdown");
+  if (resistance != null && bar.close > resistance) flags.push("20-bar breakout");
+  return { support, resistance, flags };
+}

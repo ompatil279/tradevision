@@ -58,3 +58,11 @@
 .explorer .calendar th:first-child { position: sticky; left: 0; z-index: 1; background: #112034; padding: 4px 10px; }
 .explorer .calendar button { min-width: 64px; width: 100%; padding: 6px; font-size: 12px; color: white; border-radius: 6px; }
 .explorer .calendar button[aria-pressed=true] { border-color: white; }
+.explorer .candle-inspect { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--edge); }
+.explorer .candle-inspect .years { margin: 10px 0; }
+.explorer .flag { border-radius: 20px; background: #1f364c; padding: 5px 12px; color: #cde9ff; }
+.explorer .candle-strip { display: flex; gap: 4px; overflow-x: auto; margin: 14px 0; }
+.explorer .candle-strip button { flex: 1 1 30px; min-width: 0; max-width: 52px; padding: 0; background: #0a1321; border: 1px solid transparent; border-radius: 5px; }
+.explorer .candle-strip button:is(:hover,[aria-pressed=true]) { border-color: #68e4cd; background: #152c3e; }
+.explorer .candle-strip svg { height: 112px; width: 100%; }
+.explorer summary { color: #9ac3ef; }
