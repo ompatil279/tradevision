@@ -100,3 +100,25 @@
 .replayFields {
   margin: 12px 0;
 }
+.rankBoard {
+  background: linear-gradient(120deg, color-mix(in srgb,var(--blue) 9%,var(--card)),var(--card));
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+}
+.rankLine {
+  display: grid;
+  grid-template-columns: 36px minmax(0,1fr) auto minmax(65px,auto);
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--stroke);
+}
+.rankLine strong { color: var(--blue); }
+.rankLine span { text-align: right; font-weight: bold; }
+@media(max-width:500px) {
+  .rankLine { grid-template-columns: 32px minmax(0,1fr) auto; gap: 4px; }
+  .rankLine small { grid-column: 2; }
+  .rankLine span { grid-column: 3; grid-row: 1; }
+}

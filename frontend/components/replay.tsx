@@ -1,4 +1,5 @@
 "use client";
+import { measures, rankModels, type Measure } from "@/lib/model-ranks";
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { init, use as register } from "echarts/core";
@@ -264,6 +265,7 @@ function Results({ r, model }: { r: Result; model: string }) {
         )
       )}
       <Panel title="Model comparison">
+        <ModelRanks scores={r.comparison} />
         <Table scores={r.comparison} />
         <small>
           Macro averages · lower Brier and return errors are better. A dash
@@ -647,5 +649,42 @@ export function History() {
         )}
       </Panel>
     </div>
+  );
+}
+
+function ModelRanks({ scores }: { scores: Record<string, Score> }) {
+  const [metric, setMetric] = useState<Measure>("accuracy");
+  const [minimum, setMinimum] = useState(1);
+  const ranking = rankModels(scores,metric,minimum);
+  const ratio = metric === "accuracy" || metric === "f1";
+  return (
+    <section className="rankBoard" aria-label="Replay leaderboard">
+      <div className="replayFields">
+        <label>Rank by
+          <select value={metric} onChange={e => setMetric(e.target.value as Measure)}>
+            {Object.entries(measures).map(([key, label]) => <option value={key} key={key}>{label}</option>)}
+          </select>
+        </label>
+        <label>Minimum observations
+          <select value={minimum} onChange={e => setMinimum(Number(e.target.value))}>
+            {[1, 30, 100, 250, 500].map(n => <option key={n}>{n}</option>)}
+          </select>
+        </label>
+      </div>
+      <small>{ratio ? "Higher" : "Lower"} is better · Selected replay only · {ranking.length} ranked</small>
+      {!ranking.length && <p>No series has this metric at the selected sample size.</p>}
+      {ranking.map(item => (
+        <div className="rankLine" key={item.name}>
+          <strong>#{item.rank}</strong>
+          <b>{item.name}</b>
+          <small>n = {item.n}</small>
+          <span>{ratio ? pct(item.value) : item.value.toFixed(4)}</span>
+        </div>
+      ))}
+      {new Set(ranking.map(item => item.n)).size > 1 && (
+        <p className="amber">Sample sizes differ. Check coverage before comparing these scores.</p>
+      )}
+      <small>Historical scores include baselines. Rankings use unrounded values and do not establish future performance.</small>
+    </section>
   );
 }
