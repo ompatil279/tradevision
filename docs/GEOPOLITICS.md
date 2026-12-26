@@ -118,3 +118,9 @@ Every cell reports independent sample counts, median, interquartile range for at
 ## Verification
 
 Use a disposable database and Redis with [test dependencies](API.md). Run `TV_TEST_MINILM=1 TV_TEST_FINBERT=1 TV_TEST_DB=1 sh scripts/check_database.sh` on a POSIX host to include real ONNX inference. Run `python scripts/browser_check.py` with Playwright Chromium against a production frontend. The real public-source exercise used disposable data. Controlled price fixtures verify the calculations independently of market access. Missing live price panels remain empty.
+
+## Investigate potential exposures
+
+Choose a country, category and minimum severity. Search terms can match different fields in one event, including source, ticker, company, commodity, sector, location and transmission channel. All search terms must match. Escalation alerts and disputed-only filters can be combined. The alert button shows the total for the full window. The event count shows your selection.
+
+Use **Potential exposures** to inspect sector, stock or commodity tags. The bars show the fraction of filtered events carrying each tag. An event counts once per tag and may have several tags. Choose a tag to narrow the monitor, then choose it again to remove that restriction. The country map and global index retain their original scope. These tags describe possible channels of exposure and provide no estimate of price direction or magnitude.

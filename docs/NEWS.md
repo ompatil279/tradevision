@@ -60,3 +60,11 @@ The UI shows up to 500 items from the trailing eight days by publication time or
 ## Verification
 
 Use the [API testing procedure](API.md) for a disposable PostgreSQL and Redis instance. To include actual model inference, run `TV_TEST_DB=1 TV_TEST_FINBERT=1 sh scripts/check_database.sh` with test dependencies on a POSIX host. Run `python scripts/browser_check.py` against the production frontend with Playwright Chromium. Fixture text is confined to tests. Coverage includes malformed feeds, URL and XML rejection, isolated source failures, scoring and asset attribution, event conflicts, first-seen replay, GDELT timing, duplicate ingestion, extract grounding and the local HTTP report. The three real-model smoke examples verify inference plumbing. They do not establish accuracy on Indian market news.
+
+## Compare coverage and conflicting reports
+
+The News feed filters the stored response by report age, sentiment, publisher, category and search terms. Search includes asset tags. Age is measured from the response cutoff using the published time or, if missing, the indexed time. The selected age limit excludes the exact lower boundary. Strong positive and negative labels count in their respective sentiment groups.
+
+The coverage cards count matching reports, distinct event clusters, publishers and clusters with at least one flagged report. A flagged report can refer to a second source outside your current filters. The overview charts continue to use the whole returned window.
+
+Use **Compare** on two reports or expand **Evidence and analysis** and choose **Compare this pair**. Review the original links, first-seen times and common asset scores. Two publishers may have used the same source. A conflict flag calls for review and does not establish which claim is correct. Changing filters preserves the pair until you leave the page. A feed refresh can remove old reports from view.
