@@ -270,7 +270,8 @@ export function Dashboard({ desk }: { desk: Desk }) {
         >
           <Events rows={d.calendar.slice(0, 3)} />
         </Panel>
-        <Panel title="Institutional activity" icon={<Landmark />}>
+        <Panel title="Institutional activity · Demo" icon={<Landmark />}
+          action={<Link className="more" href="/flows">Explore flows ↗</Link>}>
           <Flows data={d} />
         </Panel>
         <Panel

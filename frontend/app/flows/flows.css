@@ -1,0 +1,17 @@
+.flowDesk details p { margin: 14px 0; }
+.flowDesk code { display: block; padding: 12px; margin: 8px 0; color: var(--ice); background: #0a1321; border-radius: 8px; }
+.flowDesk .flowScroll { max-height: 500px; overflow: auto; margin: 12px 0; }
+.flowDesk table { width: 100%; min-width: 630px; border-collapse: separate; border-spacing: 0; }
+.flowDesk :is(th,td) { padding: 12px 10px; border-bottom: 1px solid var(--edge); text-align: right; }
+.flowDesk th:first-child { text-align: left; position: sticky; left: 0; background: #112137; }
+.flowDesk thead th { position: sticky; top: 0; z-index: 1; background: #1a304a; }
+.flowDesk thead th:first-child { z-index: 2; }
+.flowDesk th:nth-child(3) { text-align: center; }
+.flowDesk td:nth-child(3) { width: 35%; }
+.flowDesk .flowBars { display: grid; gap: 4px; background: linear-gradient(90deg,transparent calc(50% - 1px),#8495ab 50%,transparent calc(50% + 1px)); }
+.flowDesk .flowBars i { background: #79adff; border-radius: 2px; height: 7px; }
+.flowDesk .flowBars i:last-child { background: var(--ice); }
+.flowDesk .foreign { color: #9ec7ff; }
+.flowDesk .domestic { color: var(--ice); }
+.flowDesk .flowLegend { display: grid; grid-template-columns: 1fr auto 1fr; color: var(--sub); }
+.flowDesk .flowLegend span:last-child { text-align: right; }
