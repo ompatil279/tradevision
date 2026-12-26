@@ -6,7 +6,6 @@ import {
   Download,
   RefreshCw,
   ArrowRight,
-  CalendarDays,
   Info,
   Activity,
   Landmark,
@@ -14,6 +13,8 @@ import {
 } from "lucide-react";
 import { Panel, Empty, Tabs, num, tone } from "./common";
 import { api } from "@/lib/api";
+import { ReleaseCalendar } from "./release-calendar";
+import type { Release } from "@/lib/releases";
 import "./global.css";
 
 type Measure = {
@@ -56,16 +57,7 @@ type Report = {
     return20: number | null;
     drawdown: number | null;
   };
-  calendar: {
-    key: string;
-    scheduled: boolean;
-    revision?: boolean;
-    period?: string;
-    source: string;
-    time: string;
-    value: number | null;
-    timing?: string;
-  }[];
+  calendar: Release[];
 };
 const windows = [7, 30, 90, 252, 756];
 const horizons = ["7D", "30D", "90D", "1Y", "3Y"];
@@ -574,41 +566,7 @@ export default function Global() {
               </Panel>
             ))}
           </div>
-          <Panel title="Macroeconomic calendar" icon={<CalendarDays />}>
-            <p>
-              Known announcements for the next 30 days and latest releases.
-              Retrieval dates are upper bounds when original timestamps are
-              missing.
-            </p>
-            {!data.calendar.length && (
-              <Empty>No releases or announced dates loaded.</Empty>
-            )}
-            {data.calendar.map((event, i) => (
-              <div className="quote wrap" key={i}>
-                <b>
-                  {event.key} ·{" "}
-                  {event.scheduled
-                    ? "Scheduled"
-                    : event.revision
-                      ? "Revision"
-                      : "Released"}
-                </b>
-                <small>
-                  {event.source}
-                  {event.period ? " · " + event.period.slice(0, 10) : ""}
-                </small>
-                <span>{fmt(event.value)}</span>
-                <small>
-                  {event.timing === "retrieved"
-                    ? "Retrieved "
-                    : event.timing === "vintage-day"
-                      ? "Vintage bound "
-                      : ""}
-                  {date(event.time)}
-                </small>
-              </div>
-            ))}
-          </Panel>
+          <ReleaseCalendar report={data} />
         </>
       )}
     </div>

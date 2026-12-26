@@ -1,0 +1,34 @@
+.releaseDesk { min-width: 0; overflow-wrap: anywhere; }
+.releaseDesk .releaseIntro {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: linear-gradient(115deg,color-mix(in srgb,var(--blue) 15%,var(--card)),var(--hover));
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.releaseIntro b { font-size: 20px; }
+.releaseIntro span { padding: 0 6px; }
+.releaseTools, .releaseRow {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr);
+  gap: 14px;
+  padding: 16px 0;
+}
+.releaseTools { grid-template-columns: minmax(0,2fr) repeat(2,minmax(0,1fr)); }
+.releaseTools label { font-size: 12px; color: var(--sub); display: grid; gap: 6px; }
+.releaseDesk .releaseTools :is(input,select) { color: var(--text); width: 100%; min-width: 0; max-width: none; height: 42px; }
+.releaseRow { border-top: 1px solid var(--stroke); margin-top: 8px; }
+.releaseRow :is(small,strong) { display: block; margin-top: 4px; }
+.releaseRow div:last-child { text-align: right; }
+.releaseRow time { border-left: 3px solid var(--blue); padding-left: 12px; }
+@media(max-width:680px) {
+  .releaseTools, .releaseRow { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .releaseTools label:first-child, .releaseRow div:first-of-type { grid-column: 1/-1; grid-row: 1; }
+}
+@media(max-width:380px) {
+  .releaseTools { grid-template-columns: minmax(0,1fr); }
+}
