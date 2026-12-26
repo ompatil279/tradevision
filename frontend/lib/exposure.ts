@@ -16,3 +16,24 @@ export function exposure(positions: Holding[], equity: number, group: "Sector" |
     return { ...item, name, weight, over };
   }).sort((a,b) => b.value - a.value);
 }
+
+export function stress(positions: Holding[], equity: number, shock: number, sector = "") {
+  if (!Number.isFinite(shock) || shock < -100) throw Error("Invalid price change");
+  const entries = positions.filter(p => !sector || (p.sector || "Unclassified") === sector)
+    .map(p => {
+      const mark = p.mark * (1 + shock / 100);
+      return {
+        symbol: p.symbol,
+        before: p.mark,
+        after: mark,
+        change: p.mark * p.qty * shock / 100,
+        atStop: mark <= p.stop,
+      };
+    }).sort((a,b) => Math.abs(b.change) - Math.abs(a.change));
+  const change = entries.reduce((sum,row) => sum + row.change,0);
+  return {
+    entries, change, after: equity + change,
+    impact: equity > 0 ? change / equity * 100 : null,
+    atStop: entries.filter(row => row.atStop).length,
+  };
+}

@@ -1,5 +1,5 @@
 "use client";
-import { exposure } from "@/lib/exposure";
+import { exposure, stress } from "@/lib/exposure";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import {
   Wallet,
@@ -613,6 +613,7 @@ export default function Paper({ page }: { page: string }) {
             <Performance b={b} />
           </div>
           {positions.length > 0 && <ExposureMap book={b} />}
+          {positions.length > 0 && <StressTest book={b} />}
           <Panel title="Open positions">
             {positions.length ? (
               <div className="scroll">
@@ -1195,6 +1196,57 @@ function ExposureMap({ book }: { book: Book }) {
       </div>
       <small>Weights use total paper equity including cash. More saturated tiles indicate larger weights.
         Stops at or above the mark add zero to the drop. Gaps, fees and liquidity can increase losses.</small>
+    </Panel>
+  );
+}
+
+function StressTest({ book }: { book: Book }) {
+  const [shock, setShock] = useState(-5);
+  const [selection, select] = useState("");
+  const positions = Object.values(book.positions);
+  const sectors = [...new Set(positions.map(p => p.sector || "Unclassified"))].sort();
+  const sector = sectors.includes(selection) ? selection : "";
+  const preview = stress(positions, book.equity, shock, sector);
+  return (
+    <Panel title="Paper portfolio stress test" icon={<ShieldCheck />}
+      action={<button onClick={() => { setShock(0); select(""); }}>Reset to current prices</button>}>
+      <div className="stressInputs">
+        <label>Apply price change to
+          <select value={sector} onChange={event => select(event.target.value)}>
+            <option value="">All invested holdings</option>
+            {sectors.map(name => <option key={name}>{name}</option>)}
+          </select>
+        </label>
+        <label>Hypothetical move · {shock > 0 ? "+" : ""}{shock}%
+          <input type="range" min={-50} max={50} step={0.5} value={shock}
+            aria-valuetext={shock + " percent"} onChange={event => setShock(Number(event.target.value))} />
+        </label>
+      </div>
+      <div className="stressReadout" role="status">
+        <div>Current equity<strong>{rs(book.equity)}</strong></div>
+        <div>Scenario equity<strong>{rs(preview.after)}</strong></div>
+        <div>Change<strong className={tone(preview.change)}>{rs(preview.change)}</strong>
+          {preview.impact != null && <span>{preview.impact.toFixed(2)}% of equity</span>}
+        </div>
+        <div>At or below stop<strong>{preview.atStop} of {preview.entries.length}</strong></div>
+      </div>
+      <details>
+        <summary>Inspect affected positions</summary>
+        <div className="scroll">
+          <table>
+            <thead><tr><th>Stock</th><th>Mark</th><th>Scenario</th><th>Value change</th><th>Stop check</th></tr></thead>
+            <tbody>{preview.entries.map(row => (
+              <tr key={row.symbol}>
+                <td>{row.symbol}</td><td>{rs(row.before)}</td><td>{rs(row.after)}</td>
+                <td className={tone(row.change)}>{rs(row.change)}</td>
+                <td className={row.atStop ? "amber" : ""}>{row.atStop ? "At or below" : "Above"}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </details>
+      <small>Uses the latest paper marks. Cash and holdings outside the selection stay unchanged.
+        This hypothetical snapshot excludes costs, fills and order execution. No orders are sent.</small>
     </Panel>
   );
 }

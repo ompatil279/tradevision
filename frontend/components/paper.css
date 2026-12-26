@@ -142,3 +142,19 @@
 .paper15 .exposure-map button[aria-pressed=true] { border-color: var(--blue); }
 .paper15 .exposure-map strong { font-size: 22px; }
 .paper15 .exposure-map [data-over=true] span:last-child { font-weight: 600; }
+.paper15 .stressInputs, .paper15 .stressReadout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(195px,100%),1fr));
+  gap: 12px;
+}
+.paper15 .stressInputs select { display: block; width: 100%; min-width: 0; color: var(--text); margin-top: 6px; }
+.paper15 .stressInputs input[type="range"] { height: 36px; cursor: ew-resize; padding: 0; }
+.paper15 .stressReadout {
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  color: var(--sub);
+  background: linear-gradient(115deg,color-mix(in srgb,var(--blue) 13%,var(--card)),var(--hover));
+}
+.paper15 .stressReadout strong { font-size: 19px; display: block; margin-top: 4px; }
+.paper15 .stressReadout strong:not(.up,.down) { color: var(--text); }
