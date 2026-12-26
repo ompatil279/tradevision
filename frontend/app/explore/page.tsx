@@ -77,7 +77,7 @@ function Explorer() {
   const checked = data ? history.dataUpdatedAt : sources.dataUpdatedAt;
   return <div className="app explorer">
     <main>
-      <nav><Link href="/"><ArrowLeft /> Dashboard</Link><Link href="/data">Data sources ↗</Link></nav>
+      <nav><Link href="/"><ArrowLeft /> Dashboard</Link><Link href="/options">Options chain ↗</Link><Link href="/data">Data sources ↗</Link></nav>
       <header>
         <div><span className="eyebrow"><Layers /> TRADEVISION / RESEARCH</span>
           <h1>Market explorer</h1>

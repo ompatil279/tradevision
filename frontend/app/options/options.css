@@ -1,0 +1,14 @@
+.optionsLab details p { margin-top: 12px; }
+.optionsLab .years label { flex: 0 1 auto; }
+.optionsLab .chainScroll { max-height: 550px; overflow: auto; margin: 22px 0 10px; border-radius: 10px; }
+.optionsLab table { min-width: 410px; width: 100%; border-collapse: separate; border-spacing: 0 3px; }
+.optionsLab .chainScroll :is(th,td) { position: relative; text-align: center; padding: 10px; border: 0; }
+.optionsLab .chainScroll thead th { background: #1b2e46; position: sticky; top: 0; z-index: 1; }
+.optionsLab .chainScroll thead th:first-child { color: #67e6d3; }
+.optionsLab .chainScroll thead th:last-child { color: #d2b6ff; }
+.optionsLab .chainScroll tbody th { background: #172a40; width: 24%; }
+.optionsLab .chainScroll td { width: 38%; background: #0c1929; }
+.optionsLab .chainScroll td span { position: relative; font-size: 14px; }
+.optionsLab .chainScroll td i { position: absolute; inset: 3px 0 3px auto; background: linear-gradient(90deg,#237c7699,#237c7644); border-radius: 5px 0 0 5px; }
+.optionsLab .chainScroll td:last-child i { left: 0; right: auto; background: linear-gradient(90deg,#925bdb33,#925bdb99); border-radius: 0 5px 5px 0; }
+.optionsLab .chainScroll tbody tr:hover td { background: #182d45; }

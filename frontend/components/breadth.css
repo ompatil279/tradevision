@@ -43,3 +43,12 @@
   .pulseMovers { border: none; border-top: 1px solid #274156; }
   .pulseExplore span { display: none; }
 }
+.pulse > .pulseLinks { display: grid; grid-template-rows: 1fr auto; padding: 0; }
+.pulseLinks .pulseExplore { padding: 14px 20px; }
+.pulseChain { justify-content: space-between; padding: 12px 20px; color: #d5c4ff; background: #242b4c; font-weight: 600; }
+.pulseChain:hover { color: white; background: #343969; }
+@media(max-width:1240px) {
+  .pulse > .pulseLinks { grid-column: 1/-1; display: flex; flex-wrap: wrap; }
+  .pulseLinks .pulseExplore { flex: 3 1 350px; }
+  .pulseChain { flex: 1 1 165px; }
+}

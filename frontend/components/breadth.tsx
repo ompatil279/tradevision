@@ -49,10 +49,13 @@ export function MarketPulse({ desk }: { desk: Desk }) {
         <span>{item.change > 0 ? "+" : ""}{item.change.toFixed(2)}%</span>
       </button>)}
     </div>
+    <div className="pulseLinks">
     <Link href="/explore" className="pulseExplore">
       <ChartNoAxesCombined /><b>Market explorer</b>
       <span>Open stored history or your own CSVs</span>
       <ArrowUpRight />
     </Link>
+    <Link href="/options" className="pulseChain">Options chain <ArrowUpRight /></Link>
+    </div>
   </section>;
 }
