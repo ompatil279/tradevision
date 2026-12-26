@@ -1,5 +1,6 @@
 "use client";
 
+import { Calendar } from "./calendar";
 import { Trace } from "./trace";
 import Link from "next/link";
 import { useState, Suspense } from "react";
@@ -156,6 +157,7 @@ function Review({ rows, title, currency, through, source, notice }: {
           </div>
         </>}
     </section>
+    <Calendar rows={rows} />
   </>;
 }
 

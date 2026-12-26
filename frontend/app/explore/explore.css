@@ -52,3 +52,9 @@
 .explorer .file-box { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px; border-radius: 14px; border: 1px dashed #45657a; background: #0c1727; }
 .explorer .file-box p { flex: 2 1 220px; }
 .explorer .file-box input::file-selector-button { color: var(--ice); padding-right: 12px; cursor: pointer; }
+.explorer .calendar { margin: 18px 0; overflow-x: auto; }
+.explorer .calendar table { width: 100%; border-spacing: 4px; border-collapse: separate; }
+.explorer .calendar :is(td,th) { text-align: center; padding: 0; border: none; color: #b0c3da; }
+.explorer .calendar th:first-child { position: sticky; left: 0; z-index: 1; background: #112034; padding: 4px 10px; }
+.explorer .calendar button { min-width: 64px; width: 100%; padding: 6px; font-size: 12px; color: white; border-radius: 6px; }
+.explorer .calendar button[aria-pressed=true] { border-color: white; }

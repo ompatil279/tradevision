@@ -34,3 +34,18 @@ export function describe(rows: Candle[]) {
   return { first, last, high, low, drawdown,
     change: rows.length > 1 ? (last.close / first.close - 1) * 100 : null };
 }
+
+export function monthlyReturns(rows: Candle[]) {
+  const closes = new Map<string, Candle>();
+  for (const row of rows) closes.set(row.day.slice(0, 7), row);
+  const months = new Map<string, { from: string; to: string; change: number }>();
+  for (const [month, end] of closes) {
+    const date = new Date(month + "-01T00:00:00Z");
+    date.setUTCMonth(date.getUTCMonth() - 1);
+    const start = closes.get(date.toISOString().slice(0, 7));
+    if (start) months.set(month, {
+      from: start.day, to: end.day, change: 100 * (end.close / start.close - 1),
+    });
+  }
+  return months;
+}
