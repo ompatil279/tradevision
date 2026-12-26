@@ -30,7 +30,7 @@ TradeVision AI is a locally runnable financial research platform in development 
 
 Open [Market explorer](http://127.0.0.1:3000/explore) to review stored daily bars or combine annual CSVs privately in your browser. Inspect historical candles, drawdowns, missing years and monthly returns. The dashboard also includes demo market breadth, Portfolio shows paper exposure by sector and Backtesting ranks models within a replay. See the [explorer guide](docs/EXPLORER.md) for file formats, calculations and tests.
 
-Compare [options snapshots](http://127.0.0.1:3000/options) by expiry and strike with the [CSV guide](docs/OPTIONS.md). You can also compare [news sources](docs/NEWS.md#compare-coverage-and-conflicting-reports), investigate [event exposures](docs/GEOPOLITICS.md#investigate-potential-exposures) and [stress-test paper holdings](docs/PAPER.md#test-hypothetical-portfolio-changes).
+Inspect [FII and DII flows](docs/EXPLORER.md#institutional-activity) and compare [options snapshots](http://127.0.0.1:3000/options) by expiry and strike with the [CSV guide](docs/OPTIONS.md). You can also compare [news sources](docs/NEWS.md#compare-coverage-and-conflicting-reports), investigate [event exposures](docs/GEOPOLITICS.md#investigate-potential-exposures) and [stress-test paper holdings](docs/PAPER.md#test-hypothetical-portfolio-changes).
 
 ## Explore the dashboard
 

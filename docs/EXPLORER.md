@@ -28,3 +28,25 @@ Select the archive and all additional authorised annual exports together in **Op
 ## Checks
 
 With Node 24, run `node --test scripts/*.test.mjs` from the repository root. The frontend's `npm run check` includes these tests. Run `npm run build` from frontend for the production build.
+
+## Institutional activity
+
+Open [Institutional flows](http://127.0.0.1:3000/flows) or use Ctrl+K (⌘K on Mac) in the dashboard and search for FII. Use the arrow keys and Enter to open a result. The Explorer, Options and FII / DII pages share theme preferences with the dashboard.
+
+Choose **Try demo** for a synthetic example or open an authorised CSV with one of these exact column orders.
+
+```csv
+date,fii_net,dii_net
+2025-01-01,2.00,-1.00
+```
+
+```csv
+date,fii_buy,fii_sell,dii_buy,dii_sell
+2025-01-01,5.00,3.00,4.00,5.00
+```
+
+Both examples are synthetic and give the same ₹1 crore combined net purchase. Use unquoted YYYY-MM-DD dates and amounts in ₹ crore, up to two decimals. Enter purchases and sales as nonnegative values. Files stay in browser memory. Keep each file to 2 MB or less and at most 6,000 unique dates from the same market segment and source.
+
+Select a month or trailing session count. Monthly tiles always use all supplied dates. The latest buying, selling or flat run counts consecutive rows in your selected window, so omitted dates can hide breaks in the sequence. The opposite-session filter changes only the daily table. It requires opposite nonzero signs. The combined net is the sum of the two groups and does not represent the entire market.
+
+For browser regression checks, run `python scripts/browser_check.py` against a local production server on port 3000 with Playwright Chromium installed. The research checks use synthetic CSV files.

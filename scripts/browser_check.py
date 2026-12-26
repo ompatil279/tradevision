@@ -50,6 +50,77 @@ def paper_flow(t):
     click("Sign out")
 
 
+def research_flow(tab):
+    """Check local files and keyboard navigation with synthetic inputs."""
+
+    def csv(name, body):
+        return {"name": name, "mimeType": "text/csv", "buffer": body.encode()}
+
+    def widths():
+        for width in [320, 390, 768, 1080, 1440]:
+            tab.set_viewport_size({"width": width, "height": 850})
+            assert tab.evaluate("document.documentElement.scrollWidth <= innerWidth"), (
+                tab.url,
+                width,
+            )
+
+    def click(name):
+        tab.get_by_role("button", name=name, exact=True).click()
+
+    tab.goto(BASE)
+    tab.get_by_label("Search instruments and pages").click()
+    finder = tab.get_by_label("Search markets", exact=True)
+    finder.fill("FII DII")
+    tab.get_by_role("option", name="Institutional flows", exact=False).wait_for()
+    finder.press("Enter")
+    tab.wait_for_url(BASE + "/flows")
+    click("Try demo")
+    tab.get_by_text("SYNTHETIC DEMO", exact=False).wait_for()
+    tab.get_by_role("button", name="2025-01", exact=False).click()
+    assert tab.locator(".flowScroll tbody tr").count() == 5
+    click("Only opposite sessions")
+    assert tab.locator(".flowScroll tbody tr").count() == 3
+    widths()
+    tab.get_by_label("Open daily flows").set_input_files(
+        csv("gross.csv", "date,fii_buy,fii_sell,dii_buy,dii_sell\n2025-01-01,5,3,4,5")
+    )
+    tab.get_by_text("LOCAL CSV", exact=False).wait_for()
+    assert "+1.00" in tab.locator(".flowScroll").inner_text()
+    tab.get_by_role("link", name="Options", exact=True).click()
+    tab.wait_for_url(BASE + "/options")
+    click("Try demo")
+    tab.get_by_label("Expiry", exact=True).select_option("2025-02-27")
+    tab.get_by_text("0.750", exact=True).wait_for()
+    click("Volume")
+    tab.get_by_text("0.604", exact=True).wait_for()
+    widths()
+    header = "symbol,as_of,expiry,strike,call_oi,put_oi,call_volume,put_volume\n"
+    tab.get_by_label("Open a local snapshot").set_input_files(
+        csv("later.csv", header + "TEST,2025-01-02,2025-01-31,100,200,220,10,4")
+    )
+    tab.get_by_label("Earlier CSV for TEST").set_input_files(
+        csv("earlier.csv", header + "TEST,2025-01-01,2025-01-31,100,150,200,5,5")
+    )
+    tab.get_by_text("+50", exact=True).first.wait_for()
+    tab.get_by_role("link", name="Explorer", exact=True).click()
+    tab.wait_for_url(BASE + "/explore")
+    tab.get_by_label("Open daily CSVs locally").set_input_files(
+        csv(
+            "series.csv",
+            "Date,Open,High,Low,Close\n2024-12-31,100,101,99,100\n2025-01-01,100,112,98,110",
+        )
+    )
+    tab.get_by_role("heading", name="Return calendar").wait_for()
+    click("Drawdown")
+    tab.get_by_label("Inspect session").press("Home")
+    assert "2024-12-31" in tab.locator(".trace .years strong").first.inner_text()
+    widths()
+    tab.get_by_label("From", exact=True).fill("2025-01-01")
+    tab.get_by_text("2025-01-01 → 2025-01-01", exact=False).wait_for()
+    click("Reset period")
+    print("Research files, period controls, quick search and responsive layouts passed")
+
+
 def verify():
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
@@ -259,6 +330,7 @@ def verify():
                 ), ("/data", width)
             print("Stored charts, adjusted closes and IST cutoffs passed")
             paper_flow(tab)
+        research_flow(tab)
         assert not errors, errors
         print(
             "Chart, search, filters, previews, watchlist, navigation and local tools passed"
