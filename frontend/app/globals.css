@@ -673,17 +673,14 @@ dialog {
 dialog::backdrop {
   background: #030712ad;
 }
-.finder {
-  width: min(500px, 92vw);
-  max-height: 70vh;
-  margin: 12vh auto;
-  padding: 16px;
+dialog.finder {
+  width: min(580px, 94vw);
+  max-height: 85dvh;
+  margin: 7vh auto;
+  padding: 18px;
+  overflow: auto;
 }
-.finder input {
-  flex: 1;
-  margin-bottom: 10px;
-}
-.finder .quote {
+dialog.finder .quote {
   width: 100%;
 }
 @media (max-height: 900px) {
@@ -897,3 +894,9 @@ dialog::backdrop {
     flex-wrap: wrap;
   }
 }
+dialog.finder .row input { min-width: 0; width: 100%; margin: 0; }
+dialog.finder > small { display: block; margin: 12px 0; }
+dialog.finder [role=listbox] { max-height: max(80px,calc(70dvh - 138px)); overflow-y: auto; }
+dialog.finder [role=option] { border: 1px solid transparent; border-radius: 9px; padding: 11px; text-align: left; }
+dialog.finder [aria-selected=true] { border-color: var(--blue); background: var(--hover); }
+dialog.finder [role=option] small { margin-left: auto; }

@@ -37,7 +37,7 @@ import {
   AlertTriangle,
   LoaderCircle,
 } from "lucide-react";
-import { routes, pages, url, type Page } from "@/lib/routes";
+import { routes, pages, url, findPages, type Page } from "@/lib/routes";
 import { loadSnapshot } from "@/lib/mock-data";
 import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
@@ -140,6 +140,7 @@ function Workspace({
   const [watch, setWatch] = useState<string[]>([]),
     [alerts, setAlerts] = useState<Alert[]>([]),
     [symbol, change] = useState("NIFTY 50");
+  const [cursor, highlight] = useState(0);
   const [query, search] = useState(""),
     [mode, preview] = useState("");
   const dialog = useRef<HTMLDialogElement>(null),
@@ -279,8 +280,22 @@ function Workspace({
     : undefined;
   const matches =
     d?.instruments.filter((a) =>
-      (a.symbol + " " + a.name).toLowerCase().includes(query.toLowerCase()),
+      (a.symbol + " " + a.name).toLowerCase().includes(query.trim().toLowerCase()),
     ) ?? [];
+  const destinations = findPages(query);
+  const symbols = matches.map(item => ({ kind: "symbol" as const, item }));
+  const tools = destinations.map(item => ({ kind: "page" as const, item }));
+  const choices = query.trim() ? [...symbols, ...tools] : [...tools, ...symbols];
+  const active = cursor < choices.length ? cursor : 0;
+  function navigate(index: number) {
+    const choice = choices[index];
+    if (!choice) return;
+    if (choice.kind === "symbol") chooseResult(choice.item.symbol);
+    else {
+      dialog.current?.close();
+      router.push(choice.item.href);
+    }
+  }
   const reset = () => {
     preview("");
     if (result.isError) result.refetch();
@@ -318,11 +333,11 @@ function Workspace({
           <h1>{routes[page]}</h1>
           <button
             className="search"
-            aria-label="Search instruments"
+            aria-label="Search instruments and pages"
             onClick={() => dialog.current?.showModal()}
           >
             <Search />
-            <span>{stored ? "Search demo…" : "Search markets…"}</span>
+            <span>Tools and markets</span>
             <kbd>Ctrl K</kbd>
           </button>
           {!stored && <span className="badge">Demo data</span>}
@@ -337,42 +352,55 @@ function Workspace({
             TV
           </Link>
         </header>
-        <dialog ref={dialog} className="finder" onClose={() => search("")}>
+        <dialog ref={dialog} className="finder" aria-label="Find a tool or demo instrument"
+          onClose={() => { search(""); highlight(0); document.getElementById("market-results")?.scrollTo(0,0); }}>
           <div className="row">
             <Search />
             <input
               autoFocus
+              role="combobox"
               aria-label="Search markets"
+              aria-autocomplete="list"
+              aria-expanded="true"
+              aria-controls="market-results"
+              aria-activedescendant={choices.length ? "choice-" + active : undefined}
               value={query}
-              placeholder="Symbol or company"
-              onChange={(e) => search(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && matches.length)
-                  chooseResult(matches[0].symbol);
+              placeholder="Symbol, company or research tool"
+              onChange={e => { search(e.target.value); highlight(0); document.getElementById("market-results")?.scrollTo(0,0); }}
+              onKeyDown={e => {
+                if (!choices.length || e.nativeEvent.isComposing) return;
+                if (e.key === "Enter") {
+                  e.preventDefault();
+                  navigate(active);
+                } else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                  e.preventDefault();
+                  const next = (active + (e.key === "ArrowDown" ? 1 : -1) + choices.length) % choices.length;
+                  highlight(next);
+                  document.getElementById("choice-" + next)?.scrollIntoView({ block: "nearest" });
+                }
               }}
             />
-            <button
-              title="Close search"
-              onClick={() => dialog.current?.close()}
-            >
-              <X />
-            </button>
+            <button title="Close search" onClick={() => dialog.current?.close()}><X /></button>
           </div>
-          {matches.length ? (
-            matches.map((a) => (
-              <button
-                className="quote"
-                key={a.symbol}
-                onClick={() => chooseResult(a.symbol)}
-              >
-                {a.symbol}
-                <small>{a.name}</small>
-                <Delta n={a.change} />
+          <small>↑ ↓ to move · Enter to open · Esc to close</small>
+          <div role="listbox" id="market-results" aria-label="Search results">
+            {choices.map((choice,i) => (
+              <button key={choice.kind === "symbol" ? choice.item.symbol : choice.item.href}
+                type="button" className="quote" id={"choice-" + i}
+                role="option" aria-selected={active === i} tabIndex={-1}
+                onClick={() => navigate(i)}>
+                {choice.kind === "symbol" ? <>
+                  <b>{choice.item.symbol}</b>
+                  <small>Demo · {choice.item.name}</small>
+                  <Delta n={choice.item.change} />
+                </> : <>
+                  <b>{choice.item.name}</b>
+                  <small>Page ↗</small>
+                </>}
               </button>
-            ))
-          ) : (
-            <Empty />
-          )}
+            ))}
+          </div>
+          {!choices.length && <Empty>No matching tools or instruments.</Empty>}
         </dialog>
         <main>
           {equityPage && (
