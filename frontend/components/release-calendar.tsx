@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import { CalendarDays } from "lucide-react";
+import { CalendarDays, Download } from "lucide-react";
 import { Empty, Panel } from "./common";
-import { releaseClock, releaseRows, zones, type ReleaseReport } from "@/lib/releases";
+import { scheduleFile, releaseClock, releaseRows, zones, type ReleaseReport } from "@/lib/releases";
 import "./release-calendar.css";
 
 export function ReleaseCalendar({ report }: { report: ReleaseReport }) {
@@ -10,6 +10,16 @@ export function ReleaseCalendar({ report }: { report: ReleaseReport }) {
   const [type,setType] = useState("All");
   const [query,search] = useState("");
   const rows = releaseRows(report,query,type,zone);
+  const file = scheduleFile(report,query,type);
+  function download() {
+    if (!file) return;
+    const blob = new Blob([file.text],{type:"text/calendar;charset=utf-8"});
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "tradevision-schedule-" + report.cutoff.slice(0,10) + ".ics";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href),1000);
+  }
   const cutoff = releaseClock(report.cutoff,zone);
   const counts = report.calendar.filter(e => e.scheduled).length;
   return <Panel title="Macroeconomic calendar" icon={<CalendarDays />} className="releaseDesk"
@@ -37,6 +47,12 @@ export function ReleaseCalendar({ report }: { report: ReleaseReport }) {
       <span role="status">{rows.length} matching</span>
       <button className="more end" onClick={() => { search(""); setType("All"); }}>Clear filters</button>
     </div>
+    {file && <div className="scheduleDownload">
+      <button className="chip" onClick={download}>
+        <Download /> Download schedule ({file.count} events)
+      </button>
+      <small>Calendar file (.ics) for matching announcements after the selected cutoff. Historical snapshots may include dates already past. The file does not sync later changes.</small>
+    </div>}
     {!rows.length && <Empty>{report.calendar.length ? "No matching announcements." : "No releases or announced dates loaded."}</Empty>}
     {rows.map((row,i) => <div className="releaseRow" key={[row.key,row.source,row.time,i].join("/")}>
       <time dateTime={row.time}>

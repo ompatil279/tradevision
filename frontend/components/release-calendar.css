@@ -36,3 +36,6 @@
 .storedCalendar .panel > p { margin-top: 12px; color: var(--sub); }
 .storedCalendar .panel p[role=alert] { color: var(--amber); }
 .storedCalendar label, .storedCalendar input { max-width: 100%; }
+.releaseDesk .scheduleDownload { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 0; }
+.releaseDesk .scheduleDownload small { flex: 1 1 220px; }
+.releaseDesk .scheduleDownload button { white-space: normal; }
