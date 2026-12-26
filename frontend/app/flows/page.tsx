@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, Download, Landmark } from "lucide-react";
-import { flowExample, flowSummary, parseFlows, type Flow } from "@/lib/flows";
+import { flowExample, flowSummary, monthlyFlows, streak, parseFlows, type Flow } from "@/lib/flows";
 import "../explore/explore.css";
 import "./flows.css";
 
@@ -79,7 +79,12 @@ export default function Flows() {
 function Review({ rows, demo }: { rows: Flow[]; demo: boolean }) {
   const [windowSize, choose] = useState(20);
   const [opposite, filter] = useState(false);
-  const visible = rows.slice(-windowSize);
+  const [month, setMonth] = useState("");
+  const [page, setPage] = useState(0);
+  const months = monthlyFlows(rows);
+  const visible = month ? rows.filter(row => row.day.startsWith(month)) : rows.slice(-windowSize);
+  const foreign = streak(visible,"fii");
+  const domestic = streak(visible,"dii");
   const summary = flowSummary(visible);
   const entries = visible.filter(row => !opposite ||
     (row.fii !== 0 && row.dii !== 0 && Math.sign(row.fii) !== Math.sign(row.dii))).reverse();
@@ -89,25 +94,37 @@ function Review({ rows, demo }: { rows: Flow[]; demo: boolean }) {
     <h2>Net activity</h2>
     <p>{visible[0].day} → {visible[visible.length-1].day} · {visible.length} supplied sessions</p>
     <div className="years">
-      {[5,20,60,0].map(n => <button key={n} aria-pressed={windowSize === n}
-        onClick={() => choose(n)}>{n ? "Last " + n : "All sessions"}</button>)}
+      {[5,20,60,0].map(n => <button key={n} aria-pressed={!month && windowSize === n}
+        onClick={() => { choose(n); setMonth(""); setPage(0); }}>{n ? "Last " + n : "All sessions"}</button>)}
     </div>
+    <div className="monthStrip" role="region" aria-label="Combined monthly totals for the full file">
+      {months.map(item => (
+        <button key={item.month} aria-pressed={month === item.month}
+          onClick={() => { setMonth(month === item.month ? "" : item.month); setPage(0); }}>
+          <span>{item.month}</span>
+          <strong>{amount(item.combined)}</strong>
+          <small>{item.sessions} sessions</small>
+        </button>
+      ))}
+    </div>
+    <small>Monthly combined net · full file. Select a month for daily detail. Partial months use only supplied dates.</small>
     <div className="readings" role="status">
       <div>Foreign net<b>{amount(summary.fii)}</b></div>
       <div>Domestic net<b>{amount(summary.dii)}</b></div>
       <div>Combined net<b>{amount(summary.combined)}</b></div>
       <div>Opposite sessions<b>{summary.opposed} / {visible.length}</b></div>
     </div>
+    <p className="streaks">Latest run in this selection · FII {foreign.direction} for {foreign.length} · DII {domestic.direction} for {domestic.length} (supplied sessions)</p>
     <div className="years">
-      <button aria-pressed={opposite} onClick={() => filter(!opposite)}>Only opposite sessions</button>
+      <button aria-pressed={opposite} onClick={() => { filter(!opposite); setPage(0); }}>Only opposite sessions</button>
       <small>Filters the table only. Totals cover the whole period.</small>
     </div>
     <div className="flowLegend"><span>← Net selling</span><b>0</b><span>Net buying →</span></div>
     {!entries.length ? <p>No opposite sessions in this period.</p> :
-      <div className="flowScroll" tabIndex={0} role="region" aria-label="Daily institutional activity">
+      <div key={[windowSize,month,page,String(opposite)].join("/")} className="flowScroll" tabIndex={0} role="region" aria-label="Daily institutional activity">
         <table>
           <thead><tr><th>Session</th><th>FII</th><th>FII and DII</th><th>DII</th><th>Combined</th></tr></thead>
-          <tbody>{entries.map(row => (
+          <tbody>{entries.slice(page * 50, page * 50 + 50).map(row => (
             <tr key={row.day}>
               <th scope="row">{row.day}</th>
               <td className="foreign">{amount(row.fii)}</td>
@@ -125,6 +142,11 @@ function Review({ rows, demo }: { rows: Flow[]; demo: boolean }) {
           ))}</tbody>
         </table>
       </div>}
-    <small>Newest first. The blue bar shows FII activity and the mint bar shows DII activity. Both use the same scale across visible rows.</small>
+    {entries.length > 50 && <div className="years">
+      <button disabled={page === 0} onClick={() => setPage(page-1)}>Newer</button>
+      <span role="status">{page * 50 + 1}–{Math.min(entries.length,page * 50 + 50)} of {entries.length}</span>
+      <button disabled={(page+1)*50 >= entries.length} onClick={() => setPage(page+1)}>Older</button>
+    </div>}
+    <small>Newest first. The blue bar shows FII activity and the mint bar shows DII activity. Both use the same scale across all matching rows.</small>
   </section>;
 }

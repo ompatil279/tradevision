@@ -47,3 +47,23 @@ export function flowSummary(rows: Flow[]) {
   }
   return { fii, dii, combined: fii + dii, opposed };
 }
+
+export function monthlyFlows(rows: Flow[]) {
+  const months = new Map<string, Flow[]>();
+  for (const row of rows) {
+    const key = row.day.slice(0,7);
+    const group = months.get(key) ?? [];
+    group.push(row);
+    months.set(key,group);
+  }
+  return Array.from(months, ([month, group]) => ({
+    month, sessions: group.length, ...flowSummary(group),
+  })).reverse();
+}
+
+export function streak(rows: Flow[], key: "fii" | "dii") {
+  const sign = Math.sign(rows.at(-1)?.[key] ?? 0);
+  let length = 0;
+  for (let i = rows.length - 1; i >= 0 && Math.sign(rows[i][key]) === sign; i--) length++;
+  return { length, direction: sign === 0 ? "flat" : sign > 0 ? "buying" : "selling" };
+}
