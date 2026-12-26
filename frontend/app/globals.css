@@ -897,3 +897,17 @@ dialog::backdrop {
     flex-wrap: wrap;
   }
 }
+.explore-link {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  color: #91f4dc;
+  background: linear-gradient(110deg, #10343e, #10223c);
+  border: 1px solid #275363;
+  font-weight: 600;
+}
+.explore-link span { color: #bed2e8; font-weight: 400; }
+.explore-link:hover { color: white; border-color: #68e4cd; }

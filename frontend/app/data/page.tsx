@@ -141,6 +141,7 @@ function Workspace() {
             <ArrowLeft /> Demo dashboard
           </Link>
           <h1>Stored market data</h1>
+          <Link className="more" href="/explore">Market explorer ↗</Link>
           <button
             className="chip end"
             onClick={() => {
@@ -234,6 +235,11 @@ function Workspace() {
                 items={["raw", "adjusted"]}
                 onChange={setBasis}
               />
+              {chosen.timeframe === "1d" && (
+                <Link className="more" href={{ pathname: "/explore", query: {
+                  symbol: chosen.symbol, asset: chosen.asset_id, source: chosen.source,
+                } }}>Explore latest raw history ↗</Link>
+              )}
               As of (IST)
               <input
                 type="date"

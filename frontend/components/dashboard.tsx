@@ -185,6 +185,11 @@ export function Dashboard({ desk }: { desk: Desk }) {
     .sort((a, b) => b.value - a.value);
   return (
     <div className="stack">
+      <Link href="/explore" className="explore-link">
+        <Activity /> Market explorer
+        <span>Daily history · Yearly coverage · Drawdowns</span>
+        <ArrowUpRight className="end" />
+      </Link>
       <div className="heroGrid">
         <PriceChart desk={desk} />
         <div className="stack">
