@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calendarDay, annualCoverage, candleContext, monthlyReturns, describe } from "../frontend/lib/explore.ts";
+import { calendarDay, annualCoverage, periodRows, candleContext, monthlyReturns, describe } from "../frontend/lib/explore.ts";
 
 const bars = [100, 120, 90, 110].map((close, i) => ({
   open: close, close, high: close + 1, low: close - 1, day: "2025-01-0" + (i + 1),
@@ -40,4 +40,11 @@ test("engulfing requires opposite body direction and complete coverage", () => {
   assert.ok(candleContext([down,up],1).flags.includes("Bullish engulfing"));
   assert.ok(candleContext([up,down],1).flags.includes("Bearish engulfing"));
   assert.deepEqual(candleContext([up,up],1).flags, []);
+});
+
+test("session windows include boundaries and handle open ranges", () => {
+  assert.deepEqual(periodRows(bars, "", bars[1].day,bars[2].day),bars.slice(1,3));
+  assert.deepEqual(periodRows(bars, "", "", bars[0].day),[bars[0]]);
+  assert.deepEqual(periodRows(bars, "", bars[3].day, bars[0].day),[]);
+  assert.deepEqual(periodRows(bars, "2026", "", ""),[]);
 });

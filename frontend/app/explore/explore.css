@@ -36,10 +36,10 @@
 .explorer .readings b { display: block; font-size: 20px; color: white; }
 .explorer .up { color: var(--ice); }
 .explorer .down { color: #ff8b98; }
-.explorer .plot { position: relative; margin-right: 92px; }
-.explorer .plot svg { width: 100%; height: clamp(150px,24vw,290px); display: block; cursor: crosshair; touch-action: pan-y; }
-.explorer .plot i { position: absolute; width: 10px; height: 10px; background: currentColor; border-radius: 100%; transform: translate(-50%,-50%); box-shadow: 0 0 0 5px #ffffff22; pointer-events: none; }
-.explorer .plot .axis { position: absolute; left: calc(100% + 12px); top: 5%; bottom: 5%; display: flex; flex-direction: column; justify-content: space-between; color: #b5c6dc; font-size: 12px; }
+.explorer .session-plot { position: relative; margin-right: 92px; }
+.explorer .session-plot svg { width: 100%; height: clamp(150px,24vw,290px); display: block; cursor: crosshair; touch-action: pan-y; }
+.explorer .session-plot i { position: absolute; width: 10px; height: 10px; background: currentColor; border-radius: 100%; transform: translate(-50%,-50%); box-shadow: 0 0 0 5px #ffffff22; pointer-events: none; }
+.explorer .session-plot .axis { position: absolute; left: calc(100% + 12px); top: 5%; bottom: 5%; display: flex; flex-direction: column; justify-content: space-between; color: #b5c6dc; font-size: 12px; }
 .explorer .trace input[type="range"] { width: calc(100% - 92px); margin: 0; padding: 0; accent-color: var(--ice); cursor: ew-resize; }
 .explorer .inspection { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; color: #b5c6dc; }
 .explorer .inspection b { color: white; }
@@ -48,7 +48,7 @@
 .explorer nav a { width: auto; padding: 0; }
 .explorer header { height: auto; white-space: normal; padding: 0; border: none; background: transparent; }
 .explorer .surface { overflow-wrap: anywhere; }
-.explorer .plot .axis { width: 80px; }
+.explorer .session-plot .axis { width: 80px; }
 .explorer .file-box { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 16px; border-radius: 14px; border: 1px dashed #45657a; background: #0c1727; }
 .explorer .file-box p { flex: 2 1 220px; }
 .explorer .file-box input::file-selector-button { color: var(--ice); padding-right: 12px; cursor: pointer; }
@@ -66,3 +66,10 @@
 .explorer .candle-strip button:is(:hover,[aria-pressed=true]) { border-color: #68e4cd; background: #152c3e; }
 .explorer .candle-strip svg { height: 112px; width: 100%; }
 .explorer summary { color: #9ac3ef; }
+.explorer .date-filter { justify-content: start; margin-bottom: 20px; }
+.explorer .date-filter label { flex: 0 1 180px; }
+.explorer .date-filter input { width: 100%; }
+@media(max-width:550px) {
+  .explorer .date-filter label { flex: 1 1 145px; }
+  .explorer .trace .years strong { flex-basis: 100%; }
+}

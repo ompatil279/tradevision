@@ -19,7 +19,7 @@ export function Trace({ rows }: { rows: Candle[] }) {
       {["Close", "Drawdown"].map(v => <button key={v} aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
       <strong className="end">{bar.day} · {tick(values[index])}</strong>
     </div>
-    <div className="plot" style={{color: loss ? "#ff8b98" : "#68e4cd"}}>
+    <div className="session-plot" style={{color: loss ? "#ff8b98" : "#68e4cd"}}>
       <svg viewBox="0 0 1000 256" preserveAspectRatio="none" role="img"
         aria-label={view + " from " + rows[0].day + " through " + rows[last].day}
         onPointerMove={e => {

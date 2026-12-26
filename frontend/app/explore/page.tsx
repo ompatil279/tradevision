@@ -8,7 +8,7 @@ import { useSearchParams } from "next/navigation";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Layers, RefreshCw } from "lucide-react";
 import { api, type Collection } from "@/lib/api";
-import { annualCoverage, calendarDay, describe, type Candle } from "@/lib/explore";
+import { annualCoverage, periodRows, calendarDay, describe, type Candle } from "@/lib/explore";
 import { readPrices } from "@/lib/explore-csv";
 import "./explore.css";
 
@@ -125,9 +125,17 @@ function Explorer() {
 function Review({ rows, title, currency, through, source, notice }: {
   rows: Candle[]; title: string; currency: string; through: string; source: string; notice: string;
 }) {
-  const [year, choose] = useState("");
+  const [year, setYear] = useState("");
+  const [start, setStart] = useState("");
+  const [end, setEnd] = useState("");
+  function choose(value: string) {
+    setYear(value);
+    setStart("");
+    setEnd("");
+  }
+  const invalid = Boolean(start && end && start > end);
   const years = annualCoverage(rows, through);
-  const visible = rows.filter(b => b.day.startsWith(year));
+  const visible = periodRows(rows, year, start, end);
   const stats = describe(visible);
   if (!rows.length) return <p>No published prices for this series.</p>;
   return <>
@@ -137,19 +145,35 @@ function Review({ rows, title, currency, through, source, notice }: {
       <p>{rows.length.toLocaleString("en-IN")} daily bars · {rows[0].day} to {rows[rows.length - 1].day}</p>
       {notice && <p className="amber">{notice}</p>}
       <div className="years" aria-label="Calendar year">
-        <button aria-pressed={!year} onClick={() => choose("")}>All years</button>
+        <button aria-pressed={!year && !start && !end} onClick={() => choose("")}>All years</button>
         {years.map(y => <button key={y.year} aria-pressed={year === y.year} onClick={() => choose(y.year)}>
           {y.year} <small>{y.count || "Missing"}</small>
         </button>)}
       </div>
-      {!stats ? <p role="status">No bars for {year} in this source. Import the missing dates or select another series.</p>
+      <div className="finder date-filter">
+        <label>From
+          <input type="date" value={start} max={through} onChange={event => {
+            setYear("");
+            setStart(event.target.value);
+          }} />
+        </label>
+        <label>Through
+          <input type="date" value={end} max={through} onChange={event => {
+            setYear("");
+            setEnd(event.target.value);
+          }} />
+        </label>
+        <button onClick={() => choose("")}>Reset period</button>
+      </div>
+      {invalid ? <p role="alert">The end date must be on or after the start date.</p>
+        : !stats ? <p role="status">No bars for {year || "this date range"} in this source. Import the missing dates or select another series.</p>
         : <>
           <div className="headline">
             <strong>{price(stats.last.close)} <small>{currency}</small></strong>
             <span className={(stats.change ?? 0) < 0 ? "down" : "up"}>{percent(stats.change)} <small>first to last close</small></span>
           </div>
           <p>{stats.first.day} → {stats.last.day} · {visible.length} observations</p>
-          <Trace key={year} rows={visible} />
+          <Trace key={[year,start,end].join("/")} rows={visible} />
           <div className="readings">
             <div>Period high<b>{price(stats.high)}</b></div>
             <div>Period low<b>{price(stats.low)}</b></div>

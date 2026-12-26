@@ -72,3 +72,8 @@ export function candleContext(rows: Candle[], index: number) {
   if (resistance != null && bar.close > resistance) flags.push("20-bar breakout");
   return { support, resistance, flags };
 }
+
+export function periodRows(rows: Candle[], year: string, start: string, end: string) {
+  return rows.filter(row => row.day.startsWith(year)
+    && (!start || row.day >= start) && (!end || row.day <= end));
+}
