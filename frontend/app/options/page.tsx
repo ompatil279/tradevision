@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, ChartColumn, Download } from "lucide-react";
-import { example, optionTotals, parseChain, type Chain } from "@/lib/options";
+import { compareChain, example, optionTotals, parseChain, type Chain } from "@/lib/options";
 import "../explore/explore.css";
 import "./options.css";
 
@@ -116,6 +116,72 @@ function ChainView({ chain, demo }: { chain: Chain; demo: boolean }) {
         </table>
       </div>
       <small>Both sides share a scale. The longest bar represents {format.format(Math.max(totals.calls,totals.puts) ? max : 0)} contracts.</small>
+      {!demo && <Changes current={chain} expiry={expiry} volume={volume} />}
     </section>
+  );
+}
+
+const signed = new Intl.NumberFormat("en-IN", { signDisplay: "exceptZero" });
+function Changes({ current, expiry, volume }: { current: Chain; expiry: string; volume: boolean }) {
+  const [prior, store] = useState<Chain>();
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function choose(file: File) {
+    setBusy(true);
+    store(undefined);
+    setMessage("");
+    try {
+      if (file.size > 2000000) throw Error("Choose a file of 2 MB or less.");
+      const parsed = parseChain(await file.text());
+      compareChain(current, parsed, expiry, volume);
+      store(parsed);
+    } catch (error) {
+      setMessage((error as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  const result = prior && compareChain(current,prior,expiry,volume);
+  return (
+    <div className="chainChanges">
+      <h2>Compare an earlier snapshot</h2>
+      <div className="file-box">
+        <label>Earlier CSV for {current.symbol}
+          <input type="file" disabled={busy} accept=".csv,text/csv" onChange={e => {
+            const file = e.target.files?.[0];
+            if (file) void choose(file);
+            e.target.value = "";
+          }} />
+        </label>
+        <p>Use the same contract units and data source for both dates. Compare volume over equal reporting periods.</p>
+        {prior && <button onClick={() => store(undefined)}>Remove comparison</button>}
+      </div>
+      {busy && <p role="status">Checking earlier file…</p>}
+      {message && <p role="alert">{message}</p>}
+      {prior && !result && <p role="status">No comparison for {expiry}. Choose an expiry shared by both files.</p>}
+      {prior && result && <>
+        <p>{prior.day} → {current.day} · {volume ? "Volume" : "Open interest"} · {expiry} expiry</p>
+        <div className="readings" role="status">
+          <div>Matched strikes<b>{result.matched} / {result.rows.length}</b></div>
+          <div>Call change<b>{result.matched ? signed.format(result.calls) : "—"}</b></div>
+          <div>Put change<b>{result.matched ? signed.format(result.puts) : "—"}</b></div>
+        </div>
+        <div className="chainScroll" tabIndex={0} role="region" aria-label="Changes by strike">
+          <table>
+            <thead><tr><th>Call change</th><th>Strike</th><th>Put change</th></tr></thead>
+            <tbody>{result.rows.map(row => (
+              <tr key={row.strike}>
+                <td>{row.calls == null ? "—" : signed.format(row.calls)}</td>
+                <th scope="row">{format.format(row.strike)}
+                  {row.calls == null && <small>{row.status}</small>}
+                </th>
+                <td>{row.puts == null ? "—" : signed.format(row.puts)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+        <small>Changes use current minus earlier counts for matching strikes only. A missing row does not imply zero contracts.</small>
+      </>}
+    </div>
   );
 }

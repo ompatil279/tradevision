@@ -68,3 +68,29 @@ export function optionTotals(rows: Strike[], volume: boolean) {
   const puts = rows.reduce((sum,row) => sum + (volume ? row.putVolume : row.puts),0);
   return { calls, puts, ratio: calls ? puts / calls : null };
 }
+
+export function compareChain(current: Chain, prior: Chain, expiry: string, volume: boolean) {
+  if (prior.symbol !== current.symbol || prior.day >= current.day)
+    throw Error("Choose an earlier date for the same symbol.");
+  const old = prior.expiries.get(expiry);
+  const latest = current.expiries.get(expiry);
+  if (!old || !latest) return null;
+  const before = new Map(old.map(row => [row.strike, row]));
+  const after = new Map(latest.map(row => [row.strike, row]));
+  const strikes = [...new Set([...before.keys(),...after.keys()])].sort((a,b) => a - b);
+  const rows = strikes.map(strike => {
+    const a = before.get(strike), b = after.get(strike);
+    if (!a || !b) return { strike, status: !a ? "Current only" : "Earlier only", calls: null, puts: null };
+    return {
+      strike, status: "Matched",
+      calls: volume ? b.callVolume - a.callVolume : b.calls - a.calls,
+      puts: volume ? b.putVolume - a.putVolume : b.puts - a.puts,
+    };
+  });
+  const paired = rows.filter(row => row.calls !== null);
+  return {
+    rows, matched: paired.length,
+    calls: paired.reduce((sum,row) => sum + (row.calls ?? 0),0),
+    puts: paired.reduce((sum,row) => sum + (row.puts ?? 0),0),
+  };
+}

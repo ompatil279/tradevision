@@ -12,3 +12,6 @@
 .optionsLab .chainScroll td i { position: absolute; inset: 3px 0 3px auto; background: linear-gradient(90deg,#237c7699,#237c7644); border-radius: 5px 0 0 5px; }
 .optionsLab .chainScroll td:last-child i { left: 0; right: auto; background: linear-gradient(90deg,#925bdb33,#925bdb99); border-radius: 0 5px 5px 0; }
 .optionsLab .chainScroll tbody tr:hover td { background: #182d45; }
+.optionsLab .chainChanges { border-top: 1px solid var(--edge); margin-top: 22px; padding-top: 18px; }
+.optionsLab .chainChanges .file-box { margin: 14px 0; }
+.optionsLab .chainChanges th small { display: block; color: #ffce84; }
