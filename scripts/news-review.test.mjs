@@ -1,4 +1,4 @@
-import { coverageSummary, recentReports } from "../frontend/lib/news-review.ts";
+import { coverageSummary, recentReports, compareReports } from "../frontend/lib/news-review.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -19,4 +19,14 @@ test("news windows end at the stored cutoff and exclude future or expired report
 test("coverage counts repeated reports once per event and conflict cluster", () => {
   assert.deepEqual(coverageSummary(reports).map(pair => pair[1]), [3,2,2,1]);
   assert.deepEqual(coverageSummary([]).map(pair => pair[1]), [0,0,0,0]);
+});
+
+test("pair review checks flags in both directions and preserves zero asset scores", () => {
+  const first = {...row, id: 5, assets: { X: 0, Y: 1 }};
+  const second = {...row, id: 9, conflicts: [], assets: { X: -0.7, Z: 1 }};
+  assert.deepEqual(compareReports(second,first), {
+    sameEvent: true, samePublisher: true, flagged: true,
+    shared: [{ name:"X", first:-0.7, second:0 }],
+  });
+  assert.equal(compareReports(first,{...second, id:10}).flagged,false);
 });

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Panel, Empty, Select, tone } from "./common";
 import { api } from "@/lib/api";
-import { coverageSummary, recentReports } from "@/lib/news-review";
+import { coverageSummary, recentReports, compareReports } from "@/lib/news-review";
 import "./news.css";
 
 type Story = {
@@ -164,10 +164,14 @@ function Article({
   s,
   data,
   openCluster,
+  onCompare,
+  pinned,
 }: {
   s: Story;
   data: Data;
   openCluster: (id: number) => void;
+  onCompare: (ids: number[]) => void;
+  pinned: number[];
 }) {
   const related = data.stories.filter((x) => s.conflicts.includes(x.id));
   return (
@@ -197,6 +201,12 @@ function Article({
       )}
       <div className="row wrap newsMeta">
         <span>{s.category}</span>
+        <button className="chip" aria-pressed={pinned.includes(s.id)}
+          disabled={pinned.length >= 2 && !pinned.includes(s.id)}
+          onClick={() => onCompare(pinned.includes(s.id)
+            ? pinned.filter(id => id !== s.id) : [...pinned, s.id])}>
+          {pinned.includes(s.id) ? "Remove from comparison" : "Compare"}
+        </button>
         <small>{s.impact} potential impact</small>
         {s.reports > 1 && (
           <button className="more" onClick={() => openCluster(s.cluster)}>
@@ -233,7 +243,8 @@ function Article({
         ))}
         {related.map((r) => (
           <p key={r.id}>
-            Check against <Source s={r} /> · {r.title}
+            Check against <Source s={r} /> · {r.title}{" "}
+            <button className="more" onClick={() => onCompare([s.id, r.id])}>Compare this pair</button>
           </p>
         ))}
       </details>
@@ -278,6 +289,7 @@ export function NewsPreview() {
   );
 }
 export default function News() {
+  const [pinned, pin] = useState<number[]>([]);
   const [query, search] = useState(""),
     [hours, setHours] = useState(192),
     [sentiment, setSentiment] = useState(""),
@@ -350,6 +362,14 @@ export default function News() {
     </Panel>
   );
   const latest = data.stories[0];
+  const chosen = pinned.flatMap(id => data.stories.find(s => s.id === id) ?? []);
+  const active = chosen.map(story => story.id);
+  function showComparison(ids: number[]) {
+    pin(ids);
+    if (ids.length === 2) {
+      requestAnimationFrame(() => document.getElementById("story-comparison")?.focus());
+    }
+  }
   return (
     <div className="stack newsRoom">
       <div className="row wrap">
@@ -386,6 +406,31 @@ export default function News() {
         </Panel>
       ) : (
         <>
+          {pinned.length > 0 && (
+            <section className="panel newsCompare" id="story-comparison" tabIndex={-1} aria-label="Report comparison">
+              <div className="row wrap">
+                <h2>Compare reports · {chosen.length}/2</h2>
+                <button className="more end" onClick={() => pin([])}>Clear comparison</button>
+              </div>
+              {pinned.length > chosen.length && <p role="status">A selected report left the current feed.</p>}
+              {chosen.length < 2 && <p>Choose another report in the feed. Selections survive filter changes until you leave this page.</p>}
+              <div className="newsPair">
+                {chosen.map(story => (
+                  <div key={story.id}>
+                    <div className="row wrap">
+                      <Source s={story} />
+                      <button className="more end" onClick={() => pin(active.filter(id => id !== story.id))}>Remove</button>
+                    </div>
+                    <h3>{story.title}</h3>
+                    <small>{story.published_at ? "Published" : "Indexed"} {date(story.observed_at)} · First seen {date(story.available_at)}</small>
+                    <p>{story.sentiment} <Score n={story.score} /> · {story.impact} potential impact</p>
+                    <small>{story.method} · Evidence weight {story.source_reliability.toFixed(2)}</small>
+                  </div>
+                ))}
+              </div>
+              {chosen.length === 2 && <PairEvidence first={chosen[0]} second={chosen[1]} />}
+            </section>
+          )}
           <div className="newsLayout">
             <div className="stack">
               <Panel
@@ -464,6 +509,8 @@ export default function News() {
                     s={s}
                     data={data}
                     key={s.id}
+                    onCompare={showComparison}
+                    pinned={active}
                     openCluster={(id) => {
                       reset();
                       open(id);
@@ -531,5 +578,33 @@ export default function News() {
         </>
       )}
     </div>
+  );
+}
+
+function PairEvidence({ first, second }: { first: Story; second: Story }) {
+  const pair = compareReports(first, second);
+  return (
+    <>
+      <div className="row wrap">
+        <b>{pair.sameEvent ? "Same event cluster" : "Separate event clusters"}</b>
+        <span>{pair.samePublisher ? "Same publisher" : "Different publishers"}</span>
+        {pair.flagged && <b className="amber">Possible conflict · Check both originals</b>}
+      </div>
+      {pair.shared.length > 0 ? (
+        <div className="scroll">
+          <table>
+            <thead><tr><th>Shared asset</th><th>First score</th><th>Second score</th></tr></thead>
+            <tbody>{pair.shared.map(item => (
+              <tr key={item.name}>
+                <td>{item.name}</td>
+                <td><Score n={item.first} /></td>
+                <td><Score n={item.second} /></td>
+              </tr>
+            ))}</tbody>
+          </table>
+        </div>
+      ) : <small>No common asset tags.</small>}
+      <small>Scores reflect text sentiment. Different publishers may rely on the same underlying source.</small>
+    </>
   );
 }

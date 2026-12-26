@@ -33,3 +33,15 @@ export function coverageSummary(rows: Report[]) {
     ["Flagged events", flagged.size],
   ] as const;
 }
+
+type LinkedReport = Report & { id: number; assets: Record<string,number> };
+
+export function compareReports(a: LinkedReport, b: LinkedReport) {
+  const keys = Object.keys(a.assets).filter(key => Object.hasOwn(b.assets, key)).sort();
+  return {
+    sameEvent: a.cluster === b.cluster,
+    samePublisher: a.source === b.source,
+    flagged: a.conflicts.includes(b.id) || b.conflicts.includes(a.id),
+    shared: keys.map(name => ({name, first: a.assets[name], second: b.assets[name]})),
+  };
+}
