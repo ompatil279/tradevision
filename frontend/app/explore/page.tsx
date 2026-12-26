@@ -1,5 +1,6 @@
 "use client";
 
+import { Trace } from "./trace";
 import Link from "next/link";
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
@@ -110,6 +111,7 @@ function Review({ rows, title, currency, through, source, notice }: {
             <span className={(stats.change ?? 0) < 0 ? "down" : "up"}>{percent(stats.change)} <small>first to last close</small></span>
           </div>
           <p>{stats.first.day} → {stats.last.day} · {visible.length} observations</p>
+          <Trace key={year} rows={visible} />
           <div className="readings">
             <div>Period high<b>{price(stats.high)}</b></div>
             <div>Period low<b>{price(stats.low)}</b></div>

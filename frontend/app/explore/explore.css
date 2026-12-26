@@ -36,3 +36,16 @@
 .explorer .readings b { display: block; font-size: 20px; color: white; }
 .explorer .up { color: var(--ice); }
 .explorer .down { color: #ff8b98; }
+.explorer .plot { position: relative; margin-right: 92px; }
+.explorer .plot svg { width: 100%; height: clamp(150px,24vw,290px); display: block; cursor: crosshair; touch-action: pan-y; }
+.explorer .plot i { position: absolute; width: 10px; height: 10px; background: currentColor; border-radius: 100%; transform: translate(-50%,-50%); box-shadow: 0 0 0 5px #ffffff22; pointer-events: none; }
+.explorer .plot .axis { position: absolute; left: calc(100% + 12px); top: 5%; bottom: 5%; display: flex; flex-direction: column; justify-content: space-between; color: #b5c6dc; font-size: 12px; }
+.explorer .trace input[type="range"] { width: calc(100% - 92px); margin: 0; padding: 0; accent-color: var(--ice); cursor: ew-resize; }
+.explorer .inspection { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; color: #b5c6dc; }
+.explorer .inspection b { color: white; }
+.explorer .inspection button { margin-left: auto; }
+.explorer main, .explorer nav { padding: 0; }
+.explorer nav a { width: auto; padding: 0; }
+.explorer header { height: auto; white-space: normal; padding: 0; border: none; background: transparent; }
+.explorer .surface { overflow-wrap: anywhere; }
+.explorer .plot .axis { width: 80px; }
