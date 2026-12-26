@@ -73,3 +73,8 @@
   .explorer .date-filter label { flex: 1 1 145px; }
   .explorer .trace .years strong { flex-basis: 100%; }
 }
+.explorer .refresh-line { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.explorer .refresh-line label { flex: 0 1 200px; }
+.explorer .refresh-line > div { flex: 1 1 260px; }
+.explorer .refresh-line select { min-height: 38px; padding-block: 6px; }
+.explorer button:disabled { opacity: .68; }

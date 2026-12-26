@@ -44,7 +44,13 @@ function Explorer() {
   const [term, setTerm] = useState(link.get("symbol") ?? "NIFTY 50");
   const [offset, setOffset] = useState(0);
   const [pick, setPick] = useState(link.get("asset") + "/" + link.get("source"));
+  const [interval, setIntervalMinutes] = useState(0);
+  const stored = !local && !busy && !failure;
+  const poll = stored && interval ? interval * 60_000 : false;
   const sources = useQuery({
+    enabled: stored,
+    refetchInterval: poll,
+    refetchIntervalInBackground: false,
     queryKey: ["daily", term, offset],
     queryFn: () => api<Collection<Source>>("market/coverage?limit=100&offset=" + offset + "&q=" + encodeURIComponent(term)),
   });
@@ -61,9 +67,14 @@ function Explorer() {
       const fmt = new Intl.DateTimeFormat("sv-SE", { timeZone: data.timezone });
       return { ...data, rows: data.bars.map(b => ({ ...b, day: fmt.format(new Date(b.observed_at)) })) };
     },
-    enabled: !!selected,
+    enabled: stored && !!selected,
+    refetchInterval: poll,
+    refetchIntervalInBackground: false,
   });
   const data = history.data;
+  const refreshing = sources.isFetching || history.isFetching;
+  const failedRefresh = sources.isRefetchError || history.isRefetchError;
+  const checked = data ? history.dataUpdatedAt : sources.dataUpdatedAt;
   return <div className="app explorer">
     <main>
       <nav><Link href="/"><ArrowLeft /> Dashboard</Link><Link href="/data">Data sources ↗</Link></nav>
@@ -72,8 +83,8 @@ function Explorer() {
           <h1>Market explorer</h1>
           <p>Explore daily prices, year by year. Each view uses one source.</p>
         </div>
-        {!local && !busy && !failure && <button onClick={() => { sources.refetch(); if (selected) history.refetch(); }}>
-          <RefreshCw /> Refresh
+        {stored && <button disabled={refreshing} onClick={() => { sources.refetch(); if (selected) history.refetch(); }}>
+          <RefreshCw /> {refreshing ? "Checking…" : "Refresh"}
         </button>}
       </header>
       <div className="file-box">
@@ -95,7 +106,7 @@ function Explorer() {
         : <>
       <div className="finder">
         <label>Find an instrument
-          <input type="search" value={term} placeholder="Symbol or name"
+          <input type="search" value={term} placeholder="Symbol"
             onChange={e => { setTerm(e.target.value); setOffset(0); setPick(""); }} />
         </label>
         <label>Daily series
@@ -107,10 +118,27 @@ function Explorer() {
         {offset > 0 && <button onClick={() => setOffset(offset - 100)}>Previous</button>}
         {sources.data?.next_offset != null && <button onClick={() => setOffset(offset + 100)}>Next</button>}
       </div>
-      {sources.isError ? <p role="alert">Cannot reach the market API. Check your local service.</p>
+      <div className="refresh-line">
+        <label>Check stored prices
+          <select value={interval} onChange={e => setIntervalMinutes(Number(e.target.value))}>
+            <option value="0">Manually</option>
+            <option value="1">Every minute</option>
+            <option value="5">Every 5 minutes</option>
+            <option value="15">Every 15 minutes</option>
+          </select>
+        </label>
+        <div>
+          {checked > 0 && <p>Last successful check · {new Date(checked).toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "medium",
+          })} IST</p>}
+          <small>Checks your database for imported daily bars. This does not update the feed.</small>
+        </div>
+      </div>
+      {failedRefresh && <p role="alert" className="amber">Refresh failed. Displayed results may be out of date.</p>}
+      {sources.isError && !sources.data ? <p role="alert">Cannot reach the market API. Check your local service.</p>
         : sources.isPending ? <p>Checking sources…</p>
         : !selected ? <p>No daily series here. Try a different search or import price history.</p>
-        : history.isError ? <p role="alert">{history.error.message}</p>
+        : history.isError && !data ? <p role="alert">{history.error.message}</p>
         : !data ? <p>Loading daily bars…</p>
         : <Review key={keyOf(selected)} rows={data.rows} title={selected.symbol}
             currency={data.currency} through={calendarDay(new Date().toISOString(), data.timezone)}
@@ -186,6 +214,6 @@ function Review({ rows, title, currency, through, source, notice }: {
 }
 
 export default function Page() {
-  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false } } }));
+  const [client] = useState(() => new QueryClient({ defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false, refetchOnReconnect: false } } }));
   return <QueryClientProvider client={client}><Suspense fallback={<p>Loading explorer…</p>}><Explorer /></Suspense></QueryClientProvider>;
 }

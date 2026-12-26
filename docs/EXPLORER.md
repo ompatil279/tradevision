@@ -4,7 +4,7 @@ Open [Market explorer](http://127.0.0.1:3000/explore) from the dashboard or Stor
 
 ## Check which years are available
 
-1. Search for a symbol and confirm the selected exchange, instrument, source and mode. The explorer requests the latest 6,000 raw daily bars from one source. Stored sessions use the exchange timezone. Refresh checks the database again.
+1. Search for a symbol and confirm the selected exchange, instrument, source and mode. The explorer requests the latest 6,000 raw daily bars from one source. Stored sessions use the exchange timezone. Refresh checks the database again. Optionally check every 1, 5 or 15 minutes while this tab is visible. Scheduled checks pause in local CSV mode. These checks do not trigger ingestion or supply a live feed.
 2. Each year button shows the number of available dates. A missing year means the current selection contains no observations for that year. A count does not guarantee every trading session is present.
 3. Choose a year or enter an inclusive date range. The headline compares the first and last available closes within that window. Drawdown uses the highest close reached since the start of the window. Reset period restores all loaded dates.
 4. Use the slider or arrow keys to select a session. The strip shows up to 20 candles ending on that session. Support and resistance require 20 earlier bars in the selected period. These descriptive pattern rules are separate from the technical page's indicator library.
