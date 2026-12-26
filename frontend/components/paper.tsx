@@ -1,4 +1,5 @@
 "use client";
+import { exposure } from "@/lib/exposure";
 import { useState, useEffect, useRef, type FormEvent } from "react";
 import {
   Wallet,
@@ -611,6 +612,7 @@ export default function Paper({ page }: { page: string }) {
             </Panel>
             <Performance b={b} />
           </div>
+          {positions.length > 0 && <ExposureMap book={b} />}
           <Panel title="Open positions">
             {positions.length ? (
               <div className="scroll">
@@ -1154,5 +1156,45 @@ function JournalReview({ notes, orders }: { notes: JournalNote[]; orders: Order[
         </article>
       ))}
     </section>
+  );
+}
+
+function ExposureMap({ book }: { book: Book }) {
+  const [group, setGroup] = useState<"Sector" | "Holding">("Sector");
+  const [selected, select] = useState("");
+  const groups = exposure(Object.values(book.positions), book.equity, group, book.controls.sector_pct);
+  const focus = groups.find(g => g.name === selected) ?? groups[0];
+  if (!focus) return null;
+  return (
+    <Panel title="Portfolio concentration" icon={<ShieldCheck />}>
+      <div className="row wrap">
+        {(["Sector", "Holding"] as const).map(label => (
+          <button key={label} aria-pressed={group === label} onClick={() => {
+            setGroup(label);
+            select("");
+          }}>{label}</button>
+        ))}
+        {group === "Sector" && <span>Sector cap {book.controls.sector_pct}% · {groups.filter(g => g.over).length} above cap</span>}
+      </div>
+      <div className="exposure-map">
+        {groups.map(g => (
+          <button key={g.name} aria-pressed={focus === g} data-over={g.over}
+            onClick={() => select(g.name)}
+            style={{ backgroundColor: "rgba(" + (g.over ? "236,123,64," : "51,144,229,")
+              + (0.09 + Math.min(0.33,(g.weight ?? 0) / 100)) + ")" }}>
+            <span>{g.name}</span>
+            <strong>{g.weight == null ? "—" : g.weight.toFixed(2) + "%"}</strong>
+            {g.over && <span>Above cap</span>}
+          </button>
+        ))}
+      </div>
+      <div role="status">
+        <b>{focus.name} · {rs(focus.value)}</b>
+        {group === "Sector" && <p>{focus.names.join(" · ")}</p>}
+        <p>Drop from current marks to lower stops · {rs(focus.downside)}</p>
+      </div>
+      <small>Weights use total paper equity including cash. More saturated tiles indicate larger weights.
+        Stops at or above the mark add zero to the drop. Gaps, fees and liquidity can increase losses.</small>
+    </Panel>
   );
 }

@@ -124,3 +124,21 @@
 .paper15 .journal-dates input {
   min-width: 0;
 }
+.paper15 .exposure-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(145px,100%),1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.paper15 .exposure-map button {
+  display: grid;
+  justify-content: start;
+  align-content: start;
+  padding: 16px;
+  color: var(--text);
+  text-align: left;
+  border: 2px solid transparent;
+}
+.paper15 .exposure-map button[aria-pressed=true] { border-color: var(--blue); }
+.paper15 .exposure-map strong { font-size: 22px; }
+.paper15 .exposure-map [data-over=true] span:last-child { font-weight: 600; }
