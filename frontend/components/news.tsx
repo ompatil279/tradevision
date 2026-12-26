@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { Panel, Empty, Select, tone } from "./common";
 import { api } from "@/lib/api";
+import { coverageSummary, recentReports } from "@/lib/news-review";
 import "./news.css";
 
 type Story = {
@@ -278,6 +279,8 @@ export function NewsPreview() {
 }
 export default function News() {
   const [query, search] = useState(""),
+    [hours, setHours] = useState(192),
+    [sentiment, setSentiment] = useState(""),
     [category, setCategory] = useState("All categories"),
     [source, setSource] = useState("All sources"),
     [mode, change] = useState("Latest"),
@@ -287,6 +290,8 @@ export default function News() {
   const data = result.data;
   const reset = () => {
     search("");
+    setHours(192);
+    setSentiment("");
     setCategory("All categories");
     setSource("All sources");
     change("Latest");
@@ -304,7 +309,7 @@ export default function News() {
         <button onClick={() => result.refetch()}>Retry</button>
       </div>
     );
-  const rows = data.stories.filter(
+  const rows = recentReports(data.stories, data.as_of, hours, sentiment).filter(
     (s) =>
       (cluster === null || s.cluster === cluster) &&
       (category === "All categories" || category === s.category) &&
@@ -319,6 +324,7 @@ export default function News() {
         s.source,
         s.category,
         s.sentiment,
+        ...Object.keys(s.assets),
         ...s.sectors,
         ...s.companies,
         ...s.countries,
@@ -430,6 +436,28 @@ export default function News() {
                     {cluster ? "Exit event" : "Reset"}
                   </button>
                 </div>
+                <div className="newsWindow">
+                  <label>Report window
+                    <select value={hours} onChange={e => setHours(Number(e.target.value))}>
+                      <option value="6">Past 6 hours</option>
+                      <option value="24">Past day</option>
+                      <option value="72">Past 3 days</option>
+                      <option value="192">All 8 days</option>
+                    </select>
+                  </label>
+                  <label>Sentiment
+                    <select value={sentiment} onChange={e => setSentiment(e.target.value)}>
+                      <option value="">All sentiment</option>
+                      {["Positive", "Neutral", "Negative", "Uncertain"].map(v => <option key={v}>{v}</option>)}
+                    </select>
+                  </label>
+                </div>
+                <div className="newsCoverage" role="status">
+                  {coverageSummary(rows).map(([name, count]) => (
+                    <div key={name}><b>{count}</b><small>{name}</small></div>
+                  ))}
+                </div>
+                <small>Matching reports as of {date(data.as_of)}. Flagged events have a possible conflict with another report. Overview charts cover all reports.</small>
                 {!rows.length && <Empty>No matching reports.</Empty>}
                 {rows.slice(0, limit).map((s) => (
                   <Article
