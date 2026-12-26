@@ -264,7 +264,7 @@ export function Dashboard({ desk }: { desk: Desk }) {
           <GeoPreview />
         </Panel>
         <Panel
-          title="Economic calendar"
+          title="Economic calendar · Demo"
           icon={<CalendarDays />}
           link="calendar"
         >

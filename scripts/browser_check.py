@@ -150,6 +150,7 @@ def verify():
                     "/fundamental": ".equityDesk .panel",
                     "/global": ".globalWorkspace .atlas",
                     "/news": ".newsRoom .panel:first-of-type",
+                    "/calendar": ".storedCalendar .panel",
                     "/metals": ".metalsDesk .panel",
                     "/geopolitics": ".geoDesk .panel",
                 }.get(route, ".ticker")
@@ -268,6 +269,9 @@ def verify():
             click("Excess")
             click("Realised")
         tab.goto(BASE + "/calendar")
+        tab.get_by_role("button", name="Stored releases", exact=True).wait_for()
+        tab.get_by_label("Report day in India").fill("2025-02-04")
+        tab.get_by_role("button", name="Demo", exact=True).click()
         tab.get_by_label("Category").select_option("US")
         assert tab.locator(".entry").count() == 1
         tab.goto(BASE + "/predictions")

@@ -32,3 +32,7 @@
 @media(max-width:380px) {
   .releaseTools { grid-template-columns: minmax(0,1fr); }
 }
+.storedCalendar { margin-top: var(--gap); }
+.storedCalendar .panel > p { margin-top: 12px; color: var(--sub); }
+.storedCalendar .panel p[role=alert] { color: var(--amber); }
+.storedCalendar label, .storedCalendar input { max-width: 100%; }

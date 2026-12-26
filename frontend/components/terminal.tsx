@@ -41,6 +41,7 @@ import { routes, pages, url, findPages, type Page } from "@/lib/routes";
 import { loadSnapshot } from "@/lib/mock-data";
 import { type Desk, type Alert, Empty, Delta, num, Spark } from "./common";
 import Global from "./global";
+import StoredCalendar from "./stored-calendar";
 import News from "./news";
 import Equities from "./equities";
 import Paper from "./paper";
@@ -125,17 +126,18 @@ function Workspace({
     [light, setLight] = useState(false),
     [ready, setReady] = useState(false);
   const paperPage = ["portfolio", "paper", "alerts"].includes(page);
-  const equityPage =
+  const hasDemoToggle =
     paperPage ||
+    page === "calendar" ||
     page === "assistant" ||
     page === "backtesting" ||
     page === "history" ||
     page === "predictions" ||
     page === "screener" ||
     page === "fundamental";
-  const [demoEquity, showDemo] = useState(Boolean(initialSector));
+  const [demoSelected, showDemo] = useState(Boolean(initialSector));
   const stored =
-    (equityPage && !demoEquity) ||
+    (hasDemoToggle && !demoSelected) ||
     ["global", "news", "geopolitics", "metals", "decisions"].includes(page);
   const [watch, setWatch] = useState<string[]>([]),
     [alerts, setAlerts] = useState<Alert[]>([]),
@@ -403,15 +405,17 @@ function Workspace({
           {!choices.length && <Empty>No matching tools or instruments.</Empty>}
         </dialog>
         <main>
-          {equityPage && (
+          {hasDemoToggle && (
             <div className="row wrap">
               <button
-                className={demoEquity ? "" : "blue"}
-                aria-pressed={!demoEquity}
+                className={demoSelected ? "" : "blue"}
+                aria-pressed={!demoSelected}
                 onClick={() => showDemo(false)}
               >
                 {paperPage
                   ? "Paper account"
+                  : page === "calendar"
+                    ? "Stored releases"
                   : page === "assistant"
                     ? "Copilot"
                     : page === "backtesting"
@@ -423,17 +427,19 @@ function Workspace({
                           : "Stored filings"}
               </button>
               <button
-                className={demoEquity ? "blue" : ""}
-                aria-pressed={demoEquity}
+                className={demoSelected ? "blue" : ""}
+                aria-pressed={demoSelected}
                 onClick={() => showDemo(true)}
               >
                 Demo
               </button>
             </div>
           )}
-          {equityPage && !demoEquity ? (
+          {hasDemoToggle && !demoSelected ? (
             paperPage ? (
               <Paper page={page} />
+            ) : page === "calendar" ? (
+              <StoredCalendar />
             ) : page === "assistant" ? (
               <Copilot />
             ) : page === "backtesting" ? (

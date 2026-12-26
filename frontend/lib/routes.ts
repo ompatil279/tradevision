@@ -31,6 +31,7 @@ const independent = [
 ];
 
 const keywords: Partial<Record<Page,string>> = {
+  calendar: "scheduled release macro announcement timezone revisions",
   news: "compare publishers sentiment story",
   geopolitics: "geopolitical risk events exposures",
   portfolio: "stress test allocation concentration",
