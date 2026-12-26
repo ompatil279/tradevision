@@ -21,3 +21,15 @@ export function eventReview<T extends Entry>(
     return order === "Severity" ? b.severity - a.severity || delta : delta;
   });
 }
+
+export type ExposureKind = "sectors" | "stocks" | "commodities";
+
+export function exposureCounts(events: Entry[], kind: ExposureKind) {
+  const counts = new Map<string, number>();
+  for (const event of events) {
+    for (const label of new Set(event[kind])) {
+      if (label.trim()) counts.set(label, (counts.get(label) ?? 0) + 1);
+    }
+  }
+  return [...counts].sort(([a, x], [b, y]) => y - x || a.localeCompare(b));
+}

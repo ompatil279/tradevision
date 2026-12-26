@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Panel, Tabs, Empty, Select, tone } from "./common";
-import { eventReview } from "@/lib/geo-review";
+import { eventReview, exposureCounts, type ExposureKind } from "@/lib/geo-review";
 import "./geo.css";
 
 type EventData = {
@@ -414,6 +414,8 @@ export default function Geopolitics() {
     [category, group] = useState("All categories"),
     [selected, pick] = useState(0),
     [point, hover] = useState(29),
+    [kind, setKind] = useState<ExposureKind>("sectors"),
+    [tag, setTag] = useState(""),
     [query, search] = useState(""),
     [floor, minimum] = useState(1),
     [contested, disputes] = useState(false),
@@ -423,6 +425,7 @@ export default function Geopolitics() {
     data = result.data;
   function filter(name: string) {
     locate(name);
+    setTag("");
     search("");
     minimum(1);
     disputes(false);
@@ -431,7 +434,7 @@ export default function Geopolitics() {
     flag(false);
     pick(0);
   }
-  const list = eventReview(
+  const matches = eventReview(
     data?.events.filter(
       (e) =>
         (!country || e.countries.includes(country)) &&
@@ -439,6 +442,8 @@ export default function Geopolitics() {
         (!alerts || data.alerts.includes(e.id)),
     ) ?? [], query, floor, contested, order,
   );
+  const counts = exposureCounts(matches,kind);
+  const list = tag ? matches.filter(e => e[kind].includes(tag)) : matches;
   const event = list.find((x) => x.id === selected) ?? list[0];
   const focus = data?.timeline[point];
   return (
@@ -642,6 +647,27 @@ export default function Geopolitics() {
                   {country || "Global"} · {list.length} events
                 </small>
               </div>
+              <Panel title="Potential exposures" action={<small>{matches.length} matching events before tag selection</small>}>
+                <div className="row wrap">
+                  {(["sectors","stocks","commodities"] as const).map(key => (
+                    <button key={key} className="chip" aria-pressed={key === kind}
+                      onClick={() => { setKind(key); setTag(""); pick(0); }}>
+                      {key.charAt(0).toUpperCase() + key.slice(1)}
+                    </button>
+                  ))}
+                  {tag && <button className="more" onClick={() => setTag("")}>Clear tag · {tag}</button>}
+                </div>
+                <div className="eventExposure">
+                  {counts.map(([label, count]) => (
+                    <button key={label} aria-pressed={label === tag}
+                      onClick={() => { setTag(label === tag ? "" : label); pick(0); }}>
+                      <span>{label}</span><b>{count}</b>
+                      <i aria-hidden="true" style={{width: count / matches.length * 100 + "%"}} />
+                    </button>
+                  ))}
+                </div>
+                <small>{counts.length ? "Select a tag to narrow the event monitor. Each bar shows the share of matching events carrying that tag. Tags can overlap and do not indicate price direction." : "No exposure tags in this group."}</small>
+              </Panel>
               <div className="geoBody">
                 <Panel
                   title={alerts ? "Escalations · 72 hours" : "Event monitor"}

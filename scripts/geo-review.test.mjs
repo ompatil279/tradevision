@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { eventReview } from "../frontend/lib/geo-review.ts";
+import { eventReview, exposureCounts } from "../frontend/lib/geo-review.ts";
 
 const base = {
   title: "Trade policy", source: "Daily", at: "2026-01-01T00:00:00Z",
@@ -20,4 +20,11 @@ test("sort by severity then recency without changing original event order", () =
   assert.deepEqual(eventReview(list,"",1,false,"Severity"), [same,base,recent]);
   assert.equal(eventReview(list,"",1,false,"Latest")[0],recent);
   assert.equal(list[0],base);
+});
+
+test("exposure counts deduplicate tags within events, not across distinct events", () => {
+  const list = [base, { ...recent, stocks: ["ABC","ABC","XYZ",""], commodities: [] }];
+  assert.deepEqual(exposureCounts(list,"stocks"), [["ABC",2], ["XYZ",1]]);
+  assert.deepEqual(exposureCounts(list,"commodities"), [["Oil",1]]);
+  assert.deepEqual(exposureCounts([],"sectors"), []);
 });
