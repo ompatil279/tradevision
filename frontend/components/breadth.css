@@ -1,0 +1,45 @@
+.pulse {
+  display: grid;
+  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr) minmax(158px,.62fr);
+  background: radial-gradient(ellipse at top left,#163d49,transparent 56%),#0e1b2e;
+  border: 1px solid #28435b;
+  border-radius: 18px;
+  color: #f3f8ff;
+  overflow: hidden;
+  box-shadow: 0 8px 28px #01061419;
+}
+.pulse > div { padding: 18px 22px; min-width: 0; }
+.pulse h2 { color: white; font-size: 17px; }
+.pulse small, .pulse p, .pulseFigure span { color: #b1c6db; }
+.pulse select, .pulse button[aria-pressed] { color-scheme: dark; background: #0d1929; color: #ccdeef; padding: 6px 10px; border: 1px solid #35516a; border-radius: 8px; }
+.pulse button[aria-pressed=true] { background: #cae5ff; color: #0d2036; }
+.pulseFigure strong { letter-spacing: -.055em; font-size: 42px; line-height: 1.35; }
+.pulseFigure { margin: 6px 0 10px; }
+.pulseBar { height: 8px; border-radius: 6px; display: flex; gap: 3px; overflow: hidden; }
+.pulseCounts { justify-content: space-between; margin-top: 8px; }
+.pulseCounts span:first-child, .pulseQuote { color: #72efd2; }
+.pulseCounts span:last-child, .pulseMovers:has(button:nth-child(2)[aria-pressed=true]) .pulseQuote { color: #ff97a4; }
+.pulseMovers { border-left: 1px solid #274156; }
+.pulseMovers .row { margin-bottom: 10px; }
+.pulseQuote { display: grid; width: 100%; grid-template-columns: minmax(88px,auto) 1fr 58px; gap: 10px; text-align: right; padding: 6px 0; }
+.pulseQuote b { color: white; text-align: left; }
+.pulseQuote i { display: block; height: 5px; border-radius: 5px; background: currentColor; }
+.pulseQuote:hover b { text-decoration: underline; }
+.pulseExplore {
+  display: grid; justify-items: start; align-content: center; gap: 8px; padding: 22px;
+  background: linear-gradient(135deg,#19465c,#163866); color: #9afae0;
+}
+.pulseExplore b { font-size: 17px; color: white; }
+.pulseExplore span { color: #c6def1; }
+.pulseExplore:hover { color: white; background: #1e5270; }
+@media(max-width:1240px) {
+  .pulse { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pulseExplore { grid-column: 1/-1; display: flex; flex-wrap: wrap; justify-content: start; padding: 14px 22px; }
+  .pulseExplore svg:last-child { margin-left: auto; }
+}
+@media(max-width:680px) {
+  .pulse { grid-template-columns: minmax(0,1fr); }
+  .pulse > div { padding: 16px; }
+  .pulseMovers { border: none; border-top: 1px solid #274156; }
+  .pulseExplore span { display: none; }
+}
