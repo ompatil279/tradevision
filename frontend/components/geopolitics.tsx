@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { Panel, Tabs, Empty, Select, tone } from "./common";
+import { eventReview } from "@/lib/geo-review";
 import "./geo.css";
 
 type EventData = {
@@ -413,22 +414,31 @@ export default function Geopolitics() {
     [category, group] = useState("All categories"),
     [selected, pick] = useState(0),
     [point, hover] = useState(29),
+    [query, search] = useState(""),
+    [floor, minimum] = useState(1),
+    [contested, disputes] = useState(false),
+    [order, sort] = useState("Latest"),
     [alerts, flag] = useState(false);
   const result = useRisk(day),
     data = result.data;
   function filter(name: string) {
     locate(name);
+    search("");
+    minimum(1);
+    disputes(false);
+    sort("Latest");
     group("All categories");
     flag(false);
     pick(0);
   }
-  const list =
+  const list = eventReview(
     data?.events.filter(
       (e) =>
         (!country || e.countries.includes(country)) &&
         (category === "All categories" || e.category === category) &&
         (!alerts || data.alerts.includes(e.id)),
-    ) ?? [];
+    ) ?? [], query, floor, contested, order,
+  );
   const event = list.find((x) => x.id === selected) ?? list[0];
   const focus = data?.timeline[point];
   return (
@@ -531,7 +541,7 @@ export default function Geopolitics() {
               title="Country risk"
               icon={<Globe2 />}
               action={
-                <button className="more" onClick={() => filter("")}>
+                <button className="more" onClick={() => locate("")}>
                   All countries
                 </button>
               }
@@ -546,7 +556,7 @@ export default function Geopolitics() {
                           title={c.name + " · " + fmt(c.score)}
                           aria-label={"Inspect " + c.name}
                           aria-pressed={country === c.name}
-                          onClick={() => filter(c.name)}
+                          onClick={() => { locate(c.name); pick(0); }}
                           style={{
                             left: (180 + c.position[1]) / 3.6 + "%",
                             top:
@@ -570,7 +580,7 @@ export default function Geopolitics() {
                     className="chip"
                     key={c.name}
                     aria-pressed={country === c.name}
-                    onClick={() => filter(c.name)}
+                    onClick={() => { locate(c.name); pick(0); }}
                   >
                     {c.name} <b>{fmt(c.score)}</b> <small>· {c.count}</small>
                   </button>
@@ -585,6 +595,21 @@ export default function Geopolitics() {
             </Panel>
           ) : (
             <>
+              <div className="geoFilters">
+                <label>Search events and exposures
+                  <input type="search" placeholder="Stock, sector, country or keyword"
+                    value={query} onChange={e => { search(e.target.value); pick(0); }} />
+                </label>
+                <label>Minimum severity
+                  <select value={floor} onChange={e => { minimum(Number(e.target.value)); pick(0); }}>
+                    {[1,2,3,4,5].map(n => <option value={n} key={n}>{n === 1 ? "All levels" : n + " / 5 and above"}</option>)}
+                  </select>
+                </label>
+                <label>Order by
+                  <Select label="Order events" value={order} items={["Latest","Severity"]}
+                    onChange={value => { sort(value); pick(0); }} />
+                </label>
+              </div>
               <div className="row wrap">
                 <Select
                   label="Event category"
@@ -599,17 +624,21 @@ export default function Geopolitics() {
                   className="chip alertFilter"
                   aria-pressed={alerts}
                   onClick={() => {
-                    filter("");
+                    pick(0);
                     flag(!alerts);
                   }}
                 >
                   <ShieldAlert size={15} /> Escalation alerts ·{" "}
-                  {data.alerts.length}
+                  {data.alerts.length} total
+                </button>
+                <button className="chip alertFilter" aria-pressed={contested}
+                  onClick={() => { disputes(!contested); pick(0); }}>
+                  Disputed only
                 </button>
                 <button className="more" onClick={() => filter("")}>
                   Clear filters
                 </button>
-                <small>
+                <small role="status">
                   {country || "Global"} · {list.length} events
                 </small>
               </div>
@@ -626,6 +655,7 @@ export default function Geopolitics() {
                       >
                         <small>
                           {e.at.slice(0, 10)} · {e.source} · {e.severity}/5
+                          {e.disputed && <b className="amber"> · Disputed</b>}
                         </small>
                         {e.title}
                       </button>
