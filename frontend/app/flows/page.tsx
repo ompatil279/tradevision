@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import ResearchShell from "@/components/research-shell";
 import { useState } from "react";
-import { ArrowLeft, Download, Landmark } from "lucide-react";
+import { Download, Landmark } from "lucide-react";
 import { flowExample, flowSummary, monthlyFlows, streak, parseFlows, type Flow } from "@/lib/flows";
 import "../explore/explore.css";
 import "./flows.css";
@@ -30,13 +30,7 @@ export default function Flows() {
       wait(false);
     }
   }
-  return <div className="app explorer flowDesk">
-    <main>
-      <nav>
-        <Link href="/"><ArrowLeft /> Dashboard</Link>
-        <Link href="/explore">Market explorer ↗</Link>
-        <Link href="/options">Options chain ↗</Link>
-      </nav>
+  return <ResearchShell page="flowDesk">
       <header>
         <div>
           <div className="eyebrow"><Landmark /> TRADEVISION / INDIA</div>
@@ -72,8 +66,7 @@ export default function Flows() {
         <code>date,fii_buy,fii_sell,dii_buy,dii_sell</code>
         <p>Net equals purchases minus sales. Negative values indicate net selling. Opposite sessions count days where one group bought on net and the other sold on net. Missing dates are excluded. No live data is fetched.</p>
       </details>
-    </main>
-  </div>;
+    </ResearchShell>;
 }
 
 function Review({ rows, demo }: { rows: Flow[]; demo: boolean }) {

@@ -15,3 +15,10 @@
 .optionsLab .chainChanges { border-top: 1px solid var(--edge); margin-top: 22px; padding-top: 18px; }
 .optionsLab .chainChanges .file-box { margin: 14px 0; }
 .optionsLab .chainChanges th small { display: block; color: #ffce84; }
+.optionsLab.light .chainScroll th { background: #e4eefb; color: var(--text); }
+.optionsLab.light .chainScroll td { background: #f5f8fc; }
+.optionsLab.light .chainScroll td i { opacity: .55; }
+.optionsLab.light .chainScroll thead th:first-child { color: var(--ice); }
+.optionsLab.light .chainScroll thead th:last-child { color: #6746a8; }
+.optionsLab.light .chainChanges th small { color: var(--amber); }
+.optionsLab.light .chainScroll tbody tr:hover td { background: #e1ebfa; }

@@ -2,11 +2,11 @@
 
 import { Calendar } from "./calendar";
 import { Trace } from "./trace";
-import Link from "next/link";
+import ResearchShell from "@/components/research-shell";
 import { useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
-import { ArrowLeft, Layers, RefreshCw } from "lucide-react";
+import { Layers, RefreshCw } from "lucide-react";
 import { api, type Collection } from "@/lib/api";
 import { annualCoverage, periodRows, calendarDay, describe, type Candle } from "@/lib/explore";
 import { readPrices } from "@/lib/explore-csv";
@@ -75,9 +75,7 @@ function Explorer() {
   const refreshing = sources.isFetching || history.isFetching;
   const failedRefresh = sources.isRefetchError || history.isRefetchError;
   const checked = data ? history.dataUpdatedAt : sources.dataUpdatedAt;
-  return <div className="app explorer">
-    <main>
-      <nav><Link href="/"><ArrowLeft /> Dashboard</Link><Link href="/flows">FII / DII ↗</Link><Link href="/options">Options chain ↗</Link><Link href="/data">Data sources ↗</Link></nav>
+  return <ResearchShell>
       <header>
         <div><span className="eyebrow"><Layers /> TRADEVISION / RESEARCH</span>
           <h1>Market explorer</h1>
@@ -146,8 +144,7 @@ function Explorer() {
             notice={[data.stale && "Stale series", data.suspected_gaps > 0 && data.suspected_gaps + " possible gaps",
               data.rows.length === 6000 && "Latest 6,000 bars only"].filter(Boolean).join(" · ")} />}
       </>}
-    </main>
-  </div>;
+    </ResearchShell>;
 }
 
 function Review({ rows, title, currency, through, source, notice }: {

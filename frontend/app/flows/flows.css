@@ -19,3 +19,6 @@
 .flowDesk .monthStrip button { flex: 0 0 auto; display: grid; min-width: 150px; text-align: left; justify-content: start; scroll-snap-align: start; }
 .flowDesk .monthStrip strong { font-size: 18px; }
 .flowDesk .streaks { margin-top: 14px; }
+.flowDesk.light code, .flowDesk.light th:first-child, .flowDesk.light thead th { background: #e5effb; color: var(--text); }
+.flowDesk.light .foreign { color: var(--blue); }
+.flowDesk.light .flowBars i:first-child { background: var(--blue); }

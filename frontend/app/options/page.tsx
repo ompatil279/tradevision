@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import ResearchShell from "@/components/research-shell";
 import { useState } from "react";
-import { ArrowLeft, ChartColumn, Download } from "lucide-react";
+import { ChartColumn, Download } from "lucide-react";
 import { compareChain, example, optionTotals, parseChain, type Chain } from "@/lib/options";
 import "../explore/explore.css";
 import "./options.css";
@@ -26,12 +26,7 @@ export default function Options() {
     }
   }
   return (
-    <div className="app explorer optionsLab">
-      <main>
-        <nav>
-          <Link href="/"><ArrowLeft /> Dashboard</Link>
-          <Link href="/explore">Market explorer ↗</Link>
-        </nav>
+    <ResearchShell page="optionsLab">
         <header>
           <div>
             <span className="eyebrow"><ChartColumn /> TRADEVISION / DERIVATIVES</span>
@@ -69,8 +64,7 @@ export default function Options() {
             Each ratio divides total puts by total calls for the selected metric and expiry.
             A dash means zero calls. Missing strikes can change the result. No market feed or price forecast is used.</p>
         </details>
-      </main>
-    </div>
+      </ResearchShell>
   );
 }
 

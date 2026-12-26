@@ -19,7 +19,7 @@ export function Trace({ rows }: { rows: Candle[] }) {
       {["Close", "Drawdown"].map(v => <button key={v} aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
       <strong className="end">{bar.day} · {tick(values[index])}</strong>
     </div>
-    <div className="session-plot" style={{color: loss ? "#ff8b98" : "#68e4cd"}}>
+    <div className="session-plot" style={{color: loss ? "var(--loss)" : "var(--ice)"}}>
       <svg viewBox="0 0 1000 256" preserveAspectRatio="none" role="img"
         aria-label={view + " from " + rows[0].day + " through " + rows[last].day}
         onPointerMove={e => {
@@ -36,7 +36,7 @@ export function Trace({ rows }: { rows: Candle[] }) {
             <stop offset="1" stopColor="currentColor" stopOpacity=".01" />
           </linearGradient>
         </defs>
-        {[16,72,128,184,240].map(v => <path key={v} d={"M0 " + v + "h1000"} stroke="#30435d" strokeDasharray="4 6" />)}
+        {[16,72,128,184,240].map(v => <path key={v} d={"M0 " + v + "h1000"} stroke="var(--edge)" strokeDasharray="4 6" />)}
         {last > 0 && <>
           <polygon points={line + " 1000,256 0,256"} fill={"url(#" + id + ")"} />
           <polyline points={line} stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" fill="none" />
