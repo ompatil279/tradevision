@@ -1,5 +1,6 @@
 "use client";
 
+import { Holding } from "./holding";
 import { Recoveries } from "./recoveries";
 import { Calendar } from "./calendar";
 import { Trace } from "./trace";
@@ -207,6 +208,7 @@ function Review({ rows, title, currency, through, source, notice }: {
           </div>
         </>}
     </section>
+    {stats && <Holding rows={visible} />}
     {stats && <Recoveries rows={visible} zoom={(from,to)=>{
       setYear(""); setStart(from); setEnd(to);
       requestAnimationFrame(()=>document.querySelector(".trace")?.scrollIntoView({block:"center"}));

@@ -23,3 +23,22 @@
     grid-template-columns: 1fr;
   }
 }
+.holding-actions,
+.holding-extremes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.holding-extremes {
+  margin: 14px 0;
+}
+.holding-extremes div {
+  flex: 1 1 230px;
+  padding: 14px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.holding-extremes b {
+  margin-left: 12px;
+  font-size: 16px;
+}
