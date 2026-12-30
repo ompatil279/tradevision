@@ -1,5 +1,6 @@
 "use client";
 
+import { Recoveries } from "./recoveries";
 import { Calendar } from "./calendar";
 import { Trace } from "./trace";
 import ResearchShell from "@/components/research-shell";
@@ -206,6 +207,10 @@ function Review({ rows, title, currency, through, source, notice }: {
           </div>
         </>}
     </section>
+    {stats && <Recoveries rows={visible} zoom={(from,to)=>{
+      setYear(""); setStart(from); setEnd(to);
+      requestAnimationFrame(()=>document.querySelector(".trace")?.scrollIntoView({block:"center"}));
+    }} />}
     <Calendar rows={rows} />
   </>;
 }
