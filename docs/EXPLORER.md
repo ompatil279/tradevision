@@ -50,3 +50,13 @@ Both examples are synthetic and give the same ₹1 crore combined net purchase. 
 Select a month or trailing session count. Monthly tiles always use all supplied dates. The latest buying, selling or flat run counts consecutive rows in your selected window, so omitted dates can hide breaks in the sequence. The opposite-session filter changes only the daily table. It requires opposite nonzero signs. The combined net is the sum of the two groups and does not represent the entire market.
 
 For browser regression checks, run `python scripts/browser_check.py` against a local production server on port 3000 with Playwright Chromium installed. The research checks use synthetic CSV files.
+
+## Compare holding periods and recoveries
+
+On /explore, choose a year or date range. The following checks apply to stored daily series and local CSVs. Both use only closes inside your selection.
+
+- Holding period returns compares closes 1, 5, 21, 63 or 252 available bars apart. Rolling windows move one bar at a time and can share observations. Non-overlapping windows start at the first selected close and move forward by the chosen interval. Incomplete tails are omitted. A flat return counts in the denominator but is never positive. Historical frequencies do not predict future returns.
+- Drawdown recovery starts at the last equal or higher closing peak. The lowest subsequent close before the first retest sets depth. A retest or higher close ends the decline. Elapsed bars measure the distance from peak to recovery or the end of the selected range. Sort by depth, duration or date. Select a decline to zoom the chart, then use Reset period to return to all dates.
+- Export returns downloads all complete windows for the selected sampling mode. Export declines includes all episodes in the chosen sort order, including those beyond the five displayed. A blank recovery date means the series had yet to regain its peak by the selected cutoff. Each file includes the series label, source, currency when known and actual window dates. Downloads run locally.
+
+A bar is an observation, so a missing date can change these statistics. Prices can reflect corporate actions. These calculations exclude costs and dividends paid separately.

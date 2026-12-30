@@ -1,9 +1,16 @@
+import { downloadCSV, returnCSV, type Provenance } from "@/lib/risk-export";
 import { useState } from "react";
 import { outcomes, distribution } from "@/lib/holding";
 import type { Candle } from "@/lib/explore";
 const pct = (v: number) => (v > 0 ? "+" : "") + v.toFixed(2) + "%";
 
-export function Holding({ rows }: { rows: Candle[] }) {
+export function Holding({
+  rows,
+  provenance,
+}: {
+  rows: Candle[];
+  provenance: Provenance;
+}) {
   const [horizon, set] = useState(1),
     [overlap, toggle] = useState(true);
   const windows = outcomes(rows, horizon, overlap),
@@ -76,6 +83,18 @@ export function Holding({ rows }: { rows: Candle[] }) {
             Counts use available bars. Price changes exclude fees and may
             reflect corporate actions.
           </p>
+          <div style={{ marginTop: 12 }}>
+            <button
+              onClick={() =>
+                downloadCSV(
+                  "holding-" + provenance.end,
+                  returnCSV(provenance, windows, horizon, overlap),
+                )
+              }
+            >
+              Export returns
+            </button>
+          </div>
         </>
       )}
     </section>

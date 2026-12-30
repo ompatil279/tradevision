@@ -164,6 +164,7 @@ function Review({ rows, title, currency, through, source, notice }: {
   const years = annualCoverage(rows, through);
   const visible = periodRows(rows, year, start, end);
   const stats = describe(visible);
+  const provenance = {title, source, currency, start: stats?.first.day ?? "", end: stats?.last.day ?? ""};
   if (!rows.length) return <p>No published prices for this series.</p>;
   return <>
     <section className="surface">
@@ -208,8 +209,8 @@ function Review({ rows, title, currency, through, source, notice }: {
           </div>
         </>}
     </section>
-    {stats && <Holding rows={visible} />}
-    {stats && <Recoveries rows={visible} zoom={(from,to)=>{
+    {stats && <Holding provenance={provenance} rows={visible} />}
+    {stats && <Recoveries provenance={provenance} rows={visible} zoom={(from,to)=>{
       setYear(""); setStart(from); setEnd(to);
       requestAnimationFrame(()=>document.querySelector(".trace")?.scrollIntoView({block:"center"}));
     }} />}

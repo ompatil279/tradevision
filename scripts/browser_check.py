@@ -118,6 +118,33 @@ def research_flow(tab):
     tab.get_by_label("From", exact=True).fill("2025-01-01")
     tab.get_by_text("2025-01-01 → 2025-01-01", exact=False).wait_for()
     click("Reset period")
+    prices = [100, 120, 90, 110, 120, 115, 105]
+    tab.get_by_label("Open daily CSVs locally").set_input_files(
+        csv(
+            "risk.csv",
+            "Date,Open,High,Low,Close\n"
+            + "\n".join(
+                f"2025-01-{i:02},{v},{v},{v},{v}" for i, v in enumerate(prices, 1)
+            ),
+        )
+    )
+    tab.get_by_text("1 recovered", exact=False).wait_for()
+    tab.get_by_label("Sort declines").select_option("Latest")
+    assert "Still open" in tab.locator(".risk-episode").first.inner_text()
+    click("5 bars")
+    tab.get_by_label("Return sampling").select_option("separate")
+    widths()
+    with tab.expect_download() as returns:
+        click("Export returns")
+    lines = returns.value.path().read_text().splitlines()
+    assert len(lines) == 2 and '"non-overlapping","2025-01-01","2025-01-06"' in lines[1]
+    with tab.expect_download() as episodes:
+        click("Export declines")
+    assert len(episodes.value.path().read_text().splitlines()) == 3
+    tab.locator(".risk-episode").last.click()
+    assert tab.get_by_label("From", exact=True).input_value() == "2025-01-02"
+    assert tab.get_by_label("Through", exact=True).input_value() == "2025-01-05"
+    tab.get_by_text("Choose at least 6 closes", exact=False).wait_for()
     print("Research files, period controls, quick search and responsive layouts passed")
 
 

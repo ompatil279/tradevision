@@ -1,12 +1,15 @@
+import { downloadCSV, recoveryCSV, type Provenance } from "@/lib/risk-export";
 import { useState } from "react";
 import { declines } from "@/lib/recoveries";
 import type { Candle } from "@/lib/explore";
 import "./risk.css";
 
 export function Recoveries({
+  provenance,
   rows,
   zoom,
 }: {
+  provenance: Provenance;
   rows: Candle[];
   zoom: (start: string, end: string) => void;
 }) {
@@ -70,6 +73,18 @@ export function Recoveries({
             Measured from a closing peak to its first retest or the last
             selected close. Missing sessions can hide a recovery.
           </small>
+          <div style={{ marginTop: 12 }}>
+            <button
+              onClick={() =>
+                downloadCSV(
+                  "recoveries-" + provenance.end,
+                  recoveryCSV(provenance, sorted),
+                )
+              }
+            >
+              Export declines
+            </button>
+          </div>
         </>
       )}
     </section>
