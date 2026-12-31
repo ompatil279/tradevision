@@ -84,7 +84,7 @@ function ChainView({ chain, demo }: { chain: Chain; demo: boolean }) {
       <h2>{chain.symbol}</h2>
       <div className="years">
         <label>Expiry{" "}
-          <select value={expiry} onChange={e => choose(e.target.value)}>
+          <select aria-label="Expiry" value={expiry} onChange={e => choose(e.target.value)}>
             {dates.map(date => <option key={date}>{date}</option>)}
           </select>
         </label>
