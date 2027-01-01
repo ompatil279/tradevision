@@ -3,10 +3,11 @@
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChartNoAxesCombined, Database, Landmark, Layers, Moon, Sun } from "lucide-react";
+import { GitCompareArrows, ChartNoAxesCombined, Database, Landmark, Layers, Moon, Sun } from "lucide-react";
 
 const sections = [
   ["/explore", "Explorer", ChartNoAxesCombined],
+  ["/compare", "Compare", GitCompareArrows],
   ["/flows", "FII / DII", Landmark],
   ["/options", "Options", Layers],
   ["/data", "Sources", Database],

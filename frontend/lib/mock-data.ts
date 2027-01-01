@@ -48,7 +48,7 @@ const stocks: [
   ["DLF", "DLF", 790.8, 0.32, "Realty", 42, 10, 61],
   ["NTPC", "NTPC", 334.7, -1.42, "Energy", 14, 11, -83],
 ];
-const instruments = [
+export const instruments = [
   asset("NIFTY 50", "NSE India", 24857.65, 0.86),
   asset("SENSEX", "BSE India", 81432.21, 0.73),
   asset("BANK NIFTY", "NSE Bank", 53216.4, 1.12),

@@ -25,6 +25,7 @@ export const url = (key: Page) => (key === "dashboard" ? "/" : "/" + key);
 
 const independent = [
   { name: "Market explorer", href: "/explore", keywords: "year chart csv candles drawdown history" },
+  { name: "Compare markets", href: "/compare", keywords: "benchmark beta correlation relative performance" },
   { name: "Options chain", href: "/options", keywords: "derivatives oi open interest pcr put call" },
   { name: "Institutional flows", href: "/flows", keywords: "fii dii foreign domestic net buying" },
   { name: "Stored market data", href: "/data", keywords: "coverage indicators data source" },

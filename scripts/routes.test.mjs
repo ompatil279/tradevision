@@ -2,8 +2,8 @@ import { findPages } from "../frontend/lib/routes.ts";
 import assert from "node:assert/strict";
 import test from "node:test";
 
-test("empty finder offers the four standalone tools", () => {
-  assert.deepEqual(findPages("  ").map(v => v.href),["/explore","/options","/flows","/data"]);
+test("empty finder offers the five standalone tools", () => {
+  assert.deepEqual(findPages("  ").map(v => v.href),["/explore","/compare","/options","/flows","/data"]);
 });
 
 test("research search handles mixed case, aliases and terms in any order", () => {
