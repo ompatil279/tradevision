@@ -1,54 +1,237 @@
 .pulse {
   display: grid;
-  grid-template-columns: minmax(0,1.15fr) minmax(0,1fr) minmax(158px,.62fr);
-  background: radial-gradient(ellipse at top left,#163d49,transparent 56%),#0e1b2e;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(158px, 0.62fr);
+  background:
+    radial-gradient(ellipse at top left, #163d49, transparent 56%), #0e1b2e;
   border: 1px solid #28435b;
   border-radius: 18px;
   color: #f3f8ff;
   overflow: hidden;
   box-shadow: 0 8px 28px #01061419;
 }
-.pulse > div { padding: 18px 22px; min-width: 0; }
-.pulse h2 { color: white; font-size: 17px; }
-.pulse small, .pulse p, .pulseFigure span { color: #b1c6db; }
-.pulse select, .pulse button[aria-pressed] { color-scheme: dark; background: #0d1929; color: #ccdeef; padding: 6px 10px; border: 1px solid #35516a; border-radius: 8px; }
-.pulse button[aria-pressed=true] { background: #cae5ff; color: #0d2036; }
-.pulseFigure strong { letter-spacing: -.055em; font-size: 42px; line-height: 1.35; }
-.pulseFigure { margin: 6px 0 10px; }
-.pulseBar { height: 8px; border-radius: 6px; display: flex; gap: 3px; overflow: hidden; }
-.pulseCounts { justify-content: space-between; margin-top: 8px; }
-.pulseCounts span:first-child, .pulseQuote { color: #72efd2; }
-.pulseCounts span:last-child, .pulseMovers:has(button:nth-child(2)[aria-pressed=true]) .pulseQuote { color: #ff97a4; }
-.pulseMovers { border-left: 1px solid #274156; }
-.pulseMovers .row { margin-bottom: 10px; }
-.pulseQuote { display: grid; width: 100%; grid-template-columns: minmax(88px,auto) 1fr 58px; gap: 10px; text-align: right; padding: 6px 0; }
-.pulseQuote b { color: white; text-align: left; }
-.pulseQuote i { display: block; height: 5px; border-radius: 5px; background: currentColor; }
-.pulseQuote:hover b { text-decoration: underline; }
-.pulseExplore {
-  display: grid; justify-items: start; align-content: center; gap: 8px; padding: 22px;
-  background: linear-gradient(135deg,#19465c,#163866); color: #9afae0;
+.pulse > div {
+  padding: 18px 22px;
+  min-width: 0;
 }
-.pulseExplore b { font-size: 17px; color: white; }
-.pulseExplore span { color: #c6def1; }
-.pulseExplore:hover { color: white; background: #1e5270; }
-@media(max-width:1240px) {
-  .pulse { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .pulseExplore { grid-column: 1/-1; display: flex; flex-wrap: wrap; justify-content: start; padding: 14px 22px; }
-  .pulseExplore svg:last-child { margin-left: auto; }
+.pulse h2 {
+  color: white;
+  font-size: 17px;
 }
-@media(max-width:680px) {
-  .pulse { grid-template-columns: minmax(0,1fr); }
-  .pulse > div { padding: 16px; }
-  .pulseMovers { border: none; border-top: 1px solid #274156; }
-  .pulseExplore span { display: none; }
+.pulse small,
+.pulse p {
+  color: #b1c6db;
 }
-.pulse > .pulseLinks { display: grid; grid-template-rows: 1fr auto; padding: 0; }
-.pulseLinks .pulseExplore { padding: 14px 20px; }
-.pulseChain { justify-content: space-between; padding: 12px 20px; color: #d5c4ff; background: #242b4c; font-weight: 600; }
-.pulseChain:hover { color: white; background: #343969; }
-@media(max-width:1240px) {
-  .pulse > .pulseLinks { grid-column: 1/-1; display: flex; flex-wrap: wrap; }
-  .pulseLinks .pulseExplore { flex: 3 1 350px; }
-  .pulseChain { flex: 1 1 165px; }
+.pulse select,
+.pulse button[aria-pressed] {
+  color-scheme: dark;
+  background: #0d1929;
+  color: #ccdeef;
+  padding: 6px 10px;
+  border: 1px solid #35516a;
+  border-radius: 8px;
+}
+.pulse button[aria-pressed="true"] {
+  background: #cae5ff;
+  color: #0d2036;
+}
+.pulseQuote {
+  color: #72efd2;
+}
+.pulseMovers:has(button:nth-child(2)[aria-pressed="true"]) .pulseQuote {
+  color: #ff97a4;
+}
+.pulseMovers {
+  border-left: 1px solid #274156;
+}
+.pulseMovers .row {
+  margin-bottom: 10px;
+}
+.pulseQuote {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(88px, auto) 1fr 58px;
+  gap: 10px;
+  text-align: right;
+  padding: 6px 0;
+}
+.pulseQuote b {
+  color: white;
+  text-align: left;
+}
+.pulseQuote i {
+  display: block;
+  height: 5px;
+  border-radius: 5px;
+  background: currentColor;
+}
+.pulseQuote:hover b {
+  text-decoration: underline;
+}
+@media (max-width: 1240px) {
+  .pulse {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .pulse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pulse > div {
+    padding: 16px;
+  }
+  .pulseMovers {
+    border: none;
+    border-top: 1px solid #274156;
+  }
+}
+.pulseSplit,
+.pulseLegend span,
+.pulseLegend > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pulseSplit {
+  margin-top: 14px;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.pulseRing {
+  width: 108px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 8px;
+}
+.pulseRing > div {
+  height: 100%;
+  background: #102335;
+  border-radius: 50%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  color: #bbcfdf;
+  font-size: 11px;
+}
+.pulseRing strong {
+  font-size: 26px;
+  color: white;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+.pulseLegend {
+  flex: 1;
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #c5d6e4;
+}
+.pulseLegend span:nth-child(2) {
+  color: #72efd2;
+}
+.pulseLegend span:last-child {
+  color: #ff97a4;
+}
+.pulseLegend button[aria-pressed] {
+  padding: 3px 6px;
+  font-size: 11px;
+  flex: 1;
+}
+.pulseMovers {
+  display: grid;
+  align-content: center;
+}
+.pulseQuote {
+  padding-block: 9px;
+}
+.pulse > .pulseLinks {
+  padding: 12px;
+  display: grid;
+  gap: 7px;
+  background: #0b1627;
+}
+.pulseLinks a {
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  padding: 10px 12px;
+  gap: 10px;
+  color: #c5deff;
+  background: #142943;
+  border: 1px solid #294669;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.pulseLinks a svg:last-child {
+  margin-left: auto;
+  width: 15px;
+}
+.pulseLinks .pulsePair {
+  color: #86f6dc;
+  background: #103438;
+  border-color: #235556;
+}
+.pulseLinks .pulseChain {
+  color: #d9ccff;
+  background: #242342;
+  border-color: #39345a;
+}
+.pulseLinks a:hover {
+  border-color: currentColor;
+}
+@media (min-width: 1241px) {
+  .pulse {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(
+        210px,
+        0.72fr
+      );
+  }
+}
+@media (max-width: 1240px) {
+  .pulse > .pulseLinks {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    grid-column: 1/-1;
+  }
+  .pulseLinks a {
+    flex: 1 1 180px;
+  }
+}
+.light .pulse,
+.light .pulseRing > div,
+.light .pulse > .pulseLinks {
+  background: white;
+  color: var(--text);
+  border-color: var(--stroke);
+}
+.light .pulse :is(h2, small, p, b, strong, span) {
+  color: var(--text);
+}
+.light .pulse :is(button[aria-pressed="false"], select) {
+  background: var(--bg);
+  color: var(--text);
+  border-color: var(--stroke);
+  color-scheme: light;
+}
+.light .pulseLinks a {
+  background: #eff5ff;
+  color: #214891;
+  border-color: #cddef5;
+}
+.light .pulseLinks a:hover {
+  border-color: currentColor;
+}
+.light .pulseMovers {
+  border-color: var(--stroke);
+}
+.light .pulseQuote {
+  color: var(--green);
+}
+.light .pulseMovers:has(button:nth-child(2)[aria-pressed="true"]) .pulseQuote {
+  color: var(--red);
+}
+.light .pulseQuote span {
+  color: inherit;
 }
