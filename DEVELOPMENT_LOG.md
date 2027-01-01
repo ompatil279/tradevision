@@ -124,3 +124,9 @@ Added the paper ledger, transaction safeguards and owner-only API. Connected the
 Tested a PostgreSQL upgrade, downgrade, re-upgrade and schema drift check. The local suite passed 147 tests with two dependency deprecation warnings, including FinBERT and MiniLM. A test exposed an auto-size placeholder being checked against volume before sizing. Moved participation checks after risk sizing. Verified first-availability timing, idempotent processing, finalized-order protection, account separation, risk limits, worker reports and mocked SMTP and Telegram sends. Frontend checks, production build, proxy, PostgreSQL/pgvector and Redis smoke checks passed. Exercised 19 routes and the signed-in paper workflow at five widths in Chromium.
 
 No external alerts, live broker orders or market performance claims. Real execution quality, unusual sessions and delivery to user-configured endpoints remain unverified.
+
+## 2027-01-01 · Compare markets and dashboard breadth
+
+Added /compare and dashboard navigation. The page matches daily dates before computing returns. Local inputs stay in the browser. Default examples and dashboard breadth use synthetic data. See [Explorer](docs/EXPLORER.md) for calculation details and limitations.
+
+Passed 49 frontend tests, TypeScript, ESLint, production build and Ruff on the browser script. Ran Chromium against Next.js and FastAPI with disposable PostgreSQL and Redis. Checked the 19 sidebar routes and comparison workspace across five widths, benchmark swapping, keyboard inspection, local imports and export contents. Fixed the light theme upload contrast and disambiguated chart controls in the test. No live prices or prediction validation were involved.

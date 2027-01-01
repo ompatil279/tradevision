@@ -60,3 +60,30 @@ On /explore, choose a year or date range. The following checks apply to stored d
 - Export returns downloads all complete windows for the selected sampling mode. Export declines includes all episodes in the chosen sort order, including those beyond the five displayed. A blank recovery date means the series had yet to regain its peak by the selected cutoff. Each file includes the series label, source, currency when known and actual window dates. Downloads run locally.
 
 A bar is an observation, so a missing date can change these statistics. Prices can reflect corporate actions. These calculations exclude costs and dividends paid separately.
+
+## Compare markets
+
+Open **Compare markets** from the dashboard, search for “beta”, or visit `/compare`.
+The initial example uses synthetic daily bars. Choose **Open two CSVs** to replace
+both inputs at once with local histories. Each file needs Date, Open, High, Low
+and Close. Optional Symbol or Index Name identifies the instrument. Dates use
+the same IST conversion and duplicate checks as Explorer. The combined limit
+is 5 MB. Reloading clears the files.
+
+Only dates present in both histories enter the analysis. The 21, 63 and 126
+buttons count matched closes, including the first and last. Both lines start
+at 100. The difference in cumulative returns is in percentage points. A win
+means A returned more than B over the same interval. Swap the series to
+change the benchmark. Use the slider or arrow keys to inspect a date.
+
+Summary correlation is Pearson correlation of consecutive matched simple
+returns. Beta divides their covariance by B's variance. Both use at least
+three returns and show a dash for undefined ratios. Rolling correlation
+uses only the trailing 5, 20 or 60 matched intervals. Exports contain the
+selected dates, indexed levels and rolling correlation with blanks where
+undefined. Check currency, corporate actions and exchange hours separately.
+Shared dates can span gaps and do not imply simultaneous closes or causation.
+
+Dashboard breadth uses demo instruments. 1D shows the snapshot change.
+5D and 21D use synthetic close-to-close returns for that many intervals.
+The selected horizon applies only to the breadth ring and movers.

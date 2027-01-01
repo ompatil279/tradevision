@@ -145,6 +145,38 @@ def research_flow(tab):
     assert tab.get_by_label("From", exact=True).input_value() == "2025-01-02"
     assert tab.get_by_label("Through", exact=True).input_value() == "2025-01-05"
     tab.get_by_text("Choose at least 6 closes", exact=False).wait_for()
+    tab.goto(BASE)
+    click("21 session breadth")
+    tab.get_by_text("Top 3 · 21D").wait_for()
+    click("Losers")
+    widths()
+    tab.get_by_role("link", name="Compare markets").first.click()
+    tab.get_by_text("253 matched closes").wait_for()
+    widths()
+    click("63")
+    tab.get_by_label("Rolling window").select_option("5")
+    tab.get_by_label("Inspect shared date").press("Home")
+    assert tab.get_by_label("Inspect shared date").input_value() == "0"
+    click("Swap asset and benchmark")
+    assert tab.get_by_label("Asset", exact=True).input_value() == "BANK NIFTY"
+    click("Use light theme")
+    widths()
+    click("Use dark theme")
+    picker = tab.get_by_label("Open two CSVs")
+    header = "Date,Open,High,Low,Close\n"
+    first = csv("first.csv", header + "2025-01-01,2,2,2,2\n2025-01-02,3,3,3,3")
+    second = csv("second.csv", header + "2025-01-01,1,1,1,1\n2025-01-02,2,2,2,2")
+    picker.set_input_files([first])
+    tab.get_by_role("alert").filter(has_text="exactly two").wait_for()
+    picker.set_input_files([first, second])
+    tab.get_by_text("2 matched closes").wait_for()
+    with tab.expect_download() as comparison:
+        click("Export comparison")
+    assert comparison.value.path().read_text().splitlines()[-1] == "2025-01-02,150,200,"
+    picker.set_input_files([first, csv("third.csv", header + "2024-01-01,2,2,2,2")])
+    tab.get_by_text("Need at least two shared dates", exact=False).wait_for()
+    click("Demo")
+    tab.get_by_text("253 matched closes").wait_for()
     print("Research files, period controls, quick search and responsive layouts passed")
 
 
@@ -209,9 +241,11 @@ def verify():
         tab.get_by_label("Chart GOLD", exact=True).click()
         assert tab.get_by_label("Chart instrument").input_value() == "GOLD"
         for period in ["5m", "15m", "1H", "1D", "1W"]:
-            click(period)
+            tab.get_by_role("button", name=period, exact=True).click()
             assert (
-                tab.get_by_text(period, exact=True).get_attribute("aria-pressed")
+                tab.get_by_role("button", name=period, exact=True).get_attribute(
+                    "aria-pressed"
+                )
                 == "true"
             )
         for title in ["Line chart", "Candlesticks", "Reset zoom", "Expand chart"]:

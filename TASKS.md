@@ -136,3 +136,9 @@ The audit covers implementation behavior. It does not establish market coverage,
 - [x] Add event monitoring, IST reports, browser preferences and owner-bound optional SMTP and Telegram notices.
 - [x] Check migrations, calculations, market timing, risk controls, privacy, simulated notification delivery and responsive account workflows.
 - [ ] Verify with the operator's permitted price and calendar feeds. Validate the execution policy prospectively. Test live notification destinations only after explicit setup.
+
+## Research UI · 2027-01-01
+
+- [x] Compare two daily CSV histories locally with matched dates, rebased charts, rolling correlation, beta and CSV export.
+- [x] Add dashboard breadth horizons, a distribution ring and research links.
+- [x] Exercise mobile and desktop layouts, theme switching, invalid selections and disjoint histories.
